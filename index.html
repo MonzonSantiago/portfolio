@@ -290,11 +290,92 @@ p { color:#566985; font-size:clamp(16px,1.6vw,20px); line-height:1.65; margin:0;
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 @media(max-width:700px){.panel,.stack-item{min-width:0;overflow-wrap:anywhere}.stack-item span{max-width:100%}.content{overflow-x:clip}}
+@font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/manrope@5.3.2/files/manrope-latin-wght-normal.woff2) format('woff2')}
+body{font-family:Manrope,Arial,sans-serif;overflow:hidden}
+.layout{--rail:clamp(246px,22vw,324px);--ease:480ms cubic-bezier(.22,.8,.24,1);height:100dvh;min-height:0;display:block;position:relative;overflow:hidden}
+.layout .menu{position:absolute;inset:0 auto 0 0;width:var(--rail);display:flex;flex-direction:column;align-items:flex-start;padding:32px clamp(25px,2.6vw,42px);gap:0;border:0;border-right:1px solid #d4e1f7;transition:transform var(--ease);z-index:3;overflow:auto}
+.layout .name{display:block;max-width:100%;margin:0 0 14px;font-weight:800;letter-spacing:-.065em}
+.layout .name span{font-size:calc(var(--rail)*.15)!important;line-height:1.04}
+.layout .name span+span{margin-top:3px!important}
+.layout .mark{margin-bottom:20px}
+.layout .menu-description{font-size:14px;line-height:1.5;margin-bottom:4vh}
+.layout .menu-options{flex-direction:column;align-items:stretch;gap:4px;width:100%}
+.layout .option{font-size:14px;letter-spacing:.055em!important;min-height:46px;transform:none!important;font-weight:800;padding:10px 0}
+.layout .option:before{content:'';display:inline-block;vertical-align:middle;height:3px;background:var(--blue);width:0;transition:width .3s,margin .3s;border-radius:4px}
+.layout .option[aria-selected=true]:before{width:19px;margin-right:9px}
+.layout .option:hover{color:var(--blue)}
+.layout .menu-footer{margin:4vh 0 0;display:block}
+.layout .social-links,.layout .language-switch{margin:0;gap:8px}
+.layout .language-button{min-width:36px;min-height:44px}
+.content{position:absolute;inset:0 0 0 var(--rail);transition:left var(--ease);min-height:0;padding:4vh 4vw;overflow:auto;container-type:inline-size;background:#f4f8ff}
+.rail-toggle{position:absolute;z-index:4;top:50%;left:var(--rail);transform:translate(-50%,-50%);display:grid;place-items:center;cursor:pointer;width:38px;height:56px;border-radius:14px;background:white;color:var(--blue);border:1px solid #d3e0f6;box-shadow:0 5px 18px #0d3b9121;transition:left var(--ease),transform var(--ease),background .2s,color .2s}
+.rail-toggle svg{transition:transform var(--ease)}
+.rail-toggle:focus-visible,.rail-toggle:hover{background:var(--blue);color:white}
+.closed .menu{transform:translateX(-101%)}
+.closed .content{left:0}
+.closed .rail-toggle{left:10px;transform:translate(0,-50%)}
+.closed .rail-toggle svg{transform:rotate(180deg)}
+#inicio{max-width:1220px}
+.hero{display:grid;grid-template-columns:54% 46%;align-items:center}
+.visual{pointer-events:none;position:relative;isolation:isolate}
+.visual:before{content:'';position:absolute;inset:6% 3% 5% 8%;background:linear-gradient(135deg,#60baff,#185fff 53%,#163ccb);border-radius:54% 46% 39% 61%/60% 39% 61% 40%;transform:rotate(-12deg);z-index:-1}
+.visual svg{display:block;width:100%;overflow:visible}
+#inicio h2{font-size:clamp(36px,6.3cqw,82px);font-weight:800;line-height:1.04;letter-spacing:-.073em}
+#inicio .panel-lead{max-width:490px;font-size:clamp(15px,1.78cqw,19px);line-height:1.62}
+#inicio .label{font-size:11px;letter-spacing:.1em}
+#inicio .action{border-radius:30px;font-size:14px;padding:12px 17px}
+#inicio .sheet{margin-top:clamp(28px,5vh,68px)}
+#inicio .sheet table{font-size:15px}
+.panel{max-width:1100px}
+.panel:not(#inicio){max-width:930px}
+#poster{height:clamp(110px,21vh,210px);display:grid;place-items:center;overflow:hidden;border-radius:14px;color:white;font-size:clamp(32px,7cqw,86px);font-weight:800;letter-spacing:-.07em;position:relative;isolation:isolate;background:repeating-linear-gradient(112deg,#0d6d58 0 55px,#0d755f 55px 110px)}
+#poster:before{content:'';position:absolute;width:35%;aspect-ratio:1;border-radius:50%;border:3px solid #ffffff52;z-index:-1}
+#poster:after{content:'';position:absolute;inset:10% 8%;border:3px solid #ffffff52;z-index:-1;background:linear-gradient(90deg,transparent 49.8%,#ffffff52 49.8% 50.2%,transparent 50.2%)}
+#poster[data-id=futapa]{background:linear-gradient(120deg,#142078,#5322c4);color:#c1ff57;font-style:italic}
+#poster[data-id=sushi]{background:#251515;font-family:Georgia,serif;font-style:italic}
+#poster[data-id=sushi]:before{background:#df4925;width:25%;border:0}
+#poster[data-id=sushi]:after,#poster[data-id=bot]:after,#poster[data-id=flutter]:after{display:none}
+#poster[data-id=bot]{background:#101f39;color:#72f7d5;font-family:monospace}
+#poster[data-id=bot]:before{border-radius:16px;width:23%;aspect-ratio:1.4}
+#poster[data-id=flutter]{background:linear-gradient(45deg,#0762c8,#12b6ee)}
+#poster[data-id=flutter]:before{border-radius:28px;transform:rotate(22deg);width:23%;aspect-ratio:.56;background:#0b3582}
+#project-card{height:auto;display:grid;grid-template-columns:1fr;gap:20px;padding:24px;min-height:0}
+@container (max-width:760px){
+.hero{grid-template-columns:59% 41%}
+#inicio .action{font-size:13px;padding:10px 12px}
+#inicio .action:after{display:none}
+#inicio .panel-actions{gap:7px}
+}
+@container (max-width:590px){
+.hero{display:flex;flex-direction:column;align-items:stretch}
+.visual{width:min(75%,275px);margin:22px auto 0}
+#inicio h2{font-size:clamp(31px,10.4cqw,54px)}
+#inicio .label{font-size:10px}
+#inicio .sheet{margin-top:22px}
+#project-card{padding:12px}
+}
+@media(max-width:900px){
+.layout{--rail:min(278px,80vw)}
+.content{left:0;padding:70px 5vw 36px}
+.layout:not(.closed) .content{pointer-events:none}
+.layout:not(.closed):after{content:'';position:absolute;inset:0;background:#0a23594d;z-index:2}
+.rail-toggle{top:12px;transform:translateX(-50%);height:44px;width:44px}
+.closed .rail-toggle{transform:none}
+}
+@media(max-width:700px){.layout .name span{margin:0!important}.layout .menu{justify-content:safe center}.layout .menu-options{flex-wrap:nowrap}.layout .menu-footer{width:auto}.layout .option{text-align:left}}
+@media(prefers-reduced-motion:reduce){.layout *{transition:none!important;animation:none!important}}
+.mobile-name{display:none}
+@media(max-width:900px){.mobile-name{display:block;position:absolute;left:68px;top:22px;z-index:1;font-size:17px;font-weight:800;letter-spacing:-.04em}.mobile-name b{color:var(--blue)}.content{top:62px;padding-top:14px}.layout{background:#f4f8ff}.layout:not(.closed) .mobile-name{visibility:hidden}}
+@media(min-width:901px) and (max-width:1250px){.content{padding-inline:54px}}
+#proyectos{height:auto;min-height:0}
+#project-carousel{grid-template-rows:auto;flex:none}
+#project-card img,.stack-item img{object-fit:contain}
 </style>
 </head>
 <body>
 <main class="layout">
-<nav class="menu" aria-label="Secciones del portfolio">
+<span class="mobile-name" aria-hidden="true">Santiago <b>Monzón</b></span><button class="rail-toggle" aria-controls="rail" aria-expanded="true" aria-label="Ocultar menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5L8 12L15 19"/></svg></button>
+<nav id="rail" class="menu" aria-label="Secciones del portfolio">
 <span class="mark" aria-hidden="true">SM</span><img hidden class="menu-portrait" src="https://github.com/MonzonSantiago.png" alt="Foto de Santiago Monzón" width="72" height="72" decoding="async">
 <h1 class="name"><span>SANTIAGO</span> <span>MONZÓN</span></h1>
 <p class="menu-description" data-i18n="description">Desarrollador de soluciones digitales</p>
@@ -320,11 +401,41 @@ p { color:#566985; font-size:clamp(16px,1.6vw,20px); line-height:1.65; margin:0;
 </nav>
 <section class="content">
 <article class="panel panel-home" id="inicio" role="tabpanel" aria-labelledby="tab-inicio">
-<span class="label" data-i18n="homeLabel"></span>
+<div class="hero"><div><span class="label" data-i18n="homeLabel"></span>
 <h2><span data-i18n="homeTitle"></span><br><span class="accent" data-i18n="accent"></span></h2>
 <p class="panel-lead" data-i18n="homeText"></p>
 <div class="panel-actions"><button class="action solid" data-go="contacto" data-i18n="homeCTA"></button><button class="action" data-go="proyectos" data-i18n="workCTA"></button></div>
-<section class="sheet" aria-labelledby="demo-title">
+</div><div class="visual" aria-hidden="true">
+<svg viewBox="0 0 600 510" fill="none">
+<defs>
+<linearGradient id="glass" x2=".4" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#deeaff"/></linearGradient>
+<linearGradient id="rim" x2="0" y2="1"><stop stop-color="#b2d6ff"/><stop offset="1" stop-color="#718fe7"/></linearGradient>
+<linearGradient id="sky" x2=".65" y2="1"><stop stop-color="#60caff"/><stop offset=".52" stop-color="#287bff"/><stop offset="1" stop-color="#1343df"/></linearGradient>
+<linearGradient id="mint" x2=".4" y2="1"><stop stop-color="#b2ffef"/><stop offset="1" stop-color="#31e0b6"/></linearGradient>
+<filter id="drop" x="-60%" y="-60%" width="220%" height="240%"><feDropShadow dx="2" dy="17" stdDeviation="14" flood-color="#001568" flood-opacity=".31"/></filter>
+<path id="star" d="M0 -24 Q2 -2 22 0 Q2 2 0 24 Q-2 2 -22 0 Q-2 -2 0 -24" fill="white"/>
+</defs>
+<g class="spark"><use href="#star" transform="translate(116 83) scale(.8)"/><use href="#star" transform="translate(80 115) scale(.36)"/><use href="#star" transform="translate(535 365)"/><use href="#star" transform="translate(500 408) scale(.45)"/></g>
+<g class="window" filter="url(#drop)">
+<g transform="translate(74 141) rotate(-11) skewX(4)">
+<rect y="12" x="-5" width="410" height="292" rx="27" fill="url(#rim)"/>
+<rect width="410" height="292" rx="27" fill="url(#glass)" stroke="white" stroke-width="4"/>
+<g fill="#92afea"><circle cx="30" cy="25" r="6"/><circle cx="49" cy="25" r="6"/><circle cx="68" cy="25" r="6"/></g>
+<rect x="120" y="18" width="179" height="14" rx="7" fill="#e1ecff"/>
+<rect x="20" y="49" width="370" height="221" rx="15" fill="#fff"/>
+<g stroke="#d7e6ff" stroke-width="2"><path d="M20 99H390 M20 142H390 M20 185H390 M20 228H390 M121 49V270 M210 49V270 M300 49V270"/></g>
+<path d="M36 49H374Q390 49 390 65V92H20V65Q20 49 36 49" fill="#d4e6ff"/>
+<path stroke="#658ddc" stroke-width="8" stroke-linecap="round" d="M43 71H89 M145 71H184 M235 71H275 M323 71H364"/>
+<path stroke="#bbd2fa" stroke-width="8" stroke-linecap="round" d="M43 120H91 M43 164H77 M43 207H91 M43 248H71"/>
+<g class="bars" stroke-width="2">
+<rect x="142" y="182" width="54" height="69" rx="10" fill="#1740c4"/><rect x="147" y="178" width="51" height="68" rx="9" fill="url(#sky)" stroke="#80bfff"/>
+<rect x="229" y="147" width="54" height="104" rx="10" fill="#1740c4"/><rect x="234" y="143" width="51" height="103" rx="9" fill="url(#sky)" stroke="#80bfff"/>
+<rect x="316" y="109" width="54" height="142" rx="10" fill="#1740c4"/><rect x="321" y="105" width="51" height="141" rx="9" fill="url(#sky)" stroke="#80bfff"/>
+</g></g></g>
+<g class="badge" filter="url(#drop)"><g transform="translate(490 112) rotate(14)"><rect x="-66" y="-54" width="123" height="122" rx="35" fill="#159fa8"/><rect x="-60" y="-61" width="123" height="122" rx="35" fill="url(#mint)" stroke="#bcfff6" stroke-width="3"/><path d="M-28 0L-6 21 31 -22" stroke="#074380" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<g class="pointer" filter="url(#drop)"><g transform="translate(64 310) rotate(-7)"><path d="M0 0L131 63 82 79 113 133 80 152 49 97 14 134Z" fill="#1535af" stroke="#1535af" stroke-linejoin="round" stroke-width="12"/><path d="M4 -9L135 54 86 70 117 124 84 143 53 88 18 125Z" fill="url(#sky)" stroke="white" stroke-linejoin="round" stroke-width="10"/></g></g>
+</svg></div>
+</div><section class="sheet" aria-labelledby="demo-title">
 <div class="sheet-head"><div><strong id="demo-title" data-i18n="demo"></strong><small data-i18n="sample"></small></div><button id="compare"></button></div>
 <table><thead><tr><th data-i18n="product"></th><th data-i18n="before"></th><th data-i18n="after"></th><th data-i18n="delta"></th></tr></thead><tbody id="prices"></tbody></table>
 <div role="status" id="summary"></div></section>
@@ -341,7 +452,7 @@ p { color:#566985; font-size:clamp(16px,1.6vw,20px); line-height:1.65; margin:0;
 <div class="project-carousel" id="project-carousel" role="region" tabindex="0" aria-roledescription="carousel" aria-label="Proyectos">
 <button type="button" class="carousel-arrow" id="project-prev" aria-label="Proyecto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
 <div class="project-card project-summary" id="project-card">
-<div class="project-about"><h3 class="project-section-label" data-i18n="projectAbout">De qué trata</h3><p id="project-description" aria-live="polite"></p></div>
+<div id="poster" aria-hidden="true"></div><div class="project-about"><h3 class="project-section-label" data-i18n="projectAbout">De qué trata</h3><p id="project-description" aria-live="polite"></p></div>
 <div class="project-tools"><h3 class="project-section-label" data-i18n="projectTools">Tecnologías utilizadas</h3><div id="project-stack" class="project-stack"></div></div>
 </div>
 <button type="button" class="carousel-arrow" id="project-next" aria-label="Siguiente proyecto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
@@ -417,23 +528,7 @@ if (next !== undefined) { event.preventDefault(); select(tabs[next]); tabs[next]
 });
 })();
 </script>
-<script>
-(() => {
-const name = document.querySelector('.name');
-const words = [...name.querySelectorAll('span')];
-function fitName() {
-  const target = Math.min(name.clientWidth, name.parentElement.clientWidth * .8);
-  words.forEach(word => {
-    word.style.fontSize = '100px';
-    const measured = word.getBoundingClientRect().width;
-    if (measured > 0) word.style.fontSize = (100 * target / measured) + 'px';
-  });
-}
-fitName();
-new ResizeObserver(fitName).observe(name);
-if (document.fonts) document.fonts.ready.then(fitName);
-})();
-</script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
 <script>
 (() => {
 const ui = {"es":{"description":"Desarrollador de soluciones digitales","homeTab":"INICIO","profileTab":"PERFIL","projectsTab":"PROYECTOS","techTab":"TECNOLOGÍAS","contactTab":"CONTACTO","homeLabel":"Automatización y desarrollo web","homeTitle":"Menos tiempo","homeText":"Automatizo tareas en Excel para comercios y distribuidores. También desarrollo sitios web y herramientas a medida para tu negocio.","homeCTA":"Contame qué necesitás","workCTA":"Ver proyectos","servicesLabel":"En qué te puedo ayudar","serviceWeb":"Webs y portfolios","serviceWebText":"Tu propuesta, tus trabajos y el contacto, bien ordenados.","serviceMaps":"Google Maps","serviceMapsText":"Categorías, fotos y enlaces para una presencia local más clara.","profileLabel":"Un poco sobre mí","profileTitle":"Soy Santiago Monzón.","profileText":"Estudio en la UNSAdA y trabajo desde Argentina. Me interesa lo que pasa entre recibir un archivo de un proveedor y tener un catálogo listo para vender.","profileMore":"Empiezo por entender cómo trabajás hoy. Si recibís listas con formatos distintos, por ejemplo, puedo unificarlas y separar los productos que necesitan revisión.","locationLabel":"Dónde trabajo","locationText":"Argentina · de forma remota","approachLabel":"Mi proceso","approachText":"Defino los objetivos, diseño una propuesta y desarrollo la solución. Después verifico su funcionamiento y ajusto los detalles.","github":"Ver GitHub","projectsLabel":"Proyectos propios","projectsTitle":"Explorá lo que construyo.","projectChoose":"Elegir proyecto","projectNext":"Siguiente proyecto","projectPrevious":"Proyecto anterior","projectLive":"Demo publicada","projectPending":"Demo pública pendiente","projectBot":"Herramienta de Discord","projectInProgress":"En desarrollo","projectCode":"Código público","projectTech":"Construido con","launchPreview":"Explorar demo aquí","openDemo":"Visitar el proyecto","openCode":"Ver código","previewPending":"Todavía no hay una demo pública.","previewBot":"Una herramienta que funciona dentro de Discord.","previewNote":"Podés explorar la web dentro de esta pantalla o abrirla en una pestaña.","previewDefault":"Vista del proyecto","previewLaunch":"Abrir demo de APA-WEB","previewNoLive":"Podés conocer el objetivo y las tecnologías de este proyecto.","techLabel":"Tecnologías","techTitle":"Mi stack de desarrollo.","techText":"Las herramientas que uso para diseñar, desarrollar y publicar mis proyectos.","webGroup":"Web","appsGroup":"Apps","dataGroup":"Datos y publicación","motionGroup":"Animación y herramientas","techFoot":"Las tecnologías acompañan al proyecto: primero defino qué necesita la persona que lo va a usar.","contactLabel":"Hablemos","contactTitle":"¿Qué querés resolver?","contactText":"Contame qué tarea repetís, qué archivos usás o qué necesitás que haga tu web. Con un ejemplo alcanza para empezar.","whatsappCTA":"WhatsApp","emailCTA":"Email","contactMailLabel":"También podés escribirme a","copyEmail":"Copiar email","copied":"Email copiado","copyFailed":"Seleccioná el email para copiarlo","contactFoot":"Trabajo desde Argentina con negocios y profesionales de otros países.","navigation":"Secciones del portfolio","social":"Redes y contacto","language":"Idioma","photo":"Foto de Santiago Monzón","meta":"Santiago Monzón · Automatización en Excel, limpieza de datos y desarrollo web desde Argentina.","contactHint":"Elegí un canal y contame un poco sobre tu idea.","projectHelp":"También podés visitar el proyecto desde el icono de arriba.","dialogExternalTitle":"Abrir una página externa","dialogExternalText":"Continuá para visitar el sitio en otra pestaña.","dialogContactTitle":"Contame tu idea","dialogContactText":"Escribí un mensaje breve antes de continuar por el canal que elegiste.","messageLabel":"¿En qué puedo ayudarte?","messagePlaceholder":"Qué hacés, qué necesitás y qué te gustaría mejorar…","messageRequired":"Escribí un mensaje de al menos 10 caracteres.","continueWhatsApp":"Continuar en WhatsApp","continueEmail":"Preparar email","continueGithub":"Abrir GitHub","continueProject":"Abrir proyecto","closeDialog":"Cerrar","emailSubject":"Consulta desde tu portfolio","projectJump":"Ver proyecto","accent":"copiando datos.","demo":"Control de precios","sample":"Datos de ejemplo","compare":"Comparar listas","reset":"Reiniciar","product":"Código","before":"Anterior","after":"Nuevo","delta":"Cambio","review":"Revisar","done":"2 cambios y 1 código sin precio anterior"},"en":{"description":"Digital solutions developer","homeTab":"HOME","profileTab":"ABOUT","projectsTab":"PROJECTS","techTab":"TECHNOLOGIES","contactTab":"CONTACT","homeLabel":"Automation and web development","homeTitle":"Spend less time","homeText":"I automate Excel tasks for retailers and distributors. I also build websites and custom tools for your business.","homeCTA":"Tell me what you need","workCTA":"View projects","servicesLabel":"How I can help","serviceWeb":"Websites and portfolios","serviceWebText":"Your offering, your work and your contact details, thoughtfully organized.","serviceMaps":"Google Maps","serviceMapsText":"Categories, photos and links for a clearer local presence.","profileLabel":"A little about me","profileTitle":"I'm Santiago Monzón.","profileText":"I study at UNSAdA and work from Argentina. I focus on the steps between receiving a supplier file and having a catalog ready for sale.","profileMore":"I start with your current workflow. If suppliers use different formats, I can merge their lists and flag items for review.","locationLabel":"Where I work","locationText":"Argentina · remotely","approachLabel":"My process","approachText":"I define the goals, design a proposal and build the solution. Then I test how it works and refine the details.","github":"View GitHub","projectsLabel":"Personal projects","projectsTitle":"Explore what I build.","projectChoose":"Choose a project","projectNext":"Next project","projectPrevious":"Previous project","projectLive":"Live demo","projectPending":"Public demo coming later","projectBot":"Discord tool","projectInProgress":"In development","projectCode":"Public source","projectTech":"Built with","launchPreview":"Explore the demo here","openDemo":"Visit the project","openCode":"View source","previewPending":"There isn’t a public demo yet.","previewBot":"A tool that runs inside Discord.","previewNote":"Explore the website in this screen or open it in a new tab.","previewDefault":"Project preview","previewLaunch":"Open the APA-WEB demo","previewNoLive":"Explore this project’s purpose and technologies.","techLabel":"Technologies","techTitle":"My development stack.","techText":"The tools I use to design, build and publish my projects.","webGroup":"Web","appsGroup":"Apps","dataGroup":"Data and deployment","motionGroup":"Animation and tools","techFoot":"The tools serve the project: I start by understanding what the people using it need.","contactLabel":"Let’s talk","contactTitle":"What do you need?","contactText":"Tell me about a recurring task, the files you use or what your site should do. One example is enough to get started.","whatsappCTA":"WhatsApp","emailCTA":"Email","contactMailLabel":"You can also write to","copyEmail":"Copy email","copied":"Email copied","copyFailed":"Select the email to copy it","contactFoot":"I work from Argentina with businesses and professionals in other countries.","navigation":"Portfolio sections","social":"Social links and contact","language":"Language","photo":"Photo of Santiago Monzón","meta":"Santiago Monzón · Excel automation, data cleaning and web development from Argentina.","contactHint":"Choose a channel and tell me a little about your idea.","projectHelp":"You can also visit the project using the icon above.","dialogExternalTitle":"Open an external page","dialogExternalText":"Continue to visit the website in a new tab.","dialogContactTitle":"Tell me your idea","dialogContactText":"Write a short message before continuing through your chosen channel.","messageLabel":"How can I help?","messagePlaceholder":"What you do, what you need and what you would like to improve…","messageRequired":"Write a message of at least 10 characters.","continueWhatsApp":"Continue on WhatsApp","continueEmail":"Prepare email","continueGithub":"Open GitHub","continueProject":"Open project","closeDialog":"Close","emailSubject":"Inquiry from your portfolio","projectJump":"View project","accent":"copying data.","demo":"Price comparison","sample":"Sample data","compare":"Compare lists","reset":"Reset","product":"Code","before":"Previous","after":"New","delta":"Change","review":"Review","done":"2 changes and 1 code with no previous price"},"pt":{"description":"Desenvolvedor de soluções digitais","homeTab":"INÍCIO","profileTab":"PERFIL","projectsTab":"PROJETOS","techTab":"TECNOLOGIAS","contactTab":"CONTATO","homeLabel":"Automação e desenvolvimento web","homeTitle":"Menos tempo","homeText":"Automatizo tarefas no Excel para lojas e distribuidores. Também desenvolvo sites e ferramentas sob medida para o seu negócio.","homeCTA":"Conte o que precisa","workCTA":"Ver projetos","servicesLabel":"Como posso ajudar","serviceWeb":"Sites e portfólios","serviceWebText":"Sua proposta, seus trabalhos e o contato, bem organizados.","serviceMaps":"Google Maps","serviceMapsText":"Categorias, fotos e links para uma presença local mais clara.","profileLabel":"Um pouco sobre mim","profileTitle":"Sou Santiago Monzón.","profileText":"Estudo na UNSAdA e trabalho na Argentina. Meu foco é o caminho entre receber o arquivo de um fornecedor e ter um catálogo pronto para vender.","profileMore":"Começo entendendo sua rotina. Se os fornecedores usam formatos diferentes, posso reunir as listas e separar os itens que precisam de revisão.","locationLabel":"Onde trabalho","locationText":"Argentina · remotamente","approachLabel":"Meu processo","approachText":"Defino os objetivos, desenho uma proposta e desenvolvo a solução. Depois testo o funcionamento e ajusto os detalhes.","github":"Ver GitHub","projectsLabel":"Projetos próprios","projectsTitle":"Explore o que eu construo.","projectChoose":"Escolher projeto","projectNext":"Próximo projeto","projectPrevious":"Projeto anterior","projectLive":"Demo publicada","projectPending":"Demo pública pendente","projectBot":"Ferramenta do Discord","projectInProgress":"Em desenvolvimento","projectCode":"Código público","projectTech":"Construído com","launchPreview":"Explorar a demo aqui","openDemo":"Visitar o projeto","openCode":"Ver código","previewPending":"Ainda não há uma demo pública.","previewBot":"Uma ferramenta que funciona dentro do Discord.","previewNote":"Explore o site nesta tela ou abra em outra aba.","previewDefault":"Visualização do projeto","previewLaunch":"Abrir demo do APA-WEB","previewNoLive":"Conheça o objetivo e as tecnologias deste projeto.","techLabel":"Tecnologias","techTitle":"Meu stack de desenvolvimento.","techText":"As ferramentas que uso para criar, desenvolver e publicar meus projetos.","webGroup":"Web","appsGroup":"Apps","dataGroup":"Dados e publicação","motionGroup":"Animação e ferramentas","techFoot":"As ferramentas acompanham o projeto: primeiro entendo o que a pessoa que vai usar precisa.","contactLabel":"Vamos conversar","contactTitle":"O que você quer resolver?","contactText":"Conte qual tarefa você repete, quais arquivos usa ou o que seu site precisa fazer. Um exemplo já ajuda.","whatsappCTA":"WhatsApp","emailCTA":"Email","contactMailLabel":"Você também pode escrever para","copyEmail":"Copiar email","copied":"Email copiado","copyFailed":"Selecione o email para copiar","contactFoot":"Trabalho da Argentina com negócios e profissionais de outros países.","navigation":"Seções do portfólio","social":"Redes e contato","language":"Idioma","photo":"Foto de Santiago Monzón","meta":"Santiago Monzón · Automação em Excel, limpeza de dados e desenvolvimento web na Argentina.","contactHint":"Escolha um canal e conte um pouco sobre sua ideia.","projectHelp":"Você também pode visitar o projeto pelo ícone acima.","dialogExternalTitle":"Abrir uma página externa","dialogExternalText":"Continue para visitar o site em outra aba.","dialogContactTitle":"Conte sua ideia","dialogContactText":"Escreva uma mensagem breve antes de continuar pelo canal escolhido.","messageLabel":"Como posso ajudar?","messagePlaceholder":"O que você faz, do que precisa e o que gostaria de melhorar…","messageRequired":"Escreva uma mensagem com pelo menos 10 caracteres.","continueWhatsApp":"Continuar no WhatsApp","continueEmail":"Preparar email","continueGithub":"Abrir GitHub","continueProject":"Abrir projeto","closeDialog":"Fechar","emailSubject":"Consulta pelo seu portfólio","projectJump":"Ver projeto","accent":"copiando dados.","demo":"Controle de preços","sample":"Dados de exemplo","compare":"Comparar listas","reset":"Reiniciar","product":"Código","before":"Anterior","after":"Novo","delta":"Variação","review":"Revisar","done":"2 alterações e 1 código sem preço anterior"}};
@@ -457,6 +552,9 @@ const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)'
 const stackFiles = Object.fromEntries(Object.values(stacks).flat().map(([file,name])=>[name,file]));
 
 function renderProject() {
+ const poster=document.querySelector('#poster');
+ poster.dataset.id=projects[projectIndex].id;
+ poster.textContent=['APA','FUT','SushiSoul','>_','FutAPA'][projectIndex];
  const project=projects[projectIndex];
  document.getElementById('project-name').textContent=project.name;
  document.getElementById('project-status').textContent=project.types[language];
@@ -565,8 +663,46 @@ function drawPrices(){
 }
 compare.onclick=()=>{compared=!compared;drawPrices()};
 
+const layout=document.querySelector('.layout'),nav=document.querySelector('.menu'),toggle=document.querySelector('.rail-toggle'),content=document.querySelector('.content');
+const compact=matchMedia('(max-width:900px)');
+const menuLabels={es:['Mostrar menú','Ocultar menú'],en:['Show menu','Hide menu'],pt:['Mostrar menu','Ocultar menu']};
+function updateToggle(){
+ const open=!layout.classList.contains('closed');
+ toggle.setAttribute('aria-expanded',String(open));
+ toggle.title=menuLabels[language][+open];
+ toggle.setAttribute('aria-label',toggle.title);
+ nav.inert=!open;
+ content.inert=compact.matches&&open;
+}
+function setOpen(open){
+ layout.classList.toggle('closed',!open);
+ updateToggle();
+}
+setOpen(!compact.matches);
+compact.addEventListener('change',()=>setOpen(!compact.matches));
+toggle.onclick=()=>setOpen(layout.classList.contains('closed'));
+layout.addEventListener('click',e=>{
+ if(compact.matches&&(e.target===layout||e.target.closest('.option'))){
+ setOpen(false);toggle.focus({preventScroll:true});
+ }
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!dialog.open&&!nav.inert){setOpen(false);toggle.focus()}
+});
+window.addEventListener('load',()=>{
+ if(!window.gsap)return;
+ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)',()=>{
+ const tl=gsap.timeline({defaults:{ease:'power3.out'}});
+ tl.from('.window',{y:25,opacity:0,duration:.68})
+ .from('.bars',{scaleY:0,transformOrigin:'50% 100%',duration:.62},.18)
+ .from('.pointer,.badge',{y:18,scale:.8,opacity:0,transformOrigin:'center',duration:.56,stagger:.12},.27)
+ .from('.spark',{opacity:0,duration:.45},.6);
+ gsap.to('.badge',{y:-8,duration:2.9,repeat:2,yoyo:true,ease:'sine.inOut'});
+ });
+});
+
 function changeLanguage(next,animate = true) {
- language=ui[next]?next:'es';
+ language=ui[next]?next:'es';updateToggle();
  document.querySelectorAll('[data-i18n]').forEach(node=>{node.textContent=text(node.dataset.i18n);});
  document.querySelectorAll('[data-language]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.language === language)));
  document.querySelectorAll('[data-icon-label]').forEach(button=>{
