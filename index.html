@@ -370,6 +370,100 @@ body{font-family:Manrope,Arial,sans-serif;overflow:hidden}
 #proyectos{height:auto;min-height:0}
 #project-carousel{grid-template-rows:auto;flex:none}
 #project-card img,.stack-item img{object-fit:contain}
+.layout{--ease:720ms cubic-bezier(.65,0,.2,1)}
+.layout .rail-toggle{width:44px;height:44px;border:3px solid white;border-radius:50%;color:white;background:linear-gradient(145deg,#4288ff,#1643d4);box-shadow:0 5px 14px #0d43b641,0 1px 3px #00228230;transition:left var(--ease),transform var(--ease),box-shadow .25s}
+.layout .rail-toggle:hover{box-shadow:0 0 0 5px #2563eb15,0 6px 20px #0d43b655}
+.layout .rail-toggle:active svg{scale:.78}
+.rail-toggle svg{transition:transform .65s cubic-bezier(.4,0,.15,1),scale .18s}
+.closed .rail-toggle svg{transform:rotate(-180deg)}
+.closed .rail-toggle{left:7px}
+.layout .content{padding-block:2.5dvh;align-items:safe center}
+#demo-open{display:inline-flex;align-items:center;gap:9px;background:none;border:0;color:#174ec2;font:700 14px Manrope,Arial;cursor:pointer;padding:10px 0;margin-top:14px}
+#demo-open:before{content:'';border:6px solid transparent;border-left:9px solid currentColor;border-right:0}
+#demo-open:hover{text-decoration:underline}
+#prices-dialog{width:min(600px,94vw);border:none;border-radius:20px;padding:0;background:white;color:var(--ink)}
+#prices-dialog::backdrop{background:#112a5577;backdrop-filter:blur(6px)}
+#prices-dialog .sheet{margin:0;border:none}
+#prices-dialog form{text-align:right;padding:12px}
+#prices-dialog[open]{animation:panel-in .36s ease both}
+@media(prefers-reduced-motion:no-preference){
+.visual>svg{animation:floatSheet 5.4s ease-in-out infinite}
+.panel.enter .visual{animation:lift .68s cubic-bezier(.25,.7,.24,1)}
+@keyframes floatSheet{0%,100%{transform:translateY(5px) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}
+@keyframes lift{from{opacity:0;transform:translateY(18px) scale(.94)}}
+}
+@media(min-width:901px){.content{padding-inline:max(58px,4vw)}}
+@media(max-height:760px),(max-width:700px){
+.layout .menu{padding-block:14px}
+.layout .mark{margin-bottom:10px;width:38px;height:38px}
+.layout .menu-footer,.layout .menu-description{margin-block:9px}
+.layout .option{min-height:40px;padding:6px 0}
+.layout .name{margin:0}
+.panel .label{margin-bottom:9px}
+.panel:not(#inicio) h2{font-size:clamp(26px,4.5cqw,38px);margin-bottom:12px}
+#poster{height:clamp(72px,15dvh,128px)}
+#project-card{padding:14px;gap:12px}
+.project-tools{padding-top:10px}
+.project-section-label{margin-bottom:5px}
+.project-about p,.panel:not(#inicio) .panel-lead,.panel-about p{font-size:15px;line-height:1.45}
+.project-tools .project-stack{gap:6px 10px;font-size:13px}
+.project-tools .project-stack img{width:17px;height:17px}
+.project-heading{margin-bottom:12px}
+.profile-details{margin:14px 0;padding-top:12px;gap:10px}
+.stack-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-height:0}
+.stack-item{gap:6px}
+.stack-item img{width:32px;height:32px}
+.stack-item span{font-size:16px}
+.stack-categories{margin:12px 0;gap:0 14px}
+.tech-foot,.contact-foot{display:none}
+}
+@container (max-width:590px){
+.hero{align-items:center}
+.visual{width:min(68%,31dvh);margin:6px auto}
+#inicio .panel-actions{margin-top:16px}
+#inicio .label{margin-bottom:12px}
+#inicio h2{margin-bottom:14px}
+#demo-open{margin-top:5px}
+}
+@media(max-width:700px){
+.content{padding-inline:5vw}
+.project-heading-meta{flex-wrap:wrap}
+#project-card{padding:10px}
+.project-carousel{grid-template-columns:22px minmax(0,1fr) 22px;gap:3px}
+#project-description{font-size:14px}
+.profile-details dd{line-height:1.4}
+}
+@media(max-height:700px) and (max-width:700px){
+#inicio h2{font-size:clamp(30px,9cqw,39px)}
+.visual{width:min(52%,26dvh)}
+#inicio .panel-lead{font-size:14px;line-height:1.42}
+#inicio .action{padding:8px;font-size:12px;min-height:40px}
+#inicio .panel-actions{margin-top:10px}
+#poster{height:68px}
+#project-card{gap:7px}
+.project-heading{gap:5px}
+.project-tools .project-stack img{display:none}
+.profile-details>div:first-child,.contact-hint,.panel-stack .panel-lead{display:none}
+}
+@media(max-height:540px){
+.layout .menu{display:grid;grid-template-columns:1fr;align-content:safe center;gap:0}
+.layout .menu .name,.layout .mark,.layout .menu-description,.menu-footer:before{display:none}
+.layout .menu-options,.layout .menu-footer{grid-column:1;grid-row:auto;margin:0}
+.layout .menu-footer{display:flex;flex-wrap:wrap}
+.layout .option{min-height:32px}
+.layout .content{top:0;padding:12px 6vw 12px 68px}
+.mobile-name{display:none}
+.hero{display:grid;grid-template-columns:65% 35%}
+.visual{width:92%}
+#inicio h2{font-size:32px;margin-bottom:8px}
+#inicio .label,.panel:not(#inicio) .label,.panel-stack .panel-lead,.profile-details,.contact-hint,#poster{display:none}
+#inicio .panel-lead{font-size:14px;line-height:1.35}
+#inicio .panel-actions{margin-top:10px}
+#demo-open{margin-top:0}
+.stack-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stack-item img{width:24px;height:24px}
+.stack-item span{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -405,7 +499,7 @@ body{font-family:Manrope,Arial,sans-serif;overflow:hidden}
 <h2><span data-i18n="homeTitle"></span><br><span class="accent" data-i18n="accent"></span></h2>
 <p class="panel-lead" data-i18n="homeText"></p>
 <div class="panel-actions"><button class="action solid" data-go="contacto" data-i18n="homeCTA"></button><button class="action" data-go="proyectos" data-i18n="workCTA"></button></div>
-</div><div class="visual" aria-hidden="true">
+<button id="demo-open" aria-haspopup="dialog" data-i18n="tryIt"></button></div><div class="visual" aria-hidden="true">
 <svg viewBox="0 0 600 510" fill="none">
 <defs>
 <linearGradient id="glass" x2=".4" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#deeaff"/></linearGradient>
@@ -435,11 +529,7 @@ body{font-family:Manrope,Arial,sans-serif;overflow:hidden}
 <g class="badge" filter="url(#drop)"><g transform="translate(490 112) rotate(14)"><rect x="-66" y="-54" width="123" height="122" rx="35" fill="#159fa8"/><rect x="-60" y="-61" width="123" height="122" rx="35" fill="url(#mint)" stroke="#bcfff6" stroke-width="3"/><path d="M-28 0L-6 21 31 -22" stroke="#074380" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></g></g>
 <g class="pointer" filter="url(#drop)"><g transform="translate(64 310) rotate(-7)"><path d="M0 0L131 63 82 79 113 133 80 152 49 97 14 134Z" fill="#1535af" stroke="#1535af" stroke-linejoin="round" stroke-width="12"/><path d="M4 -9L135 54 86 70 117 124 84 143 53 88 18 125Z" fill="url(#sky)" stroke="white" stroke-linejoin="round" stroke-width="10"/></g></g>
 </svg></div>
-</div><section class="sheet" aria-labelledby="demo-title">
-<div class="sheet-head"><div><strong id="demo-title" data-i18n="demo"></strong><small data-i18n="sample"></small></div><button id="compare"></button></div>
-<table><thead><tr><th data-i18n="product"></th><th data-i18n="before"></th><th data-i18n="after"></th><th data-i18n="delta"></th></tr></thead><tbody id="prices"></tbody></table>
-<div role="status" id="summary"></div></section>
-</article>
+</div></article>
 <article class="panel panel-about" id="perfil" role="tabpanel" aria-labelledby="tab-perfil" hidden>
 <span class="label" data-i18n="profileLabel">Un poco sobre mí</span> <h2 data-i18n="profileTitle">De la idea a una experiencia que funciona.</h2>
 <p class="panel-lead" data-i18n="profileText">Soy Santiago, desarrollador web de San Antonio de Areco, Argentina. Me gusta construir interfaces que se entiendan rápido, tengan personalidad y den ganas de volver.</p><p class="profile-more" data-i18n="profileMore">Trabajo en proyectos web, aplicaciones y herramientas de comunidad. En cada uno busco resolver una necesidad concreta y cuidar cómo se usa.</p>
@@ -472,7 +562,11 @@ body{font-family:Manrope,Arial,sans-serif;overflow:hidden}
 <p class="contact-foot" data-i18n="contactFoot">Trabajo desde Argentina con negocios y profesionales de otros países.</p>
 </article>
 </section>
-</main>
+</main><dialog id="prices-dialog" aria-labelledby="demo-title"><section class="sheet" aria-labelledby="demo-title">
+<div class="sheet-head"><div><strong id="demo-title" data-i18n="demo"></strong><small data-i18n="sample"></small></div><button id="compare"></button></div>
+<table><thead><tr><th data-i18n="product"></th><th data-i18n="before"></th><th data-i18n="after"></th><th data-i18n="delta"></th></tr></thead><tbody id="prices"></tbody></table>
+<div role="status" id="summary"></div></section>
+<form method="dialog"><button class="action" data-i18n="closeDialog"></button></form></dialog>
 <dialog id="action-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
 <form id="action-form">
 <button type="button" class="dialog-close" id="dialog-close" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
@@ -646,6 +740,11 @@ form.addEventListener('submit',event=>{
  window.open(destination,'_blank','noopener,noreferrer');
  dialog.close();
 });
+ui.es.tryIt='Probar el comparador de precios';
+ui.en.tryIt='Try the price comparison';
+ui.pt.tryIt='Testar o comparador de preços';
+const pricesDialog=document.querySelector('#prices-dialog');
+document.querySelector('#demo-open').onclick=()=>pricesDialog.showModal();
 const compare=document.querySelector('#compare');
 let compared=false;
 function drawPrices(){
@@ -687,7 +786,7 @@ layout.addEventListener('click',e=>{
  }
 });
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&!dialog.open&&!nav.inert){setOpen(false);toggle.focus()}
+ if(e.key==='Escape'&&!dialog.open&&!pricesDialog.open&&!nav.inert){setOpen(false);toggle.focus()}
 });
 window.addEventListener('load',()=>{
  if(!window.gsap)return;
