@@ -398,19 +398,20 @@ body{font-family:Manrope,Arial,sans-serif;overflow:hidden}
 .contact-center{width:min(780px,100%);text-align:center}
 .contact-center .label{justify-content:center}
 .contact-center .panel-lead{margin:14px auto 0;max-width:620px}
-.contact-grid-icons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:32px auto 0;max-width:720px}
-.contact-choice{appearance:none;border:1px solid #d5e3f6;background:#fff;border-radius:17px;min-height:116px;padding:18px 10px;color:#1d477e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;cursor:pointer;box-shadow:0 10px 24px #204c920b;transition:transform .3s,box-shadow .3s,border-color .3s}
-.contact-choice:hover{transform:translateY(-5px);border-color:#91baff;box-shadow:0 15px 27px #204c9218}
-.contact-emoji{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#e8f2ff;color:#1f63d4;font-size:23px;font-weight:800}
-.contact-choice strong{font-size:13px}
+.contact-grid-icons{display:grid;grid-template-columns:repeat(3,1fr);max-width:510px;margin:36px auto 0;gap:28px 8px}
+.contact-option{display:grid;justify-items:center;gap:9px;color:#1d477e;font-size:clamp(12px,1.2vw,14px)}
+.contact-choice{display:grid;place-items:center;width:clamp(56px,8vw,72px);aspect-ratio:1;padding:0;border:1.5px solid #82a8e5;border-radius:50%;background:transparent;cursor:pointer;transition:transform .22s,border-color .22s,background .22s}
+.contact-choice:is(:hover,:focus-visible){border-color:#215cc4;background:#fff;transform:translateY(-3px)}
+.contact-choice:focus-visible{outline:3px solid #215cc4;outline-offset:4px}
+.contact-choice:active{transform:scale(.96)}
 .panel-contact .contact-foot,.panel-contact .contact-hint{display:none}
 @media(max-width:900px){
 .about-shell{grid-template-columns:150px 1fr;gap:20px}.about-photo{max-width:150px}.about-copy h2{font-size:clamp(30px,7vw,48px)}.about-facts{grid-column:1/-1;margin-top:18px}.about-facts article{padding:10px}.about-emoji{font-size:19px;margin-bottom:7px}.about-facts small{font-size:9px}
 .tech-group{grid-template-columns:118px 1fr;gap:10px}.stack-group-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 8px}.stack-group-grid .stack-item{grid-template-columns:22px 1fr;gap:5px}.stack-group-grid .stack-item img{width:22px;height:22px}.stack-group-grid .stack-item span{font-size:11px}
-.contact-grid-icons{gap:8px;margin-top:22px}.contact-choice{min-height:87px;padding:11px 5px}.contact-emoji{width:34px;height:34px;font-size:18px}.contact-choice strong{font-size:11px}
+.contact-grid-icons{gap:20px 6px;margin-top:22px}
 }
 @media(max-width:700px){
-.about-shell{grid-template-columns:1fr;text-align:center}.about-photo{width:120px;margin:0 auto}.about-copy .label{justify-content:center}.about-role{font-size:13px}.about-text{font-size:13px;line-height:1.45}.about-facts{grid-template-columns:repeat(3,1fr);text-align:left}.about-facts strong{font-size:10px}.about-facts small{display:none}.tech-groups{margin-top:15px;gap:4px}.tech-group{grid-template-columns:90px 1fr;padding:4px 0}.tech-group h3{font-size:12px}.tech-dot{width:7px;height:7px}.stack-group-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stack-group-grid .stack-item span{font-size:10px}.contact-center h2{font-size:42px}.contact-center .panel-lead{font-size:13px}.contact-grid-icons{grid-template-columns:repeat(3,1fr);max-width:390px}.contact-choice{min-height:82px}
+.about-shell{grid-template-columns:1fr;text-align:center}.about-photo{width:120px;margin:0 auto}.about-copy .label{justify-content:center}.about-role{font-size:13px}.about-text{font-size:13px;line-height:1.45}.about-facts{grid-template-columns:repeat(3,1fr);text-align:left}.about-facts strong{font-size:10px}.about-facts small{display:none}.tech-groups{margin-top:15px;gap:4px}.tech-group{grid-template-columns:90px 1fr;padding:4px 0}.tech-group h3{font-size:12px}.tech-dot{width:7px;height:7px}.stack-group-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stack-group-grid .stack-item span{font-size:10px}.contact-center h2{font-size:42px}.contact-center .panel-lead{font-size:13px}.contact-grid-icons{grid-template-columns:repeat(3,1fr);max-width:390px}
 }
 @media(max-width:700px) and (max-height:650px){
  .layout .content{padding-top:68px;padding-bottom:10px}
@@ -432,8 +433,8 @@ body{font-family:Manrope,Arial,sans-serif;overflow:hidden}
  .panel-stack .stack-group-grid .stack-item span{font-size:9px}
  .panel-contact .contact-center .panel-lead{margin-top:6px}
  .panel-contact .contact-grid-icons{margin-top:12px}
- .panel-contact .contact-choice{min-height:68px}
- .panel-contact .contact-emoji{width:28px;height:28px;font-size:15px}
+
+
 }
 @media(max-width:350px) and (max-height:650px){
  .layout .content{top:48px;padding-top:8px}
@@ -849,8 +850,8 @@ function applyApprovedDesign(){
    <section class="tech-group" role="listitem"><h3><span class="tech-dot tech-dot-motion"></span><span data-i18n="motionGroup"></span></h3><div class="stack-group-grid" data-stack-grid="motion"></div></section></div>`;
  document.getElementById('contacto').innerHTML=`
   <div class="contact-center"><span class="label" data-i18n="contactLabel"></span><h2 data-i18n="contactTitle"></h2><p class="panel-lead" data-i18n="contactText"></p><div class="contact-icons contact-grid-icons" role="group" aria-label="Contacto">
-   <button type="button" class="contact-choice" data-channel="whatsapp" data-icon-label="whatsapp" aria-label="WhatsApp"><span aria-hidden="true" class="brand-icon mark-whatsapp"></span><strong>WhatsApp</strong></button><button type="button" class="contact-choice" data-channel="email" data-icon-label="email" aria-label="Email"><span aria-hidden="true" class="brand-icon mark-mail"></span><strong>Email</strong></button><button type="button" class="contact-choice" data-channel="linkedin" data-icon-label="linkedin" aria-label="LinkedIn"><span aria-hidden="true" class="brand-icon mark-linkedin"></span><strong>LinkedIn</strong></button>
-   <button type="button" class="contact-choice" data-channel="github" data-icon-label="github" aria-label="GitHub"><span aria-hidden="true" class="brand-icon mark-github"></span><strong>GitHub</strong></button><button type="button" class="contact-choice" data-channel="email" data-icon-label="email" aria-label="Mensaje"><span aria-hidden="true" class="brand-icon mark-message-square-text"></span><strong>Mensaje</strong></button><button type="button" class="contact-choice" data-channel="whatsapp" data-icon-label="whatsapp" aria-label="Consulta"><span aria-hidden="true" class="brand-icon mark-message-circle-question-mark"></span><strong>Consulta</strong></button>
+   <div class="contact-option"><button type="button" class="contact-choice" data-channel="whatsapp" aria-label="WhatsApp"><span aria-hidden="true" class="brand-icon mark-whatsapp"></span></button><strong>WhatsApp</strong></div><div class="contact-option"><button type="button" class="contact-choice" data-channel="email" aria-label="Email"><span aria-hidden="true" class="brand-icon mark-mail"></span></button><strong>Email</strong></div><div class="contact-option"><button type="button" class="contact-choice" data-channel="linkedin" aria-label="LinkedIn"><span aria-hidden="true" class="brand-icon mark-linkedin"></span></button><strong>LinkedIn</strong></div>
+   <div class="contact-option"><button type="button" class="contact-choice" data-channel="github" aria-label="GitHub"><span aria-hidden="true" class="brand-icon mark-github"></span></button><strong>GitHub</strong></div><div class="contact-option"><button type="button" class="contact-choice" data-channel="email" aria-label="Mensaje"><span aria-hidden="true" class="brand-icon mark-message-square-text"></span></button><strong>Mensaje</strong></div><div class="contact-option"><button type="button" class="contact-choice" data-channel="whatsapp" aria-label="Consulta"><span aria-hidden="true" class="brand-icon mark-message-circle-question-mark"></span></button><strong>Consulta</strong></div>
   </div></div>`;
  document.querySelectorAll('[data-channel]').forEach(button=>button.addEventListener('click',()=>openDialog(button.dataset.channel,button)));
 }
