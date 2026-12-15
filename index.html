@@ -496,6 +496,32 @@ body{font-family:Manrope,Arial,sans-serif;overflow:hidden}
  #tecnologias .stack-group-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}
  #tecnologias .stack-item{padding:2px 0}
 }
+.layout{--rail:72px}
+.layout #rail{align-items:center;justify-content:flex-start;padding:22px 0 12px;background:#f9fbff}
+#rail .mark{background:none;color:#102444;font-size:19px;font-weight:800;margin:0 0 3vh;flex-shrink:0}
+#rail :is(.name,.menu-description,.social-links,.menu-portrait),#rail .menu-footer:before{display:none}
+#rail .menu-options{display:flex;align-items:center;gap:6px;margin:0}
+#rail .option{display:grid;place-items:center;min-height:44px;width:52px;padding:0;border:0;border-radius:14px;font-size:0;letter-spacing:0!important;color:#193150;background:transparent;transition:background .25s,color .25s}
+#rail .option:hover{background:#e6efff}
+#rail .option[aria-selected=true]{background:#1464ec;color:white;box-shadow:0 5px 12px #1056db23}
+#rail .option:before{width:21px;height:21px;margin:0;background:currentColor;mask:var(--glyph) center/contain no-repeat}
+#rail .menu-footer{margin:auto 0 0;padding:12px 0 0;width:auto;border:0}
+#rail .language-switch{flex-direction:column;gap:0}
+#rail .language-button{min-height:30px;width:44px}
+.layout .rail-toggle{width:28px;height:42px;border-radius:11px;top:75%}
+@media(max-width:900px){.layout .rail-toggle{top:12px;width:44px}.layout:not(.closed) .mobile-name{visibility:hidden}}
+@media(max-height:530px){.layout #rail{padding-top:4px}#rail .mark{margin:0}#rail .menu-options{gap:1px}}
+#perfil .about-shell{max-width:850px;margin:auto}
+#perfil .about-role{font-weight:600;font-size:clamp(14px,1.6vw,18px)}
+#perfil .about-text{color:#3c5575;font-size:clamp(15px,1.65vw,18px);line-height:1.55;max-width:49ch}
+#perfil .about-photo{overflow:hidden}
+#perfil .photo-fallback{font-size:clamp(34px,7vw,70px)}
+@media(max-width:700px){#perfil .about-shell{gap:14px}#perfil .about-text{margin:12px auto 0;font-size:14px}#perfil h2{margin-bottom:6px}#perfil .about-role{margin-top:5px}}
+#rail .option:nth-child(1){--glyph:url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjkyLjAgLSBJU0MgLS0+CjxzdmcKICBjbGFzcz0ibHVjaWRlIGx1Y2lkZS1ob3VzZSIKICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgd2lkdGg9IjI0IgogIGhlaWdodD0iMjQiCiAgdmlld0JveD0iMCAwIDI0IDI0IgogIGZpbGw9Im5vbmUiCiAgc3Ryb2tlPSJjdXJyZW50Q29sb3IiCiAgc3Ryb2tlLXdpZHRoPSIyIgogIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIKICBzdHJva2UtbGluZWpvaW49InJvdW5kIgo+CiAgPHBhdGggZD0iTTE1IDIxdi04YTEgMSAwIDAgMC0xLTFoLTRhMSAxIDAgMCAwLTEgMXY4IiAvPgogIDxwYXRoIGQ9Ik0zIDEwYTIgMiAwIDAgMSAuNzA5LTEuNTI4bDctNmEyIDIgMCAwIDEgMi41ODIgMGw3IDZBMiAyIDAgMCAxIDIxIDEwdjlhMiAyIDAgMCAxLTIgMkg1YTIgMiAwIDAgMS0yLTJ6IiAvPgo8L3N2Zz4K)}
+#rail .option:nth-child(2){--glyph:url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjkyLjAgLSBJU0MgLS0+CjxzdmcKICBjbGFzcz0ibHVjaWRlIGx1Y2lkZS11c2VyIgogIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKICB3aWR0aD0iMjQiCiAgaGVpZ2h0PSIyNCIKICB2aWV3Qm94PSIwIDAgMjQgMjQiCiAgZmlsbD0ibm9uZSIKICBzdHJva2U9ImN1cnJlbnRDb2xvciIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNMTkgMjF2LTJhNCA0IDAgMCAwLTQtNEg5YTQgNCAwIDAgMC00IDR2MiIgLz4KICA8Y2lyY2xlIGN4PSIxMiIgY3k9IjciIHI9IjQiIC8+Cjwvc3ZnPgo=)}
+#rail .option:nth-child(3){--glyph:url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjkyLjAgLSBJU0MgLS0+CjxzdmcKICBjbGFzcz0ibHVjaWRlIGx1Y2lkZS1sYXlvdXQtZ3JpZCIKICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgd2lkdGg9IjI0IgogIGhlaWdodD0iMjQiCiAgdmlld0JveD0iMCAwIDI0IDI0IgogIGZpbGw9Im5vbmUiCiAgc3Ryb2tlPSJjdXJyZW50Q29sb3IiCiAgc3Ryb2tlLXdpZHRoPSIyIgogIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIKICBzdHJva2UtbGluZWpvaW49InJvdW5kIgo+CiAgPHJlY3Qgd2lkdGg9IjciIGhlaWdodD0iNyIgeD0iMyIgeT0iMyIgcng9IjEiIC8+CiAgPHJlY3Qgd2lkdGg9IjciIGhlaWdodD0iNyIgeD0iMTQiIHk9IjMiIHJ4PSIxIiAvPgogIDxyZWN0IHdpZHRoPSI3IiBoZWlnaHQ9IjciIHg9IjE0IiB5PSIxNCIgcng9IjEiIC8+CiAgPHJlY3Qgd2lkdGg9IjciIGhlaWdodD0iNyIgeD0iMyIgeT0iMTQiIHJ4PSIxIiAvPgo8L3N2Zz4K)}
+#rail .option:nth-child(4){--glyph:url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjkyLjAgLSBJU0MgLS0+CjxzdmcKICBjbGFzcz0ibHVjaWRlIGx1Y2lkZS1sYXllcnMiCiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iY3VycmVudENvbG9yIgogIHN0cm9rZS13aWR0aD0iMiIKICBzdHJva2UtbGluZWNhcD0icm91bmQiCiAgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIKPgogIDxwYXRoIGQ9Ik0xMi44MyAyLjE4YTIgMiAwIDAgMC0xLjY2IDBMMi42IDYuMDhhMSAxIDAgMCAwIDAgMS44M2w4LjU4IDMuOTFhMiAyIDAgMCAwIDEuNjYgMGw4LjU4LTMuOWExIDEgMCAwIDAgMC0xLjgzeiIgLz4KICA8cGF0aCBkPSJNMiAxMmExIDEgMCAwIDAgLjU4LjkxbDguNiAzLjkxYTIgMiAwIDAgMCAxLjY1IDBsOC41OC0zLjlBMSAxIDAgMCAwIDIyIDEyIiAvPgogIDxwYXRoIGQ9Ik0yIDE3YTEgMSAwIDAgMCAuNTguOTFsOC42IDMuOTFhMiAyIDAgMCAwIDEuNjUgMGw4LjU4LTMuOUExIDEgMCAwIDAgMjIgMTciIC8+Cjwvc3ZnPgo=)}
+#rail .option:nth-child(5){--glyph:url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjkyLjAgLSBJU0MgLS0+CjxzdmcKICBjbGFzcz0ibHVjaWRlIGx1Y2lkZS1tYWlsIgogIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKICB3aWR0aD0iMjQiCiAgaGVpZ2h0PSIyNCIKICB2aWV3Qm94PSIwIDAgMjQgMjQiCiAgZmlsbD0ibm9uZSIKICBzdHJva2U9ImN1cnJlbnRDb2xvciIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJtMjIgNy04Ljk5MSA1LjcyN2EyIDIgMCAwIDEtMi4wMDkgMEwyIDciIC8+CiAgPHJlY3QgeD0iMiIgeT0iNCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjE2IiByeD0iMiIgLz4KPC9zdmc+Cg==)}
 .brand-icon{display:inline-block;width:23px;height:23px;background-position:center;background-size:contain;background-repeat:no-repeat;flex:none}
 .contact-choice .brand-icon{width:clamp(42px,6vw,58px);height:clamp(42px,6vw,58px)}
 .about-facts .brand-icon{display:block;margin-bottom:7px}
@@ -860,6 +886,7 @@ function changeLanguage(next,animate = true) {
  document.querySelector('meta[name="description"]').setAttribute('content',text('meta'));
  document.querySelector('.menu').setAttribute('aria-label',text('navigation'));
  document.querySelector('.social-links').setAttribute('aria-label',text('social'));
+ document.querySelectorAll('#rail .option').forEach(tab=>tab.title=tab.textContent.trim());
  document.querySelector('.language-switch').setAttribute('aria-label',text('language'));
  document.querySelector('.menu-portrait').alt=text('photo');
  document.getElementById('project-prev').setAttribute('aria-label',text('projectPrevious'));
@@ -881,12 +908,18 @@ function applyApprovedDesign(){
  Object.assign(ui.es,{"contactLabel":"Contacto","contactTitle":"Hablemos","contactText":"¿Qué tarea te gustaría automatizar? ¿Tenés un proyecto web en mente?","techTitle":"Con qué trabajo","techText":"Uso Excel para comparar listas de precios y SQL para consultar datos.","dataGroup":"Datos","webGroup":"Esta web","motionGroup":"Control de versiones"});
  Object.assign(ui.en,{"contactLabel":"Contact","contactTitle":"Let’s talk","contactText":"What would you like to automate? Have a website in mind?","techTitle":"Tools I use","techText":"I use Excel to compare price lists and SQL to query data.","dataGroup":"Data","webGroup":"This site","motionGroup":"Version control"});
  Object.assign(ui.pt,{"contactLabel":"Contato","contactTitle":"Vamos conversar","contactText":"Qual tarefa você quer automatizar? Tem um site em mente?","techTitle":"Ferramentas que uso","techText":"Uso Excel para comparar listas de preços e SQL para consultar dados.","dataGroup":"Dados","webGroup":"Este site","motionGroup":"Controle de versão"});
+ Object.assign(ui.es,{profileRole:'Estudio en la UNSAdA y trabajo desde Argentina.',profileText:'Desarrollo sitios web y automatizo tareas en Excel para comercios y distribuidores.',exampleText:'Si un proveedor te manda una lista nueva, puedo ayudarte a ver qué precios cambiaron sin revisar cada fila. En Inicio podés probarlo con datos de ejemplo.'});
+ Object.assign(ui.en,{profileRole:'I study at UNSAdA and work from Argentina.',profileText:'I build websites and automate Excel tasks for retailers and distributors.',exampleText:'When a supplier sends a new price list, I can help you spot changes without checking every row. Try it with sample data on the home screen.'});
+ Object.assign(ui.pt,{profileRole:'Estudo na UNSAdA e trabalho na Argentina.',profileText:'Desenvolvo sites e automatizo tarefas no Excel para lojas e distribuidoras.',exampleText:'Quando um fornecedor envia uma nova lista, posso ajudar você a identificar quais preços mudaram sem conferir linha por linha. Experimente na tela inicial com dados de exemplo.'});
  ui.es.continueLinkedin='Abrir LinkedIn';ui.en.continueLinkedin='Open LinkedIn';ui.pt.continueLinkedin='Abrir LinkedIn';
  document.getElementById('perfil').innerHTML=`
   <div class="about-shell"><div class="about-photo"><img src="https://github.com/MonzonSantiago.png" alt="" width="260" height="260" decoding="async"><span class="photo-fallback">SM</span></div>
    <div class="about-copy"><span class="label" data-i18n="profileLabel"></span><h2 data-i18n="profileTitle"></h2><p class="about-role" data-i18n="profileRole"></p><p class="about-text" data-i18n="profileText"></p>
-    <div class="about-facts"><article><span aria-hidden="true" class="brand-icon mark-code-xml"></span><strong data-i18n="factInterestTitle"></strong><small data-i18n="factInterestText"></small></article><article><span aria-hidden="true" class="brand-icon mark-blocks"></span><strong data-i18n="factBuildTitle"></strong><small data-i18n="factBuildText"></small></article><article><span aria-hidden="true" class="brand-icon mark-workflow"></span><strong data-i18n="factWorkTitle"></strong><small data-i18n="factWorkText"></small></article></div>
+    <p class="about-text" data-i18n="exampleText"></p>
    </div></div>`;
+ const portrait=document.querySelector('#perfil .about-photo img');
+ portrait.addEventListener('error',()=>portrait.remove());
+ if(portrait.complete&&!portrait.naturalWidth)portrait.remove();
  document.getElementById('tecnologias').innerHTML=`
   <span class="label" data-i18n="techLabel"></span><h2 data-i18n="techTitle"></h2><p class="panel-lead" data-i18n="techText"></p><div class="tech-groups" role="list" aria-label="Tecnologías">
    <section class="tech-group" role="listitem"><h3><span class="tech-dot tech-dot-web"></span><span data-i18n="webGroup"></span></h3><div class="stack-group-grid" data-stack-grid="web"></div></section>
