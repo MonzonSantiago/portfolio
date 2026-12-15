@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Santiago Monzón · Portfolio</title>
-<meta name="description" content="Desarrollo web desde Argentina. Conocé los proyectos, tecnologías y servicios de Santiago Monzón.">
+<meta name="description" content="Santiago Monzón · Automatización en Excel, limpieza de datos y desarrollo web desde Argentina.">
 <style>
 :root { --blue:#2563eb; --ink:#172b48; --muted:#65738a; --panel:#f0f6ff; }
 * { box-sizing:border-box; }
@@ -234,14 +234,249 @@ p { color:#566985; font-size:clamp(16px,1.6vw,20px); line-height:1.65; margin:0;
 .project-dots{flex:none;margin:16px 0 0}
 @media(max-height:650px) and (min-width:701px){.project-summary{gap:20px;padding:24px}.project-about p{font-size:18px}.project-tools{padding-top:16px}.project-section-label{margin-bottom:10px}.project-heading{margin-bottom:12px}.project-tools .project-stack{gap:8px 16px}}
 @media(max-width:700px){.panel-projects{height:auto;min-height:440px}.project-carousel{flex:auto}.project-summary{min-height:320px;padding:24px 20px}.project-heading{gap:12px;flex-wrap:wrap}.project-heading h2{font-size:28px}.project-about p{font-size:18px}.project-tools .project-stack{font-size:13px}}
+:root{--blue:#1959db;--panel:#f1f6ff;--muted:#526580}
+.mark{background:var(--blue);color:white;border-radius:50%;width:48px;height:48px;display:grid;place-items:center;font-size:19px;font-weight:700;letter-spacing:-1px;margin-bottom:18px;flex:none}
+.linkedin{font:bold 22px Arial;letter-spacing:-1px}
+.menu{border-color:#cfdef5;overflow:auto;justify-content:safe center}
+.content{overflow:auto;align-items:safe center;justify-content:center}
+.name span:last-child,.accent{color:var(--blue)}
+.name{max-width:min(100%,39vh)}
+.menu-description{margin-bottom:2.6vh}
+.option{font-size:clamp(17px,1.55vw,23px);padding:9px 0;position:relative}
+.option[aria-selected=true]{color:var(--blue)}
+.menu-footer{margin-top:2.6vh}
+.panel-home{max-width:780px}
+#inicio h2{font-size:clamp(42px,min(5.6vw,9vh),84px);letter-spacing:-.065em;line-height:1;margin:0 0 20px;font-weight:700;max-width:none}
+#inicio .label{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+#inicio .label:before{content:'';width:32px;height:2px;background:currentColor}
+#inicio .panel-lead{max-width:590px;line-height:1.5;font-size:clamp(16px,1.35vw,19px)}
+#inicio .panel-actions{margin-top:22px}
+.action{min-height:46px;border-radius:10px}
+.action[data-go]:after{content:'';margin-left:12px;width:7px;height:7px;border-top:2px solid;border-right:2px solid;transform:rotate(45deg)}
+.sheet{margin-top:clamp(24px,4.6vh,52px);background:white;border:1px solid #d4e1f6;border-radius:16px;box-shadow:0 12px 34px #204d9c0b;overflow:hidden}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 20px}
+.sheet small{display:block;color:var(--muted);margin-top:3px;font-size:12px}
+#compare{font:600 14px Arial;background:#eaf2ff;color:#114dc2;border:0;border-radius:9px;min-height:44px;padding:0 16px;cursor:pointer}
+#compare:hover{background:#dceaff}
+.sheet table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:right;font-size:14px;font-variant-numeric:tabular-nums}
+.sheet :is(td,th){padding:9px 20px;border-top:1px solid #e7eef8}
+.sheet th{font-size:12px;background:#f7faff;color:#526580}
+.sheet tr>:first-child{text-align:left}
+.changed td:last-child,.review td:last-child{color:#104ecb;font-weight:bold;animation:panel-in .35s both}
+.review td:last-child{color:#924900;background:#fff7e6}
+#summary:not(:empty){padding:10px 18px;color:#134da6;background:#e9f2ff;font-size:13px}
+@media(max-width:700px){
+.menu{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;padding:18px 5% 10px}
+.mark{grid-row:1/3;margin:0;width:44px;height:44px;font-size:17px}
+.name{display:flex;gap:5px;max-width:none;margin:0}
+.name span{font-size:clamp(17px,4.8vw,25px)!important;margin:0!important}
+.menu-description{font-size:12px;margin:0}
+.menu-footer,.menu-options{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;margin:0}
+.menu-footer{grid-row:3}
+.menu-footer:before{display:none}
+.social-links,.language-switch{gap:6px;margin:0}
+.language-button{min-width:32px;min-height:38px}
+.menu-options{gap:4px;flex-wrap:wrap}
+.option{font-size:clamp(10px,2.8vw,15px);letter-spacing:0!important;min-height:40px;transform:none!important}
+.content{padding:32px 5%;overflow:visible;align-items:flex-start}
+#inicio h2{font-size:clamp(34px,9.6vw,58px)}
+#inicio .label{font-size:10px;letter-spacing:.07em}
+#inicio .panel-actions{gap:8px}
+.action{padding:10px 12px;font-size:13px}
+.action[data-go]:after{display:none}
+.sheet-head{padding:12px;font-size:14px}
+#compare{font-size:13px;padding:0 10px}
+.sheet :is(td,th){padding:10px 8px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media(max-width:700px){.panel,.stack-item{min-width:0;overflow-wrap:anywhere}.stack-item span{max-width:100%}.content{overflow-x:clip}}
+@font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/manrope@5.3.2/files/manrope-latin-wght-normal.woff2) format('woff2')}
+body{font-family:Manrope,Arial,sans-serif;overflow:hidden}
+.layout{--rail:clamp(246px,22vw,324px);--ease:480ms cubic-bezier(.22,.8,.24,1);height:100dvh;min-height:0;display:block;position:relative;overflow:hidden}
+.layout .menu{position:absolute;inset:0 auto 0 0;width:var(--rail);display:flex;flex-direction:column;align-items:flex-start;padding:32px clamp(25px,2.6vw,42px);gap:0;border:0;border-right:1px solid #d4e1f7;transition:transform var(--ease);z-index:3;overflow:auto}
+.layout .name{display:block;max-width:100%;margin:0 0 14px;font-weight:800;letter-spacing:-.065em}
+.layout .name span{font-size:calc(var(--rail)*.15)!important;line-height:1.04}
+.layout .name span+span{margin-top:3px!important}
+.layout .mark{margin-bottom:20px}
+.layout .menu-description{font-size:14px;line-height:1.5;margin-bottom:4vh}
+.layout .menu-options{flex-direction:column;align-items:stretch;gap:4px;width:100%}
+.layout .option{font-size:14px;letter-spacing:.055em!important;min-height:46px;transform:none!important;font-weight:800;padding:10px 0}
+.layout .option:before{content:'';display:inline-block;vertical-align:middle;height:3px;background:var(--blue);width:0;transition:width .3s,margin .3s;border-radius:4px}
+.layout .option[aria-selected=true]:before{width:19px;margin-right:9px}
+.layout .option:hover{color:var(--blue)}
+.layout .menu-footer{margin:4vh 0 0;display:block}
+.layout .social-links,.layout .language-switch{margin:0;gap:8px}
+.layout .language-button{min-width:36px;min-height:44px}
+.content{position:absolute;inset:0 0 0 var(--rail);transition:left var(--ease);min-height:0;padding:4vh 4vw;overflow:auto;container-type:inline-size;background:#f4f8ff}
+.rail-toggle{position:absolute;z-index:4;top:50%;left:var(--rail);transform:translate(-50%,-50%);display:grid;place-items:center;cursor:pointer;width:38px;height:56px;border-radius:14px;background:white;color:var(--blue);border:1px solid #d3e0f6;box-shadow:0 5px 18px #0d3b9121;transition:left var(--ease),transform var(--ease),background .2s,color .2s}
+.rail-toggle svg{transition:transform var(--ease)}
+.rail-toggle:focus-visible,.rail-toggle:hover{background:var(--blue);color:white}
+.closed .menu{transform:translateX(-101%)}
+.closed .content{left:0}
+.closed .rail-toggle{left:10px;transform:translate(0,-50%)}
+.closed .rail-toggle svg{transform:rotate(180deg)}
+#inicio{max-width:1220px}
+.hero{display:grid;grid-template-columns:54% 46%;align-items:center}
+.visual{pointer-events:none;position:relative;isolation:isolate}
+.visual:before{content:'';position:absolute;inset:6% 3% 5% 8%;background:linear-gradient(135deg,#60baff,#185fff 53%,#163ccb);border-radius:54% 46% 39% 61%/60% 39% 61% 40%;transform:rotate(-12deg);z-index:-1}
+.visual svg{display:block;width:100%;overflow:visible}
+#inicio h2{font-size:clamp(36px,6.3cqw,82px);font-weight:800;line-height:1.04;letter-spacing:-.073em}
+#inicio .panel-lead{max-width:490px;font-size:clamp(15px,1.78cqw,19px);line-height:1.62}
+#inicio .label{font-size:11px;letter-spacing:.1em}
+#inicio .action{border-radius:30px;font-size:14px;padding:12px 17px}
+#inicio .sheet{margin-top:clamp(28px,5vh,68px)}
+#inicio .sheet table{font-size:15px}
+.panel{max-width:1100px}
+.panel:not(#inicio){max-width:930px}
+#poster{height:clamp(110px,21vh,210px);display:grid;place-items:center;overflow:hidden;border-radius:14px;color:white;font-size:clamp(32px,7cqw,86px);font-weight:800;letter-spacing:-.07em;position:relative;isolation:isolate;background:repeating-linear-gradient(112deg,#0d6d58 0 55px,#0d755f 55px 110px)}
+#poster:before{content:'';position:absolute;width:35%;aspect-ratio:1;border-radius:50%;border:3px solid #ffffff52;z-index:-1}
+#poster:after{content:'';position:absolute;inset:10% 8%;border:3px solid #ffffff52;z-index:-1;background:linear-gradient(90deg,transparent 49.8%,#ffffff52 49.8% 50.2%,transparent 50.2%)}
+#poster[data-id=futapa]{background:linear-gradient(120deg,#142078,#5322c4);color:#c1ff57;font-style:italic}
+#poster[data-id=sushi]{background:#251515;font-family:Georgia,serif;font-style:italic}
+#poster[data-id=sushi]:before{background:#df4925;width:25%;border:0}
+#poster[data-id=sushi]:after,#poster[data-id=bot]:after,#poster[data-id=flutter]:after{display:none}
+#poster[data-id=bot]{background:#101f39;color:#72f7d5;font-family:monospace}
+#poster[data-id=bot]:before{border-radius:16px;width:23%;aspect-ratio:1.4}
+#poster[data-id=flutter]{background:linear-gradient(45deg,#0762c8,#12b6ee)}
+#poster[data-id=flutter]:before{border-radius:28px;transform:rotate(22deg);width:23%;aspect-ratio:.56;background:#0b3582}
+#project-card{height:auto;display:grid;grid-template-columns:1fr;gap:20px;padding:24px;min-height:0}
+@container (max-width:760px){
+.hero{grid-template-columns:59% 41%}
+#inicio .action{font-size:13px;padding:10px 12px}
+#inicio .action:after{display:none}
+#inicio .panel-actions{gap:7px}
+}
+@container (max-width:590px){
+.hero{display:flex;flex-direction:column;align-items:stretch}
+.visual{width:min(75%,275px);margin:22px auto 0}
+#inicio h2{font-size:clamp(31px,10.4cqw,54px)}
+#inicio .label{font-size:10px}
+#inicio .sheet{margin-top:22px}
+#project-card{padding:12px}
+}
+@media(max-width:900px){
+.layout{--rail:min(278px,80vw)}
+.content{left:0;padding:70px 5vw 36px}
+.layout:not(.closed) .content{pointer-events:none}
+.layout:not(.closed):after{content:'';position:absolute;inset:0;background:#0a23594d;z-index:2}
+.rail-toggle{top:12px;transform:translateX(-50%);height:44px;width:44px}
+.closed .rail-toggle{transform:none}
+}
+@media(max-width:700px){.layout .name span{margin:0!important}.layout .menu{justify-content:safe center}.layout .menu-options{flex-wrap:nowrap}.layout .menu-footer{width:auto}.layout .option{text-align:left}}
+@media(prefers-reduced-motion:reduce){.layout *{transition:none!important;animation:none!important}}
+.mobile-name{display:none}
+@media(max-width:900px){.mobile-name{display:block;position:absolute;left:68px;top:22px;z-index:1;font-size:17px;font-weight:800;letter-spacing:-.04em}.mobile-name b{color:var(--blue)}.content{top:62px;padding-top:14px}.layout{background:#f4f8ff}.layout:not(.closed) .mobile-name{visibility:hidden}}
+@media(min-width:901px) and (max-width:1250px){.content{padding-inline:54px}}
+#proyectos{height:auto;min-height:0}
+#project-carousel{grid-template-rows:auto;flex:none}
+#project-card img,.stack-item img{object-fit:contain}
+.panel-about,.panel-stack,.panel-contact{max-width:1080px}
+.about-shell{display:grid;grid-template-columns:minmax(210px,260px) 1fr;gap:clamp(30px,5vw,74px);align-items:center}
+.about-photo{position:relative;aspect-ratio:1;max-width:260px;border:1px solid #bdd3f2;border-radius:24px;background:linear-gradient(145deg,#eff6ff,#d7e8ff);overflow:hidden;box-shadow:0 18px 35px #24599c14}
+.about-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.about-photo:has(img[src]) .photo-fallback{display:none}
+.photo-fallback{position:absolute;inset:0;display:grid;place-items:center;color:#2156b5;font-size:72px;font-weight:800;letter-spacing:-.1em}
+.about-copy{min-width:0}
+.about-copy h2{font-size:clamp(38px,4.4vw,68px)}
+.about-role{color:#315d93;font-size:clamp(15px,1.4vw,20px);margin-top:12px}
+.about-text{max-width:640px;color:#536f93;font-size:clamp(14px,1.25vw,17px);line-height:1.6;margin-top:17px}
+.about-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:28px}
+.about-facts article{min-width:0;padding:13px 14px;border:1px solid #d6e4f7;border-radius:15px;background:#fff;box-shadow:0 10px 24px #2153980b}
+.about-emoji{display:block;font-size:24px;line-height:1;margin-bottom:10px}
+.about-facts strong{display:block;font-size:12px;color:#1e467d}
+.about-facts small{display:block;font-size:10px;color:#6c82a0;line-height:1.4;margin-top:4px}
+.tech-groups{display:grid;gap:12px;margin-top:27px}
+.tech-group{display:grid;grid-template-columns:minmax(150px,19%) 1fr;align-items:center;gap:18px;padding:7px 0}
+.tech-group h3{display:flex;align-items:center;gap:9px;margin:0;font-size:17px;letter-spacing:-.035em;color:#173b6d}
+.tech-dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.tech-dot-web{background:#2876ef}.tech-dot-data{background:#27bf77}.tech-dot-apps{background:#875bea}.tech-dot-motion{background:#ee7aa6}
+.stack-group-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px 12px;min-width:0}
+.stack-group-grid .stack-item{display:grid;grid-template-columns:30px 1fr;align-items:center;justify-content:start;gap:8px;text-align:left;padding:4px 0;min-width:0}
+.stack-group-grid .stack-item img{width:30px;height:30px}
+.stack-group-grid .stack-item span{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.panel-contact{display:flex;align-items:center;justify-content:center}
+.contact-center{width:min(780px,100%);text-align:center}
+.contact-center .label{justify-content:center}
+.contact-center .panel-lead{margin:14px auto 0;max-width:620px}
+.contact-grid-icons{display:grid;grid-template-columns:repeat(3,1fr);max-width:510px;margin:36px auto 0;gap:28px 8px}
+.contact-choice{display:grid;place-items:center;justify-self:center;width:clamp(56px,8vw,72px);aspect-ratio:1;padding:0;border:0;background:transparent;cursor:pointer;transition:transform .22s}
+.contact-choice:is(:hover,:focus-visible){transform:translateY(-3px) scale(1.06)}
+.contact-choice:focus-visible{outline:3px solid #215cc4;outline-offset:4px}
+.contact-choice:active{transform:scale(.96)}
+.panel-contact .contact-foot,.panel-contact .contact-hint{display:none}
+@media(max-width:900px){
+.about-shell{grid-template-columns:150px 1fr;gap:20px}.about-photo{max-width:150px}.about-copy h2{font-size:clamp(30px,7vw,48px)}.about-facts{grid-column:1/-1;margin-top:18px}.about-facts article{padding:10px}.about-emoji{font-size:19px;margin-bottom:7px}.about-facts small{font-size:9px}
+.tech-group{grid-template-columns:118px 1fr;gap:10px}.stack-group-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 8px}.stack-group-grid .stack-item{grid-template-columns:22px 1fr;gap:5px}.stack-group-grid .stack-item img{width:22px;height:22px}.stack-group-grid .stack-item span{font-size:11px}
+.contact-grid-icons{gap:20px 6px;margin-top:22px}
+}
+@media(max-width:700px){
+.about-shell{grid-template-columns:1fr;text-align:center}.about-photo{width:120px;margin:0 auto}.about-copy .label{justify-content:center}.about-role{font-size:13px}.about-text{font-size:13px;line-height:1.45}.about-facts{grid-template-columns:repeat(3,1fr);text-align:left}.about-facts strong{font-size:10px}.about-facts small{display:none}.tech-groups{margin-top:15px;gap:4px}.tech-group{grid-template-columns:90px 1fr;padding:4px 0}.tech-group h3{font-size:12px}.tech-dot{width:7px;height:7px}.stack-group-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stack-group-grid .stack-item span{font-size:10px}.contact-center h2{font-size:42px}.contact-center .panel-lead{font-size:13px}.contact-grid-icons{grid-template-columns:repeat(3,1fr);max-width:390px}
+}
+@media(max-width:700px) and (max-height:650px){
+ .layout .content{padding-top:68px;padding-bottom:10px}
+ #inicio .visual{width:min(45%,180px);margin:0 auto}
+ #inicio .panel-lead{font-size:12px;line-height:1.35}
+ #inicio .panel-actions{margin-top:9px}
+ #inicio .sheet{margin-top:10px;transform:scale(.86);transform-origin:top center;margin-bottom:-34px}
+ .panel-projects .project-card{height:175px}
+ .panel-projects .project-heading{margin-bottom:7px}
+ .panel-projects .project-heading h2{font-size:25px}
+ .panel-projects .project-about p{font-size:12px;line-height:1.3}
+ .panel-projects .project-tools{padding-top:6px}
+ .panel-projects .project-tools .project-stack{font-size:11px;gap:4px 8px}
+ .panel-stack .panel-lead{display:none}
+ .panel-stack .tech-groups{margin-top:7px}
+ .panel-stack .tech-group{padding:1px 0}
+ .panel-stack .stack-group-grid .stack-item img{width:18px;height:18px}
+ .panel-stack .stack-group-grid .stack-item{grid-template-columns:18px 1fr;gap:3px}
+ .panel-stack .stack-group-grid .stack-item span{font-size:9px}
+ .panel-contact .contact-center .panel-lead{margin-top:6px}
+ .panel-contact .contact-grid-icons{margin-top:12px}
+
+
+}
+@media(max-width:350px) and (max-height:650px){
+ .layout .content{top:48px;padding-top:8px}
+ #inicio .sheet{display:none}
+ .panel-about .about-photo{width:90px}
+ .panel-about .about-copy h2{font-size:30px}
+ .panel-about .about-role{font-size:11px;margin-top:6px}
+ .panel-about .about-text{font-size:11px;margin-top:6px}
+ .panel-about .about-facts{margin-top:8px}
+ .panel-about .about-emoji{font-size:16px;margin-bottom:4px}
+ .panel-about .about-facts strong{font-size:8px}
+ .panel-projects .project-card{height:120px}
+ .panel-projects .project-tools{display:none}
+ .panel-projects .project-heading h2{font-size:22px}
+ .panel-projects .project-about p{font-size:10px}
+ .panel-stack .tech-group{grid-template-columns:78px 1fr}
+}
+@media(min-width:351px) and (max-width:500px) and (max-height:850px){
+ #inicio .sheet{transform:scale(.9);transform-origin:top center;margin-bottom:-30px}
+}
+.brand-icon{display:inline-block;width:23px;height:23px;background-position:center;background-size:contain;background-repeat:no-repeat;flex:none}
+.contact-choice .brand-icon{width:clamp(42px,6vw,58px);height:clamp(42px,6vw,58px)}
+.about-facts .brand-icon{display:block;margin-bottom:7px}
+.dialog-icon .brand-icon{width:28px;height:28px}
+@media(max-width:700px){.about-facts .brand-icon{width:17px;height:17px}}
+.mark-linkedin{background-image:url(data:image/png;base64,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)}
+.mark-github{background-image:url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iOTgiIGhlaWdodD0iOTYiIHZpZXdCb3g9IjAgMCA5OCA5NiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzczMF8yNzEyNikiPgo8cGF0aCBkPSJNNDEuNDM5NSA2OS4zODQ4QzI4LjgwNjYgNjcuODUzNSAxOS45MDYyIDU4Ljc2MTcgMTkuOTA2MiA0Ni45OTAyQzE5LjkwNjIgNDIuMjA1MSAyMS42Mjg5IDM3LjAzNzEgMjQuNSAzMy41OTE4QzIzLjI1NTkgMzAuNDMzNiAyMy40NDczIDIzLjczNDQgMjQuODgyOCAyMC45NTlDMjguNzEwOSAyMC40ODA1IDMzLjg3ODkgMjIuNDkwMiAzNi45NDE0IDI1LjI2NTZDNDAuNTc4MSAyNC4xMTcyIDQ0LjQwNjIgMjMuNTQzIDQ5LjA5NTcgMjMuNTQzQzUzLjc4NTIgMjMuNTQzIDU3LjYxMzMgMjQuMTE3MiA2MS4wNTg2IDI1LjE2OTlDNjQuMDI1NCAyMi40OTAyIDY5LjI4OTEgMjAuNDgwNSA3My4xMTcyIDIwLjk1OUM3NC40NTcgMjMuNTQzIDc0LjY0ODQgMzAuMjQyMiA3My40MDQzIDMzLjQ5NjFDNzYuNDY2OCAzNy4xMzI4IDc4LjA5MzcgNDIuMDEzNyA3OC4wOTM3IDQ2Ljk5MDJDNzguMDkzNyA1OC43NjE3IDY5LjE5MzQgNjcuNjYyMSA1Ni4zNjkxIDY5LjI4OTFDNTkuNjIzIDcxLjM5NDUgNjEuODI0MiA3NS45ODgzIDYxLjgyNDIgODEuMjUyTDYxLjgyNDIgOTEuMjA1MUM2MS44MjQyIDk0LjA3NjIgNjQuMjE2OCA5NS43MDMxIDY3LjA4NzkgOTQuNTU0N0M4NC40MTAyIDg3Ljk1MTIgOTggNzAuNjI4OSA5OCA0OS4xOTE0Qzk4IDIyLjEwNzQgNzUuOTg4MyA2LjY5NTM5ZS0wNyA0OC45MDQzIDQuMzA5ZS0wN0MyMS44MjAzIDEuOTIyNjFlLTA3IC0xLjk0NzllLTA3IDIyLjEwNzQgLTQuMzM0M2UtMDcgNDkuMTkxNEMtNi4yMDYzMWUtMDcgNzAuNDM3NSAxMy40OTQxIDg4LjA0NjkgMzEuNjc3NyA5NC42NTA0QzM0LjI2MTcgOTUuNjA3NCAzNi43NSA5My44ODQ4IDM2Ljc1IDkxLjMwMDhMMzYuNzUgODMuNjQ0NUMzNS40MTAyIDg0LjIxODggMzMuNjg3NSA4NC42MDE2IDMyLjE1NjIgODQuNjAxNkMyNS44Mzk4IDg0LjYwMTYgMjIuMTA3NCA4MS4xNTYzIDE5LjQyNzcgNzQuNzQ0MUMxOC4zNzUgNzIuMTYwMiAxNy4yMjY2IDcwLjYyODkgMTUuMDI1NCA3MC4zNDE4QzEzLjg3NyA3MC4yNDYxIDEzLjQ5NDEgNjkuNzY3NiAxMy40OTQxIDY5LjE5MzRDMTMuNDk0MSA2OC4wNDQ5IDE1LjQwODIgNjcuMTgzNiAxNy4zMjIzIDY3LjE4MzZDMjAuMDk3NyA2Ny4xODM2IDIyLjQ5MDIgNjguOTA2MyAyNC45Nzg1IDcyLjQ0NzNDMjYuODkyNiA3NS4yMjI3IDI4LjkwMjMgNzYuNDY2OCAzMS4yOTQ5IDc2LjQ2NjhDMzMuNjg3NSA3Ni40NjY4IDM1LjIxODcgNzUuNjA1NSAzNy40MTk5IDczLjQwNDNDMzkuMDQ2OSA3MS43NzczIDQwLjI5MSA3MC4zNDE4IDQxLjQzOTUgNjkuMzg0OFoiIGZpbGw9ImJsYWNrIi8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfNzMwXzI3MTI2Ij4KPHJlY3Qgd2lkdGg9Ijk4IiBoZWlnaHQ9Ijk2IiBmaWxsPSJ3aGl0ZSIvPgo8L2NsaXBQYXRoPgo8L2RlZnM+Cjwvc3ZnPgo=)}
+.mark-whatsapp{background-image:url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MjAgNzIwIj4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBmaWxsOiAjMjVkMzY2OwogICAgICB9CiAgICA8L3N0eWxlPgogIDwvZGVmcz4KICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0zNjAsMEMxNjEuMTgsMCwwLDE2MS4xOCwwLDM2MGMwLDY1LjQxLDE3LjQ1LDEyNi43NSw0Ny45NCwxNzkuNjFMMCw3MjBsMTg3LjAyLTQ0LjIxYzUxLjM0LDI4LjE4LDExMC4yOCw0NC4yMSwxNzIuOTgsNDQuMjEsMTk4LjgyLDAsMzYwLTE2MS4xOCwzNjAtMzYwUzU1OC44MiwwLDM2MCwwWk0zNjAsNjU1LjUyYy02MC4xNywwLTExNi4xMy0xNy45OC0xNjIuODItNDguODdsLTExMC40OSwyOC4xNCwzMC45OS0xMDUuNjFjLTMzLjUzLTQ3LjkzLTUzLjItMTA2LjI2LTUzLjItMTY5LjE5LDAtMTYzLjIxLDEzMi4zMS0yOTUuNTIsMjk1LjUyLTI5NS41MnMyOTUuNTIsMTMyLjMxLDI5NS41MiwyOTUuNTItMTMyLjMxLDI5NS41Mi0yOTUuNTIsMjk1LjUyWiIvPgogIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTQ0NC4zNSw0MDcuNTJsODcuMSw0MS4wNmM0LDEuODgsNi41Niw1Ljk0LDYuMiwxMC4zNC0uOTQsMTEuNDYtNS41NCwzNC40My0yNi4xMyw1NS4wMi01OC4xMiw1OC4xMi0xNjIuNDktNy42NC0xNjYuNzQtMTAuMTgtMjUuNjctMTMuNzktNTAuMDYtMzIuMjQtNzMuMTktNTUuMzYtMjMuMTItMjMuMTItNDEuNTgtNDcuNTItNTUuMzctNzMuMTktMi41NS00LjI0LTY4LjMxLTEwOC42MS0xMC4xOC0xNjYuNzQsMjAuNTktMjAuNTksNDMuNTYtMjUuMTksNTUuMDItMjYuMTMsNC40MS0uMzYsOC40NiwyLjIsMTAuMzQsNi4ybDQxLjA3LDg3LjFjMS45NCw0LjEyLDEuMDksOS4wMi0yLjEzLDEyLjI0bC0zMC42MSwzMC42MWMtNi42Miw2LjYyLTguNTYsMTYuOTMtNCwyNS4xMSwxMS4xNywyMC4wMywyNi4xOSwzOS4zMiw0My41OSw1Ny4wNywxNy43NSwxNy40LDM3LjA0LDMyLjQzLDU3LjA3LDQzLjU5LDguMTgsNC41NiwxOC40OCwyLjYyLDI1LjExLTRsMzAuNjEtMzAuNjFjMy4yMi0zLjIyLDguMTItNC4wOCwxMi4yNC0yLjEzWiIvPgo8L3N2Zz4=)}
+.mark-mail{background-image:url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjkyLjAgLSBJU0MgLS0+CjxzdmcKICBjbGFzcz0ibHVjaWRlIGx1Y2lkZS1tYWlsIgogIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKICB3aWR0aD0iMjQiCiAgaGVpZ2h0PSIyNCIKICB2aWV3Qm94PSIwIDAgMjQgMjQiCiAgZmlsbD0ibm9uZSIKICBzdHJva2U9IiMyMTVjYzQiCiAgc3Ryb2tlLXdpZHRoPSIyIgogIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIKICBzdHJva2UtbGluZWpvaW49InJvdW5kIgo+CiAgPHBhdGggZD0ibTIyIDctOC45OTEgNS43MjdhMiAyIDAgMCAxLTIuMDA5IDBMMiA3IiAvPgogIDxyZWN0IHg9IjIiIHk9IjQiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxNiIgcng9IjIiIC8+Cjwvc3ZnPgo=)}
+.mark-message-square-text{background-image:url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjkyLjAgLSBJU0MgLS0+CjxzdmcKICBjbGFzcz0ibHVjaWRlIGx1Y2lkZS1tZXNzYWdlLXNxdWFyZS10ZXh0IgogIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKICB3aWR0aD0iMjQiCiAgaGVpZ2h0PSIyNCIKICB2aWV3Qm94PSIwIDAgMjQgMjQiCiAgZmlsbD0ibm9uZSIKICBzdHJva2U9IiMyMTVjYzQiCiAgc3Ryb2tlLXdpZHRoPSIyIgogIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIKICBzdHJva2UtbGluZWpvaW49InJvdW5kIgo+CiAgPHBhdGggZD0iTTIyIDE3YTIgMiAwIDAgMS0yIDJINi44MjhhMiAyIDAgMCAwLTEuNDE0LjU4NmwtMi4yMDIgMi4yMDJBLjcxLjcxIDAgMCAxIDIgMjEuMjg2VjVhMiAyIDAgMCAxIDItMmgxNmEyIDIgMCAwIDEgMiAyeiIgLz4KICA8cGF0aCBkPSJNNyAxMWgxMCIgLz4KICA8cGF0aCBkPSJNNyAxNWg2IiAvPgogIDxwYXRoIGQ9Ik03IDdoOCIgLz4KPC9zdmc+Cg==)}
+.mark-message-circle-question-mark{background-image:url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjkyLjAgLSBJU0MgLS0+CjxzdmcKICBjbGFzcz0ibHVjaWRlIGx1Y2lkZS1tZXNzYWdlLWNpcmNsZS1xdWVzdGlvbi1tYXJrIgogIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKICB3aWR0aD0iMjQiCiAgaGVpZ2h0PSIyNCIKICB2aWV3Qm94PSIwIDAgMjQgMjQiCiAgZmlsbD0ibm9uZSIKICBzdHJva2U9IiMyMTVjYzQiCiAgc3Ryb2tlLXdpZHRoPSIyIgogIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIKICBzdHJva2UtbGluZWpvaW49InJvdW5kIgo+CiAgPHBhdGggZD0iTTIuOTkyIDE2LjM0MmEyIDIgMCAwIDEgLjA5NCAxLjE2N2wtMS4wNjUgMy4yOWExIDEgMCAwIDAgMS4yMzYgMS4xNjhsMy40MTMtLjk5OGEyIDIgMCAwIDEgMS4wOTkuMDkyIDEwIDEwIDAgMSAwLTQuNzc3LTQuNzE5IiAvPgogIDxwYXRoIGQ9Ik05IDkuNWEzIDIuNSAwIDAgMSA2IDBjMCAyLTIgMi0zIDMuNSIgLz4KICA8cGF0aCBkPSJNMTIgMTdoLjAxIiAvPgo8L3N2Zz4K)}
+.mark-code-xml{background-image:url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjkyLjAgLSBJU0MgLS0+CjxzdmcKICBjbGFzcz0ibHVjaWRlIGx1Y2lkZS1jb2RlLXhtbCIKICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgd2lkdGg9IjI0IgogIGhlaWdodD0iMjQiCiAgdmlld0JveD0iMCAwIDI0IDI0IgogIGZpbGw9Im5vbmUiCiAgc3Ryb2tlPSIjMjE1Y2M0IgogIHN0cm9rZS13aWR0aD0iMiIKICBzdHJva2UtbGluZWNhcD0icm91bmQiCiAgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIKPgogIDxwYXRoIGQ9Im0xOCAxNiA0LTQtNC00IiAvPgogIDxwYXRoIGQ9Im02IDgtNCA0IDQgNCIgLz4KICA8cGF0aCBkPSJtMTQuNSA0LTUgMTYiIC8+Cjwvc3ZnPgo=)}
+.mark-blocks{background-image:url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjkyLjAgLSBJU0MgLS0+CjxzdmcKICBjbGFzcz0ibHVjaWRlIGx1Y2lkZS1ibG9ja3MiCiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzIxNWNjNCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNMTAgMjJWN2ExIDEgMCAwIDAtMS0xSDRhMiAyIDAgMCAwLTIgMnYxMmEyIDIgMCAwIDAgMiAyaDEyYTIgMiAwIDAgMCAyLTJ2LTVhMSAxIDAgMCAwLTEtMUgyIiAvPgogIDxyZWN0IHg9IjE0IiB5PSIyIiB3aWR0aD0iOCIgaGVpZ2h0PSI4IiByeD0iMSIgLz4KPC9zdmc+Cg==)}
+.mark-workflow{background-image:url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjkyLjAgLSBJU0MgLS0+CjxzdmcKICBjbGFzcz0ibHVjaWRlIGx1Y2lkZS13b3JrZmxvdyIKICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgd2lkdGg9IjI0IgogIGhlaWdodD0iMjQiCiAgdmlld0JveD0iMCAwIDI0IDI0IgogIGZpbGw9Im5vbmUiCiAgc3Ryb2tlPSIjMjE1Y2M0IgogIHN0cm9rZS13aWR0aD0iMiIKICBzdHJva2UtbGluZWNhcD0icm91bmQiCiAgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIKPgogIDxyZWN0IHdpZHRoPSI4IiBoZWlnaHQ9IjgiIHg9IjMiIHk9IjMiIHJ4PSIyIiAvPgogIDxwYXRoIGQ9Ik03IDExdjRhMiAyIDAgMCAwIDIgMmg0IiAvPgogIDxyZWN0IHdpZHRoPSI4IiBoZWlnaHQ9IjgiIHg9IjEzIiB5PSIxMyIgcng9IjIiIC8+Cjwvc3ZnPgo=)}
 </style>
 </head>
 <body>
 <main class="layout">
-<nav class="menu" aria-label="Secciones del portfolio">
-<img class="menu-portrait" src="https://github.com/MonzonSantiago.png" alt="Foto de Santiago Monzón" width="72" height="72" decoding="async">
+<span class="mobile-name" aria-hidden="true">Santiago <b>Monzón</b></span><button class="rail-toggle" aria-controls="rail" aria-expanded="true" aria-label="Ocultar menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5L8 12L15 19"/></svg></button>
+<nav id="rail" class="menu" aria-label="Secciones del portfolio">
+<span class="mark" aria-hidden="true">SM</span><img hidden class="menu-portrait" src="https://github.com/MonzonSantiago.png" alt="Foto de Santiago Monzón" width="72" height="72" decoding="async">
 <h1 class="name"><span>SANTIAGO</span> <span>MONZÓN</span></h1>
-<p class="menu-description" data-i18n="description">Desarrollador web · Argentina</p>
+<p class="menu-description" data-i18n="description">Desarrollador de soluciones digitales</p>
 <div class="menu-options" role="tablist" aria-orientation="vertical">
 <button class="option" id="tab-inicio" data-i18n="homeTab" role="tab" aria-selected="true" aria-controls="inicio" data-panel="inicio">INICIO</button>
 <button class="option" id="tab-perfil" data-i18n="profileTab" role="tab" aria-selected="false" aria-controls="perfil" data-panel="perfil" tabindex="-1">PERFIL</button>
@@ -250,10 +485,10 @@ p { color:#566985; font-size:clamp(16px,1.6vw,20px); line-height:1.65; margin:0;
 <button class="option" id="tab-contacto" data-i18n="contactTab" role="tab" aria-selected="false" aria-controls="contacto" data-panel="contacto" tabindex="-1">CONTACTO</button>
 </div>
 <footer class="menu-footer">
-<div class="social-links" aria-label="Redes y contacto">
-<button type="button" class="social-link" data-channel="github"  data-icon-label="github" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.14c-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.97 10.97 0 0 1 5.75 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.73.8 1.18 1.83 1.18 3.08 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.13v3.16c0 .3.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></button>
-<button type="button" class="social-link" data-channel="email"  data-icon-label="email" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 5 9 7 9-7"/></svg></button>
-<button type="button" class="social-link" data-channel="whatsapp"  data-icon-label="whatsapp" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.52 3.48A11.9 11.9 0 0 0 12.03 0C5.4 0 .01 5.39 0 12.02c0 2.12.55 4.2 1.6 6.03L0 24l6.11-1.6a12.02 12.02 0 0 0 5.9 1.51h.01c6.62 0 12.01-5.39 12.02-12.02a11.92 11.92 0 0 0-3.52-8.41ZM12.02 21.9a9.94 9.94 0 0 1-5.07-1.39l-.36-.21-3.63.95.97-3.53-.23-.37a9.93 9.93 0 0 1-1.52-5.33c0-5.5 4.48-9.97 9.98-9.97a9.9 9.9 0 0 1 7.06 2.92 9.9 9.9 0 0 1 2.92 7.06c-.01 5.5-4.49 9.87-10.12 9.87Zm5.47-7.45c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.11 3.22 5.11 4.52.71.31 1.26.5 1.69.64.71.23 1.35.2 1.86.12.57-.09 1.77-.72 2.02-1.42.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg></button>
+<div class="social-links" aria-label="Redes y contacto"><a class="social-link linkedin" href="https://www.linkedin.com/in/santiago-monzon-8977b4456/" target="_blank" rel="noopener" aria-label="LinkedIn"><span aria-hidden="true" class="brand-icon mark-linkedin"></span></a>
+<button type="button" class="social-link" data-channel="github"  data-icon-label="github" aria-label="GitHub"><span aria-hidden="true" class="brand-icon mark-github"></span></button>
+<button type="button" class="social-link" data-channel="email"  data-icon-label="email" aria-label="Email"><span aria-hidden="true" class="brand-icon mark-mail"></span></button>
+<button type="button" class="social-link" data-channel="whatsapp"  data-icon-label="whatsapp" aria-label="WhatsApp"><span aria-hidden="true" class="brand-icon mark-whatsapp"></span></button>
 </div>
 <div class="language-switch" role="group" aria-label="Idioma">
 <button class="language-button" type="button" data-language="es" lang="es" aria-pressed="true" aria-label="Español">ES</button>
@@ -264,24 +499,58 @@ p { color:#566985; font-size:clamp(16px,1.6vw,20px); line-height:1.65; margin:0;
 </nav>
 <section class="content">
 <article class="panel panel-home" id="inicio" role="tabpanel" aria-labelledby="tab-inicio">
-<span class="label" data-i18n="homeLabel">Desarrollo web, con intención.</span> <h2 data-i18n="homeTitle">Creo webs que convierten.</h2>
-<p class="panel-lead" data-i18n="homeText">Para que entiendan lo que hacés, vean lo que te diferencia y sepan cómo contactarte. Diseño y desarrollo sitios claros para negocios y profesionales.</p>
-<div class="panel-actions"><button type="button" class="action solid" data-go="contacto" data-i18n="homeCTA">Contame tu idea ↗</button><button type="button" class="action " data-go="proyectos" data-i18n="workCTA">Explorar proyectos ↗</button></div>
-<div class="home-services"><h3 class="minor-heading" data-i18n="servicesLabel">En qué te puedo ayudar</h3><div class="service-columns"><div><h4 data-i18n="serviceWeb">Webs y portfolios</h4><p data-i18n="serviceWebText">Tu propuesta, tus trabajos y el contacto, bien ordenados.</p></div><div><h4 data-i18n="serviceMaps">Google Maps</h4><p data-i18n="serviceMapsText">Categorías, fotos y enlaces para una presencia local más clara.</p></div></div></div>
+<div class="hero"><div><span class="label" data-i18n="homeLabel"></span>
+<h2><span data-i18n="homeTitle"></span><br><span class="accent" data-i18n="accent"></span></h2>
+<p class="panel-lead" data-i18n="homeText"></p>
+<div class="panel-actions"><button class="action solid" data-go="contacto" data-i18n="homeCTA"></button><button class="action" data-go="proyectos" data-i18n="workCTA"></button></div>
+</div><div class="visual" aria-hidden="true">
+<svg viewBox="0 0 600 510" fill="none">
+<defs>
+<linearGradient id="glass" x2=".4" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#deeaff"/></linearGradient>
+<linearGradient id="rim" x2="0" y2="1"><stop stop-color="#b2d6ff"/><stop offset="1" stop-color="#718fe7"/></linearGradient>
+<linearGradient id="sky" x2=".65" y2="1"><stop stop-color="#60caff"/><stop offset=".52" stop-color="#287bff"/><stop offset="1" stop-color="#1343df"/></linearGradient>
+<linearGradient id="mint" x2=".4" y2="1"><stop stop-color="#b2ffef"/><stop offset="1" stop-color="#31e0b6"/></linearGradient>
+<filter id="drop" x="-60%" y="-60%" width="220%" height="240%"><feDropShadow dx="2" dy="17" stdDeviation="14" flood-color="#001568" flood-opacity=".31"/></filter>
+<path id="star" d="M0 -24 Q2 -2 22 0 Q2 2 0 24 Q-2 2 -22 0 Q-2 -2 0 -24" fill="white"/>
+</defs>
+<g class="spark"><use href="#star" transform="translate(116 83) scale(.8)"/><use href="#star" transform="translate(80 115) scale(.36)"/><use href="#star" transform="translate(535 365)"/><use href="#star" transform="translate(500 408) scale(.45)"/></g>
+<g class="window" filter="url(#drop)">
+<g transform="translate(74 141) rotate(-11) skewX(4)">
+<rect y="12" x="-5" width="410" height="292" rx="27" fill="url(#rim)"/>
+<rect width="410" height="292" rx="27" fill="url(#glass)" stroke="white" stroke-width="4"/>
+<g fill="#92afea"><circle cx="30" cy="25" r="6"/><circle cx="49" cy="25" r="6"/><circle cx="68" cy="25" r="6"/></g>
+<rect x="120" y="18" width="179" height="14" rx="7" fill="#e1ecff"/>
+<rect x="20" y="49" width="370" height="221" rx="15" fill="#fff"/>
+<g stroke="#d7e6ff" stroke-width="2"><path d="M20 99H390 M20 142H390 M20 185H390 M20 228H390 M121 49V270 M210 49V270 M300 49V270"/></g>
+<path d="M36 49H374Q390 49 390 65V92H20V65Q20 49 36 49" fill="#d4e6ff"/>
+<path stroke="#658ddc" stroke-width="8" stroke-linecap="round" d="M43 71H89 M145 71H184 M235 71H275 M323 71H364"/>
+<path stroke="#bbd2fa" stroke-width="8" stroke-linecap="round" d="M43 120H91 M43 164H77 M43 207H91 M43 248H71"/>
+<g class="bars" stroke-width="2">
+<rect x="142" y="182" width="54" height="69" rx="10" fill="#1740c4"/><rect x="147" y="178" width="51" height="68" rx="9" fill="url(#sky)" stroke="#80bfff"/>
+<rect x="229" y="147" width="54" height="104" rx="10" fill="#1740c4"/><rect x="234" y="143" width="51" height="103" rx="9" fill="url(#sky)" stroke="#80bfff"/>
+<rect x="316" y="109" width="54" height="142" rx="10" fill="#1740c4"/><rect x="321" y="105" width="51" height="141" rx="9" fill="url(#sky)" stroke="#80bfff"/>
+</g></g></g>
+<g class="badge" filter="url(#drop)"><g transform="translate(490 112) rotate(14)"><rect x="-66" y="-54" width="123" height="122" rx="35" fill="#159fa8"/><rect x="-60" y="-61" width="123" height="122" rx="35" fill="url(#mint)" stroke="#bcfff6" stroke-width="3"/><path d="M-28 0L-6 21 31 -22" stroke="#074380" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<g class="pointer" filter="url(#drop)"><g transform="translate(64 310) rotate(-7)"><path d="M0 0L131 63 82 79 113 133 80 152 49 97 14 134Z" fill="#1535af" stroke="#1535af" stroke-linejoin="round" stroke-width="12"/><path d="M4 -9L135 54 86 70 117 124 84 143 53 88 18 125Z" fill="url(#sky)" stroke="white" stroke-linejoin="round" stroke-width="10"/></g></g>
+</svg></div>
+</div><section class="sheet" aria-labelledby="demo-title">
+<div class="sheet-head"><div><strong id="demo-title" data-i18n="demo"></strong><small data-i18n="sample"></small></div><button id="compare"></button></div>
+<table><thead><tr><th data-i18n="product"></th><th data-i18n="before"></th><th data-i18n="after"></th><th data-i18n="delta"></th></tr></thead><tbody id="prices"></tbody></table>
+<div role="status" id="summary"></div></section>
 </article>
 <article class="panel panel-about" id="perfil" role="tabpanel" aria-labelledby="tab-perfil" hidden>
 <span class="label" data-i18n="profileLabel">Un poco sobre mí</span> <h2 data-i18n="profileTitle">De la idea a una experiencia que funciona.</h2>
 <p class="panel-lead" data-i18n="profileText">Soy Santiago, desarrollador web de San Antonio de Areco, Argentina. Me gusta construir interfaces que se entiendan rápido, tengan personalidad y den ganas de volver.</p><p class="profile-more" data-i18n="profileMore">Trabajo en proyectos web, aplicaciones y herramientas de comunidad. En cada uno busco resolver una necesidad concreta y cuidar cómo se usa.</p>
 <dl class="profile-details"><div><dt data-i18n="locationLabel">Dónde trabajo</dt><dd data-i18n="locationText">Argentina · de forma remota</dd></div><div><dt data-i18n="approachLabel">Mi proceso</dt><dd data-i18n="approachText">Defino los objetivos, diseño una propuesta y desarrollo la solución. Después verifico su funcionamiento y ajusto los detalles.</dd></div></dl>
-<div class="profile-social"><button type="button" class="icon-control" data-channel="github"  data-icon-label="github" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.14c-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.97 10.97 0 0 1 5.75 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.73.8 1.18 1.83 1.18 3.08 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.13v3.16c0 .3.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></button></div>
+<div class="profile-social"><button type="button" class="icon-control" data-channel="github"  data-icon-label="github" aria-label="GitHub"><span aria-hidden="true" class="brand-icon mark-github"></span></button></div>
 </article>
 <article class="panel panel-projects" id="proyectos" role="tabpanel" aria-labelledby="tab-proyectos" hidden>
 <span class="label" data-i18n="projectsLabel">Proyectos propios</span>
-<div class="project-heading"><h2 id="project-name">APA-WEB</h2><div class="project-heading-meta"><span id="project-status" class="project-status">Plataforma web</span><button type="button" class="icon-control compact" id="project-open" data-icon-label="demo" aria-label="Visitar el proyecto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6L10 14"/><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></svg></button><button type="button" class="icon-control compact" id="project-code" data-icon-label="code" aria-label="Ver código" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.14c-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.97 10.97 0 0 1 5.75 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.73.8 1.18 1.83 1.18 3.08 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.13v3.16c0 .3.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></button></div></div>
+<div class="project-heading"><h2 id="project-name">APA-WEB</h2><div class="project-heading-meta"><span id="project-status" class="project-status">Plataforma web</span><button type="button" class="icon-control compact" id="project-open" data-icon-label="demo" aria-label="Visitar el proyecto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6L10 14"/><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></svg></button><button type="button" class="icon-control compact" id="project-code" data-icon-label="code" aria-label="Ver código" hidden><span aria-hidden="true" class="brand-icon mark-github"></span></button></div></div>
 <div class="project-carousel" id="project-carousel" role="region" tabindex="0" aria-roledescription="carousel" aria-label="Proyectos">
 <button type="button" class="carousel-arrow" id="project-prev" aria-label="Proyecto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
 <div class="project-card project-summary" id="project-card">
-<div class="project-about"><h3 class="project-section-label" data-i18n="projectAbout">De qué trata</h3><p id="project-description" aria-live="polite"></p></div>
+<div id="poster" aria-hidden="true"></div><div class="project-about"><h3 class="project-section-label" data-i18n="projectAbout">De qué trata</h3><p id="project-description" aria-live="polite"></p></div>
 <div class="project-tools"><h3 class="project-section-label" data-i18n="projectTools">Tecnologías utilizadas</h3><div id="project-stack" class="project-stack"></div></div>
 </div>
 <button type="button" class="carousel-arrow" id="project-next" aria-label="Siguiente proyecto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
@@ -296,7 +565,7 @@ p { color:#566985; font-size:clamp(16px,1.6vw,20px); line-height:1.65; margin:0;
 <article class="panel panel-contact" id="contacto" role="tabpanel" aria-labelledby="tab-contacto" hidden>
 <span class="label" data-i18n="contactLabel">Hablemos</span><h2 data-i18n="contactTitle">¿Qué te gustaría construir?</h2>
 <p class="panel-lead" data-i18n="contactText">Contame qué hacés y qué querés mejorar. Podemos empezar con una idea, una web que necesita cambios o un portfolio que todavía no existe.</p>
-<div class="contact-icons" role="group" aria-label="Contacto"><button type="button" class="icon-control contact-icon" data-channel="whatsapp"  data-icon-label="whatsapp" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.52 3.48A11.9 11.9 0 0 0 12.03 0C5.4 0 .01 5.39 0 12.02c0 2.12.55 4.2 1.6 6.03L0 24l6.11-1.6a12.02 12.02 0 0 0 5.9 1.51h.01c6.62 0 12.01-5.39 12.02-12.02a11.92 11.92 0 0 0-3.52-8.41ZM12.02 21.9a9.94 9.94 0 0 1-5.07-1.39l-.36-.21-3.63.95.97-3.53-.23-.37a9.93 9.93 0 0 1-1.52-5.33c0-5.5 4.48-9.97 9.98-9.97a9.9 9.9 0 0 1 7.06 2.92 9.9 9.9 0 0 1 2.92 7.06c-.01 5.5-4.49 9.87-10.12 9.87Zm5.47-7.45c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.11 3.22 5.11 4.52.71.31 1.26.5 1.69.64.71.23 1.35.2 1.86.12.57-.09 1.77-.72 2.02-1.42.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg></button><button type="button" class="icon-control contact-icon" data-channel="email"  data-icon-label="email" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 5 9 7 9-7"/></svg></button><button type="button" class="icon-control contact-icon" data-channel="github"  data-icon-label="github" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.14c-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.97 10.97 0 0 1 5.75 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.73.8 1.18 1.83 1.18 3.08 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.13v3.16c0 .3.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></button></div>
+<div class="contact-icons" role="group" aria-label="Contacto"><button type="button" class="icon-control contact-icon" data-channel="whatsapp"  data-icon-label="whatsapp" aria-label="WhatsApp"><span aria-hidden="true" class="brand-icon mark-whatsapp"></span></button><button type="button" class="icon-control contact-icon" data-channel="email"  data-icon-label="email" aria-label="Email"><span aria-hidden="true" class="brand-icon mark-mail"></span></button><button type="button" class="icon-control contact-icon" data-channel="github"  data-icon-label="github" aria-label="GitHub"><span aria-hidden="true" class="brand-icon mark-github"></span></button></div>
 <p class="contact-hint" data-i18n="contactHint">Elegí un canal y contame un poco sobre tu idea.</p>
 <p class="contact-foot" data-i18n="contactFoot">Trabajo desde Argentina con negocios y profesionales de otros países.</p>
 </article>
@@ -336,6 +605,7 @@ panel.hidden = panel.id !== tab.dataset.panel;
 panel.classList.remove('enter');
 });
 const active = document.getElementById(tab.dataset.panel);
+document.querySelector('.content').scrollTop=0;
 void active.offsetWidth;
 active.classList.add('enter');
 }
@@ -356,26 +626,10 @@ if (next !== undefined) { event.preventDefault(); select(tabs[next]); tabs[next]
 });
 })();
 </script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
 <script>
 (() => {
-const name = document.querySelector('.name');
-const words = [...name.querySelectorAll('span')];
-function fitName() {
-  const target = Math.min(name.clientWidth, name.parentElement.clientWidth * .8);
-  words.forEach(word => {
-    word.style.fontSize = '100px';
-    const measured = word.getBoundingClientRect().width;
-    if (measured > 0) word.style.fontSize = (100 * target / measured) + 'px';
-  });
-}
-fitName();
-new ResizeObserver(fitName).observe(name);
-if (document.fonts) document.fonts.ready.then(fitName);
-})();
-</script>
-<script>
-(() => {
-const ui = {"es":{"description":"Desarrollador web · Argentina","homeTab":"INICIO","profileTab":"PERFIL","projectsTab":"PROYECTOS","techTab":"TECNOLOGÍAS","contactTab":"CONTACTO","homeLabel":"Desarrollo web, con intención.","homeTitle":"Creo webs que convierten.","homeText":"Para que entiendan lo que hacés, vean lo que te diferencia y sepan cómo contactarte. Diseño y desarrollo sitios claros para negocios y profesionales.","homeCTA":"Contame tu idea ↗","workCTA":"Explorar proyectos ↗","servicesLabel":"En qué te puedo ayudar","serviceWeb":"Webs y portfolios","serviceWebText":"Tu propuesta, tus trabajos y el contacto, bien ordenados.","serviceMaps":"Google Maps","serviceMapsText":"Categorías, fotos y enlaces para una presencia local más clara.","profileLabel":"Un poco sobre mí","profileTitle":"De la idea a una experiencia que funciona.","profileText":"Soy Santiago, desarrollador web de San Antonio de Areco, Argentina. Me gusta construir interfaces que se entiendan rápido, tengan personalidad y den ganas de volver.","profileMore":"Trabajo en proyectos web, aplicaciones y herramientas de comunidad. En cada uno busco resolver una necesidad concreta y cuidar cómo se usa.","locationLabel":"Dónde trabajo","locationText":"Argentina · de forma remota","approachLabel":"Mi proceso","approachText":"Defino los objetivos, diseño una propuesta y desarrollo la solución. Después verifico su funcionamiento y ajusto los detalles.","github":"Ver GitHub","projectsLabel":"Proyectos propios","projectsTitle":"Explorá lo que construyo.","projectChoose":"Elegir proyecto","projectNext":"Siguiente proyecto","projectPrevious":"Proyecto anterior","projectLive":"Demo publicada","projectPending":"Demo pública pendiente","projectBot":"Herramienta de Discord","projectInProgress":"En desarrollo","projectCode":"Código público","projectTech":"Construido con","launchPreview":"Explorar demo aquí","openDemo":"Visitar el proyecto","openCode":"Ver código","previewPending":"Todavía no hay una demo pública.","previewBot":"Una herramienta que funciona dentro de Discord.","previewNote":"Podés explorar la web dentro de esta pantalla o abrirla en una pestaña.","previewDefault":"Vista del proyecto","previewLaunch":"Abrir demo de APA-WEB","previewNoLive":"Podés conocer el objetivo y las tecnologías de este proyecto.","techLabel":"Tecnologías","techTitle":"Mi stack de desarrollo.","techText":"Las herramientas que uso para diseñar, desarrollar y publicar mis proyectos.","webGroup":"Web","appsGroup":"Apps","dataGroup":"Datos y publicación","motionGroup":"Animación y herramientas","techFoot":"Las tecnologías acompañan al proyecto: primero defino qué necesita la persona que lo va a usar.","contactLabel":"Hablemos","contactTitle":"¿Qué te gustaría construir?","contactText":"Contame qué hacés y qué querés mejorar. Podemos empezar con una idea, una web que necesita cambios o un portfolio que todavía no existe.","whatsappCTA":"WhatsApp","emailCTA":"Email","contactMailLabel":"También podés escribirme a","copyEmail":"Copiar email","copied":"Email copiado","copyFailed":"Seleccioná el email para copiarlo","contactFoot":"Trabajo desde Argentina con negocios y profesionales de otros países.","navigation":"Secciones del portfolio","social":"Redes y contacto","language":"Idioma","photo":"Foto de Santiago Monzón","meta":"Desarrollo web desde Argentina. Proyectos, tecnologías, portfolios y presencia en Google Maps.","contactHint":"Elegí un canal y contame un poco sobre tu idea.","projectHelp":"También podés visitar el proyecto desde el icono de arriba.","dialogExternalTitle":"Abrir una página externa","dialogExternalText":"Continuá para visitar el sitio en otra pestaña.","dialogContactTitle":"Contame tu idea","dialogContactText":"Escribí un mensaje breve antes de continuar por el canal que elegiste.","messageLabel":"¿En qué puedo ayudarte?","messagePlaceholder":"Qué hacés, qué necesitás y qué te gustaría mejorar…","messageRequired":"Escribí un mensaje de al menos 10 caracteres.","continueWhatsApp":"Continuar en WhatsApp","continueEmail":"Preparar email","continueGithub":"Abrir GitHub","continueProject":"Abrir proyecto","closeDialog":"Cerrar","emailSubject":"Consulta desde tu portfolio","projectJump":"Ver proyecto"},"en":{"description":"Web developer · Argentina","homeTab":"HOME","profileTab":"ABOUT","projectsTab":"PROJECTS","techTab":"TECHNOLOGIES","contactTab":"CONTACT","homeLabel":"Web development, with purpose.","homeTitle":"I build websites that convert.","homeText":"So people understand what you do, see what makes you different and know how to reach you. I design and build clear websites for businesses and independent professionals.","homeCTA":"Tell me your idea ↗","workCTA":"Explore projects ↗","servicesLabel":"How I can help","serviceWeb":"Websites and portfolios","serviceWebText":"Your offering, your work and your contact details, thoughtfully organized.","serviceMaps":"Google Maps","serviceMapsText":"Categories, photos and links for a clearer local presence.","profileLabel":"A little about me","profileTitle":"From an idea to an experience that works.","profileText":"I’m Santiago, a web developer from San Antonio de Areco, Argentina. I enjoy building interfaces that are easy to understand, have personality and make people want to return.","profileMore":"I work on websites, applications and community tools. In each project I aim to solve a specific need and make the experience easy to use.","locationLabel":"Where I work","locationText":"Argentina · remotely","approachLabel":"My process","approachText":"I define the goals, design a proposal and build the solution. Then I test how it works and refine the details.","github":"View GitHub","projectsLabel":"Personal projects","projectsTitle":"Explore what I build.","projectChoose":"Choose a project","projectNext":"Next project","projectPrevious":"Previous project","projectLive":"Live demo","projectPending":"Public demo coming later","projectBot":"Discord tool","projectInProgress":"In development","projectCode":"Public source","projectTech":"Built with","launchPreview":"Explore the demo here","openDemo":"Visit the project","openCode":"View source","previewPending":"There isn’t a public demo yet.","previewBot":"A tool that runs inside Discord.","previewNote":"Explore the website in this screen or open it in a new tab.","previewDefault":"Project preview","previewLaunch":"Open the APA-WEB demo","previewNoLive":"Explore this project’s purpose and technologies.","techLabel":"Technologies","techTitle":"My development stack.","techText":"The tools I use to design, build and publish my projects.","webGroup":"Web","appsGroup":"Apps","dataGroup":"Data and deployment","motionGroup":"Animation and tools","techFoot":"The tools serve the project: I start by understanding what the people using it need.","contactLabel":"Let’s talk","contactTitle":"What would you like to build?","contactText":"Tell me what you do and what you’d like to improve. We can start with an idea, a website that needs changes or a portfolio that doesn’t exist yet.","whatsappCTA":"WhatsApp","emailCTA":"Email","contactMailLabel":"You can also write to","copyEmail":"Copy email","copied":"Email copied","copyFailed":"Select the email to copy it","contactFoot":"I work from Argentina with businesses and professionals in other countries.","navigation":"Portfolio sections","social":"Social links and contact","language":"Language","photo":"Photo of Santiago Monzón","meta":"Web development from Argentina. Projects, technologies, portfolios and Google Maps presence.","contactHint":"Choose a channel and tell me a little about your idea.","projectHelp":"You can also visit the project using the icon above.","dialogExternalTitle":"Open an external page","dialogExternalText":"Continue to visit the website in a new tab.","dialogContactTitle":"Tell me your idea","dialogContactText":"Write a short message before continuing through your chosen channel.","messageLabel":"How can I help?","messagePlaceholder":"What you do, what you need and what you would like to improve…","messageRequired":"Write a message of at least 10 characters.","continueWhatsApp":"Continue on WhatsApp","continueEmail":"Prepare email","continueGithub":"Open GitHub","continueProject":"Open project","closeDialog":"Close","emailSubject":"Inquiry from your portfolio","projectJump":"View project"},"pt":{"description":"Desenvolvedor web · Argentina","homeTab":"INÍCIO","profileTab":"PERFIL","projectsTab":"PROJETOS","techTab":"TECNOLOGIAS","contactTab":"CONTATO","homeLabel":"Desenvolvimento web, com intenção.","homeTitle":"Crio sites que convertem.","homeText":"Para que as pessoas entendam o que você faz, vejam o seu diferencial e saibam como entrar em contato. Crio sites claros para negócios e profissionais.","homeCTA":"Conte sua ideia ↗","workCTA":"Explorar projetos ↗","servicesLabel":"Como posso ajudar","serviceWeb":"Sites e portfólios","serviceWebText":"Sua proposta, seus trabalhos e o contato, bem organizados.","serviceMaps":"Google Maps","serviceMapsText":"Categorias, fotos e links para uma presença local mais clara.","profileLabel":"Um pouco sobre mim","profileTitle":"Da ideia a uma experiência que funciona.","profileText":"Sou Santiago, desenvolvedor web de San Antonio de Areco, Argentina. Gosto de criar interfaces fáceis de entender, com personalidade e que dão vontade de voltar.","profileMore":"Trabalho em projetos web, aplicativos e ferramentas para comunidades. Em cada projeto, busco resolver uma necessidade concreta e cuidar da experiência de uso.","locationLabel":"Onde trabalho","locationText":"Argentina · remotamente","approachLabel":"Meu processo","approachText":"Defino os objetivos, desenho uma proposta e desenvolvo a solução. Depois testo o funcionamento e ajusto os detalhes.","github":"Ver GitHub","projectsLabel":"Projetos próprios","projectsTitle":"Explore o que eu construo.","projectChoose":"Escolher projeto","projectNext":"Próximo projeto","projectPrevious":"Projeto anterior","projectLive":"Demo publicada","projectPending":"Demo pública pendente","projectBot":"Ferramenta do Discord","projectInProgress":"Em desenvolvimento","projectCode":"Código público","projectTech":"Construído com","launchPreview":"Explorar a demo aqui","openDemo":"Visitar o projeto","openCode":"Ver código","previewPending":"Ainda não há uma demo pública.","previewBot":"Uma ferramenta que funciona dentro do Discord.","previewNote":"Explore o site nesta tela ou abra em outra aba.","previewDefault":"Visualização do projeto","previewLaunch":"Abrir demo do APA-WEB","previewNoLive":"Conheça o objetivo e as tecnologias deste projeto.","techLabel":"Tecnologias","techTitle":"Meu stack de desenvolvimento.","techText":"As ferramentas que uso para criar, desenvolver e publicar meus projetos.","webGroup":"Web","appsGroup":"Apps","dataGroup":"Dados e publicação","motionGroup":"Animação e ferramentas","techFoot":"As ferramentas acompanham o projeto: primeiro entendo o que a pessoa que vai usar precisa.","contactLabel":"Vamos conversar","contactTitle":"O que você gostaria de criar?","contactText":"Conte o que você faz e o que quer melhorar. Podemos começar com uma ideia, um site que precisa de ajustes ou um portfólio que ainda não existe.","whatsappCTA":"WhatsApp","emailCTA":"Email","contactMailLabel":"Você também pode escrever para","copyEmail":"Copiar email","copied":"Email copiado","copyFailed":"Selecione o email para copiar","contactFoot":"Trabalho da Argentina com negócios e profissionais de outros países.","navigation":"Seções do portfólio","social":"Redes e contato","language":"Idioma","photo":"Foto de Santiago Monzón","meta":"Desenvolvimento web da Argentina. Projetos, tecnologias, portfólios e presença no Google Maps.","contactHint":"Escolha um canal e conte um pouco sobre sua ideia.","projectHelp":"Você também pode visitar o projeto pelo ícone acima.","dialogExternalTitle":"Abrir uma página externa","dialogExternalText":"Continue para visitar o site em outra aba.","dialogContactTitle":"Conte sua ideia","dialogContactText":"Escreva uma mensagem breve antes de continuar pelo canal escolhido.","messageLabel":"Como posso ajudar?","messagePlaceholder":"O que você faz, do que precisa e o que gostaria de melhorar…","messageRequired":"Escreva uma mensagem com pelo menos 10 caracteres.","continueWhatsApp":"Continuar no WhatsApp","continueEmail":"Preparar email","continueGithub":"Abrir GitHub","continueProject":"Abrir projeto","closeDialog":"Fechar","emailSubject":"Consulta pelo seu portfólio","projectJump":"Ver projeto"}};
+const ui = {"es":{"description":"Desarrollador de soluciones digitales","homeTab":"INICIO","profileTab":"PERFIL","projectsTab":"PROYECTOS","techTab":"TECNOLOGÍAS","contactTab":"CONTACTO","homeLabel":"Automatización y desarrollo web","homeTitle":"Menos tiempo","homeText":"Automatizo tareas en Excel para comercios y distribuidores. También desarrollo sitios web y herramientas a medida para tu negocio.","homeCTA":"Contame qué necesitás","workCTA":"Ver proyectos","servicesLabel":"En qué te puedo ayudar","serviceWeb":"Webs y portfolios","serviceWebText":"Tu propuesta, tus trabajos y el contacto, bien ordenados.","serviceMaps":"Google Maps","serviceMapsText":"Categorías, fotos y enlaces para una presencia local más clara.","profileLabel":"Un poco sobre mí","profileTitle":"Soy Santiago Monzón.","profileText":"Estudio en la UNSAdA y trabajo desde Argentina. Me interesa lo que pasa entre recibir un archivo de un proveedor y tener un catálogo listo para vender.","profileMore":"Empiezo por entender cómo trabajás hoy. Si recibís listas con formatos distintos, por ejemplo, puedo unificarlas y separar los productos que necesitan revisión.","locationLabel":"Dónde trabajo","locationText":"Argentina · de forma remota","approachLabel":"Mi proceso","approachText":"Defino los objetivos, diseño una propuesta y desarrollo la solución. Después verifico su funcionamiento y ajusto los detalles.","github":"Ver GitHub","projectsLabel":"Proyectos propios","projectsTitle":"Explorá lo que construyo.","projectChoose":"Elegir proyecto","projectNext":"Siguiente proyecto","projectPrevious":"Proyecto anterior","projectLive":"Demo publicada","projectPending":"Demo pública pendiente","projectBot":"Herramienta de Discord","projectInProgress":"En desarrollo","projectCode":"Código público","projectTech":"Construido con","launchPreview":"Explorar demo aquí","openDemo":"Visitar el proyecto","openCode":"Ver código","previewPending":"Todavía no hay una demo pública.","previewBot":"Una herramienta que funciona dentro de Discord.","previewNote":"Podés explorar la web dentro de esta pantalla o abrirla en una pestaña.","previewDefault":"Vista del proyecto","previewLaunch":"Abrir demo de APA-WEB","previewNoLive":"Podés conocer el objetivo y las tecnologías de este proyecto.","techLabel":"Tecnologías","techTitle":"Mi stack de desarrollo.","techText":"Las herramientas que uso para diseñar, desarrollar y publicar mis proyectos.","webGroup":"Web","appsGroup":"Apps","dataGroup":"Datos y publicación","motionGroup":"Animación y herramientas","techFoot":"Las tecnologías acompañan al proyecto: primero defino qué necesita la persona que lo va a usar.","contactLabel":"Hablemos","contactTitle":"¿Qué querés resolver?","contactText":"Contame qué tarea repetís, qué archivos usás o qué necesitás que haga tu web. Con un ejemplo alcanza para empezar.","whatsappCTA":"WhatsApp","emailCTA":"Email","contactMailLabel":"También podés escribirme a","copyEmail":"Copiar email","copied":"Email copiado","copyFailed":"Seleccioná el email para copiarlo","contactFoot":"Trabajo desde Argentina con negocios y profesionales de otros países.","navigation":"Secciones del portfolio","social":"Redes y contacto","language":"Idioma","photo":"Foto de Santiago Monzón","meta":"Santiago Monzón · Automatización en Excel, limpieza de datos y desarrollo web desde Argentina.","contactHint":"Elegí un canal y contame un poco sobre tu idea.","projectHelp":"También podés visitar el proyecto desde el icono de arriba.","dialogExternalTitle":"Abrir una página externa","dialogExternalText":"Continuá para visitar el sitio en otra pestaña.","dialogContactTitle":"Contame tu idea","dialogContactText":"Escribí un mensaje breve antes de continuar por el canal que elegiste.","messageLabel":"¿En qué puedo ayudarte?","messagePlaceholder":"Qué hacés, qué necesitás y qué te gustaría mejorar…","messageRequired":"Escribí un mensaje de al menos 10 caracteres.","continueWhatsApp":"Continuar en WhatsApp","continueEmail":"Preparar email","continueGithub":"Abrir GitHub","continueProject":"Abrir proyecto","closeDialog":"Cerrar","emailSubject":"Consulta desde tu portfolio","projectJump":"Ver proyecto","accent":"copiando datos.","demo":"Control de precios","sample":"Datos de ejemplo","compare":"Comparar listas","reset":"Reiniciar","product":"Código","before":"Anterior","after":"Nuevo","delta":"Cambio","review":"Revisar","done":"2 cambios y 1 código sin precio anterior"},"en":{"description":"Digital solutions developer","homeTab":"HOME","profileTab":"ABOUT","projectsTab":"PROJECTS","techTab":"TECHNOLOGIES","contactTab":"CONTACT","homeLabel":"Automation and web development","homeTitle":"Spend less time","homeText":"I automate Excel tasks for retailers and distributors. I also build websites and custom tools for your business.","homeCTA":"Tell me what you need","workCTA":"View projects","servicesLabel":"How I can help","serviceWeb":"Websites and portfolios","serviceWebText":"Your offering, your work and your contact details, thoughtfully organized.","serviceMaps":"Google Maps","serviceMapsText":"Categories, photos and links for a clearer local presence.","profileLabel":"A little about me","profileTitle":"I'm Santiago Monzón.","profileText":"I study at UNSAdA and work from Argentina. I focus on the steps between receiving a supplier file and having a catalog ready for sale.","profileMore":"I start with your current workflow. If suppliers use different formats, I can merge their lists and flag items for review.","locationLabel":"Where I work","locationText":"Argentina · remotely","approachLabel":"My process","approachText":"I define the goals, design a proposal and build the solution. Then I test how it works and refine the details.","github":"View GitHub","projectsLabel":"Personal projects","projectsTitle":"Explore what I build.","projectChoose":"Choose a project","projectNext":"Next project","projectPrevious":"Previous project","projectLive":"Live demo","projectPending":"Public demo coming later","projectBot":"Discord tool","projectInProgress":"In development","projectCode":"Public source","projectTech":"Built with","launchPreview":"Explore the demo here","openDemo":"Visit the project","openCode":"View source","previewPending":"There isn’t a public demo yet.","previewBot":"A tool that runs inside Discord.","previewNote":"Explore the website in this screen or open it in a new tab.","previewDefault":"Project preview","previewLaunch":"Open the APA-WEB demo","previewNoLive":"Explore this project’s purpose and technologies.","techLabel":"Technologies","techTitle":"My development stack.","techText":"The tools I use to design, build and publish my projects.","webGroup":"Web","appsGroup":"Apps","dataGroup":"Data and deployment","motionGroup":"Animation and tools","techFoot":"The tools serve the project: I start by understanding what the people using it need.","contactLabel":"Let’s talk","contactTitle":"What do you need?","contactText":"Tell me about a recurring task, the files you use or what your site should do. One example is enough to get started.","whatsappCTA":"WhatsApp","emailCTA":"Email","contactMailLabel":"You can also write to","copyEmail":"Copy email","copied":"Email copied","copyFailed":"Select the email to copy it","contactFoot":"I work from Argentina with businesses and professionals in other countries.","navigation":"Portfolio sections","social":"Social links and contact","language":"Language","photo":"Photo of Santiago Monzón","meta":"Santiago Monzón · Excel automation, data cleaning and web development from Argentina.","contactHint":"Choose a channel and tell me a little about your idea.","projectHelp":"You can also visit the project using the icon above.","dialogExternalTitle":"Open an external page","dialogExternalText":"Continue to visit the website in a new tab.","dialogContactTitle":"Tell me your idea","dialogContactText":"Write a short message before continuing through your chosen channel.","messageLabel":"How can I help?","messagePlaceholder":"What you do, what you need and what you would like to improve…","messageRequired":"Write a message of at least 10 characters.","continueWhatsApp":"Continue on WhatsApp","continueEmail":"Prepare email","continueGithub":"Open GitHub","continueProject":"Open project","closeDialog":"Close","emailSubject":"Inquiry from your portfolio","projectJump":"View project","accent":"copying data.","demo":"Price comparison","sample":"Sample data","compare":"Compare lists","reset":"Reset","product":"Code","before":"Previous","after":"New","delta":"Change","review":"Review","done":"2 changes and 1 code with no previous price"},"pt":{"description":"Desenvolvedor de soluções digitais","homeTab":"INÍCIO","profileTab":"PERFIL","projectsTab":"PROJETOS","techTab":"TECNOLOGIAS","contactTab":"CONTATO","homeLabel":"Automação e desenvolvimento web","homeTitle":"Menos tempo","homeText":"Automatizo tarefas no Excel para lojas e distribuidores. Também desenvolvo sites e ferramentas sob medida para o seu negócio.","homeCTA":"Conte o que precisa","workCTA":"Ver projetos","servicesLabel":"Como posso ajudar","serviceWeb":"Sites e portfólios","serviceWebText":"Sua proposta, seus trabalhos e o contato, bem organizados.","serviceMaps":"Google Maps","serviceMapsText":"Categorias, fotos e links para uma presença local mais clara.","profileLabel":"Um pouco sobre mim","profileTitle":"Sou Santiago Monzón.","profileText":"Estudo na UNSAdA e trabalho na Argentina. Meu foco é o caminho entre receber o arquivo de um fornecedor e ter um catálogo pronto para vender.","profileMore":"Começo entendendo sua rotina. Se os fornecedores usam formatos diferentes, posso reunir as listas e separar os itens que precisam de revisão.","locationLabel":"Onde trabalho","locationText":"Argentina · remotamente","approachLabel":"Meu processo","approachText":"Defino os objetivos, desenho uma proposta e desenvolvo a solução. Depois testo o funcionamento e ajusto os detalhes.","github":"Ver GitHub","projectsLabel":"Projetos próprios","projectsTitle":"Explore o que eu construo.","projectChoose":"Escolher projeto","projectNext":"Próximo projeto","projectPrevious":"Projeto anterior","projectLive":"Demo publicada","projectPending":"Demo pública pendente","projectBot":"Ferramenta do Discord","projectInProgress":"Em desenvolvimento","projectCode":"Código público","projectTech":"Construído com","launchPreview":"Explorar a demo aqui","openDemo":"Visitar o projeto","openCode":"Ver código","previewPending":"Ainda não há uma demo pública.","previewBot":"Uma ferramenta que funciona dentro do Discord.","previewNote":"Explore o site nesta tela ou abra em outra aba.","previewDefault":"Visualização do projeto","previewLaunch":"Abrir demo do APA-WEB","previewNoLive":"Conheça o objetivo e as tecnologias deste projeto.","techLabel":"Tecnologias","techTitle":"Meu stack de desenvolvimento.","techText":"As ferramentas que uso para criar, desenvolver e publicar meus projetos.","webGroup":"Web","appsGroup":"Apps","dataGroup":"Dados e publicação","motionGroup":"Animação e ferramentas","techFoot":"As ferramentas acompanham o projeto: primeiro entendo o que a pessoa que vai usar precisa.","contactLabel":"Vamos conversar","contactTitle":"O que você quer resolver?","contactText":"Conte qual tarefa você repete, quais arquivos usa ou o que seu site precisa fazer. Um exemplo já ajuda.","whatsappCTA":"WhatsApp","emailCTA":"Email","contactMailLabel":"Você também pode escrever para","copyEmail":"Copiar email","copied":"Email copiado","copyFailed":"Selecione o email para copiar","contactFoot":"Trabalho da Argentina com negócios e profissionais de outros países.","navigation":"Seções do portfólio","social":"Redes e contato","language":"Idioma","photo":"Foto de Santiago Monzón","meta":"Santiago Monzón · Automação em Excel, limpeza de dados e desenvolvimento web na Argentina.","contactHint":"Escolha um canal e conte um pouco sobre sua ideia.","projectHelp":"Você também pode visitar o projeto pelo ícone acima.","dialogExternalTitle":"Abrir uma página externa","dialogExternalText":"Continue para visitar o site em outra aba.","dialogContactTitle":"Conte sua ideia","dialogContactText":"Escreva uma mensagem breve antes de continuar pelo canal escolhido.","messageLabel":"Como posso ajudar?","messagePlaceholder":"O que você faz, do que precisa e o que gostaria de melhorar…","messageRequired":"Escreva uma mensagem com pelo menos 10 caracteres.","continueWhatsApp":"Continuar no WhatsApp","continueEmail":"Preparar email","continueGithub":"Abrir GitHub","continueProject":"Abrir projeto","closeDialog":"Fechar","emailSubject":"Consulta pelo seu portfólio","projectJump":"Ver projeto","accent":"copiando dados.","demo":"Controle de preços","sample":"Dados de exemplo","compare":"Comparar listas","reset":"Reiniciar","product":"Código","before":"Anterior","after":"Novo","delta":"Variação","review":"Revisar","done":"2 alterações e 1 código sem preço anterior"}};
 Object.assign(ui.es,{"projectLocal":"Demo local interactiva","previewAPA":"El sitio publicado permite explorar ligas, equipos y torneos. Abrilo con el icono superior: su configuración impide incrustarlo en otra web.","previewNative":"Aplicación móvil; no es una página web incrustable.","previewError":"La interacción no pudo iniciarse. Podés abrir la demo con el icono superior.","previewLegacy":"Demo de diseño anterior · ejemplos ilustrativos, sin resultados comerciales verificados."});
 Object.assign(ui.en,{"projectLocal":"Interactive local demo","previewAPA":"Explore leagues, teams and tournaments on the live site. Open it using the icon above: its settings prevent embedding on another website.","previewNative":"Mobile application; this is not an embeddable website.","previewError":"The interaction could not start. Open the demo using the icon above.","previewLegacy":"Previous design demo · illustrative examples, without verified business results."});
 Object.assign(ui.pt,{"projectLocal":"Demo local interativa","previewAPA":"Explore ligas, equipes e torneios no site publicado. Abra pelo ícone acima: sua configuração impede a incorporação em outro site.","previewNative":"Aplicativo móvel; não é uma página web incorporável.","previewError":"A interação não pôde iniciar. Abra a demo pelo ícone acima.","previewLegacy":"Demo de design anterior · exemplos ilustrativos, sem resultados comerciais verificados."});
@@ -396,6 +650,9 @@ const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)'
 const stackFiles = Object.fromEntries(Object.values(stacks).flat().map(([file,name])=>[name,file]));
 
 function renderProject() {
+ const poster=document.querySelector('#poster');
+ poster.dataset.id=projects[projectIndex].id;
+ poster.textContent=['APA','FUT','SushiSoul','>_','FutAPA'][projectIndex];
  const project=projects[projectIndex];
  document.getElementById('project-name').textContent=project.name;
  document.getElementById('project-status').textContent=project.types[language];
@@ -431,13 +688,15 @@ document.getElementById('project-carousel').addEventListener('keydown',event=>{
  event.preventDefault(); const direction=event.key==='ArrowLeft'?-1:1; chooseProject(projectIndex+direction,direction);
 });
 function renderStack() {
- const grid = document.getElementById('stack-grid'); grid.replaceChildren();
- stacks[stack].forEach(([file,name],index) => {
-  const item = document.createElement('div'); item.className='stack-item'; item.style.setProperty('--i',index);
-  const img = document.createElement('img'); img.src='assets/logos/'+file+'.svg'; img.alt=''; img.width=48; img.height=48;
-  const label = document.createElement('span'); label.textContent=name; item.append(img,label); grid.append(item);
+ document.querySelectorAll('[data-stack-grid]').forEach(grid=>{
+  grid.replaceChildren();
+  const group=grid.dataset.stackGrid;
+  (stacks[group]||[]).forEach(([file,name],index)=>{
+   const item=document.createElement('div');item.className='stack-item';item.style.setProperty('--i',index);
+   const img=document.createElement('img');img.src='assets/logos/'+file+'.svg';img.alt='';img.width=48;img.height=48;
+   const label=document.createElement('span');label.textContent=name;item.append(img,label);grid.append(item);
+  });
  });
- document.querySelectorAll('[data-stack]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.stack === stack)));
 }
 document.querySelectorAll('[data-stack]').forEach(button=>button.addEventListener('click',()=>{stack=button.dataset.stack;renderStack();}));
 document.querySelectorAll('[data-go]').forEach(button=>button.addEventListener('click',()=>document.getElementById('tab-'+button.dataset.go).click()));
@@ -448,14 +707,15 @@ function updateDialog() {
  document.getElementById('dialog-description').textContent=contact?text('dialogContactText'):(selectedAction.name?selectedAction.name+'. ':'')+text('dialogExternalText');
  document.getElementById('message-field').hidden=!contact;
  message.required=contact; message.placeholder=text('messagePlaceholder'); message.setCustomValidity('');
- const key={email:'continueEmail',whatsapp:'continueWhatsApp',github:'continueGithub',demo:'continueProject',code:'continueGithub'}[selectedAction.kind];
+ const key={email:'continueEmail',whatsapp:'continueWhatsApp',github:'continueGithub',linkedin:'continueLinkedin',demo:'continueProject',code:'continueGithub'}[selectedAction.kind];
  document.getElementById('dialog-continue').textContent=text(key);
  document.getElementById('dialog-close').setAttribute('aria-label',text('closeDialog'));
 }
 function openDialog(kind,opener,url=null,name=null) {
  selectedAction={kind,opener,url,name};
  message.value='';
- document.getElementById('dialog-icon').replaceChildren(opener.querySelector('svg').cloneNode(true));
+ const icon=opener.querySelector('svg')||opener.querySelector('.brand-icon');
+ document.getElementById('dialog-icon').replaceChildren(icon?icon.cloneNode(true):document.createTextNode('•'));
  updateDialog(); dialog.showModal();
  if(kind==='email' || kind==='whatsapp') message.focus();
  else document.getElementById('dialog-continue').focus();
@@ -483,16 +743,72 @@ form.addEventListener('submit',event=>{
  } else if(kind==='whatsapp') {
    destination='https://wa.me/'+['54','2325','458638'].join('')+'?text='+encodeURIComponent(inquiry);
  } else if(kind==='github') destination='https://github.com/'+'MonzonSantiago';
+ else if(kind==='linkedin') destination='https://www.linkedin.com/in/santiago-monzon-8977b4456/';
  if(!destination) return;
  window.open(destination,'_blank','noopener,noreferrer');
  dialog.close();
 });
+const compare=document.querySelector('#compare');
+let compared=false;
+function drawPrices(){
+ const body=document.querySelector('#prices');
+ body.replaceChildren();
+ const format=new Intl.NumberFormat(document.documentElement.lang==='es'?'es-AR':document.documentElement.lang);
+ for(const [code,prev,next] of [['AR-104',1200,1380],['BL-208',2500,2375],['CX-052',null,950]]){
+  const row=body.insertRow();
+  const delta=prev===null?text('review'):format.format(Math.round((next-prev)*100/prev))+'%';
+  for(const value of [code,prev===null?'—':format.format(prev),format.format(next),compared?(prev&&next>prev?'+':'')+delta:'—']) row.insertCell().textContent=value;
+  if(compared)row.className=prev===null?'review':'changed';
+ }
+ compare.textContent=text(compared?'reset':'compare');
+ document.querySelector('#summary').textContent=compared?text('done'):'';
+}
+compare.onclick=()=>{compared=!compared;drawPrices()};
+
+const layout=document.querySelector('.layout'),nav=document.querySelector('.menu'),toggle=document.querySelector('.rail-toggle'),content=document.querySelector('.content');
+const compact=matchMedia('(max-width:900px)');
+const menuLabels={es:['Mostrar menú','Ocultar menú'],en:['Show menu','Hide menu'],pt:['Mostrar menu','Ocultar menu']};
+function updateToggle(){
+ const open=!layout.classList.contains('closed');
+ toggle.setAttribute('aria-expanded',String(open));
+ toggle.title=menuLabels[language][+open];
+ toggle.setAttribute('aria-label',toggle.title);
+ nav.inert=!open;
+ content.inert=compact.matches&&open;
+}
+function setOpen(open){
+ layout.classList.toggle('closed',!open);
+ updateToggle();
+}
+setOpen(!compact.matches);
+compact.addEventListener('change',()=>setOpen(!compact.matches));
+toggle.onclick=()=>setOpen(layout.classList.contains('closed'));
+layout.addEventListener('click',e=>{
+ if(compact.matches&&(e.target===layout||e.target.closest('.option'))){
+ setOpen(false);toggle.focus({preventScroll:true});
+ }
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!dialog.open&&!nav.inert){setOpen(false);toggle.focus()}
+});
+window.addEventListener('load',()=>{
+ if(!window.gsap)return;
+ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)',()=>{
+ const tl=gsap.timeline({defaults:{ease:'power3.out'}});
+ tl.from('.window',{y:25,opacity:0,duration:.68})
+ .from('.bars',{scaleY:0,transformOrigin:'50% 100%',duration:.62},.18)
+ .from('.pointer,.badge',{y:18,scale:.8,opacity:0,transformOrigin:'center',duration:.56,stagger:.12},.27)
+ .from('.spark',{opacity:0,duration:.45},.6);
+ gsap.to('.badge',{y:-8,duration:2.9,repeat:2,yoyo:true,ease:'sine.inOut'});
+ });
+});
+
 function changeLanguage(next,animate = true) {
- language=ui[next]?next:'es';
+ language=ui[next]?next:'es';updateToggle();
  document.querySelectorAll('[data-i18n]').forEach(node=>{node.textContent=text(node.dataset.i18n);});
  document.querySelectorAll('[data-language]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.language === language)));
  document.querySelectorAll('[data-icon-label]').forEach(button=>{
-   const key={github:'github',email:'emailCTA',whatsapp:'whatsappCTA',demo:'openDemo',code:'openCode'}[button.dataset.iconLabel];
+   const key={github:'github',linkedin:'linkedin',email:'emailCTA',whatsapp:'whatsappCTA',demo:'openDemo',code:'openCode'}[button.dataset.iconLabel];
    button.setAttribute('aria-label',text(key)); button.setAttribute('title',text(key));
  });
  document.querySelectorAll('.project-dot').forEach((dot,index)=>dot.setAttribute('aria-label',text('projectJump')+': '+projects[index].name));
@@ -507,18 +823,87 @@ function changeLanguage(next,animate = true) {
  document.getElementById('project-next').setAttribute('aria-label',text('projectNext'));
  document.getElementById('project-carousel').setAttribute('aria-label',text('projectsLabel'));
  document.getElementById('project-dots').setAttribute('aria-label',text('projectChoose'));
- document.querySelector('.stack-categories').setAttribute('aria-label',text('techLabel'));
+ const stackCategories=document.querySelector('.stack-categories'); if(stackCategories) stackCategories.setAttribute('aria-label',text('techLabel'));
  document.querySelector('.contact-icons').setAttribute('aria-label',text('contactLabel'));
  document.getElementById('dialog-close').setAttribute('aria-label',text('closeDialog'));
- renderProject(); updateDialog();
+ renderProject(); updateDialog(); drawPrices();
  const panel=document.querySelector('.panel:not([hidden])');
  if(animate && panel.animate && !reducedMotion()) panel.animate([{opacity:.5,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:240,easing:'ease-out'});
  try {localStorage.setItem('portfolio-language',language);} catch {}
 }
+function applyApprovedDesign(){
+ Object.assign(ui.es,{profileLabel:'Sobre mí',profileTitle:'Santiago Monzón.',profileRole:'Estudiante en UNSAdA · Argentina · trabajo remoto',profileText:'Estoy aprendiendo software, construyo proyectos web y disfruto crear herramientas claras y útiles que resuelvan necesidades reales.',factInterestTitle:'Lo que me interesa',factInterestText:'Desarrollo web, datos y automatización',factBuildTitle:'Lo que estoy construyendo',factBuildText:'Proyectos propios y herramientas útiles',factWorkTitle:'Cómo trabajo',factWorkText:'De forma curiosa, ordenada y práctica',webGroup:'Web',appsGroup:'Apps',dataGroup:'Datos',motionGroup:'Diseño y herramientas',contactLabel:'Hablemos',contactTitle:'¿Hablamos?',contactText:'Contame tu idea, una consulta o la tarea que querés mejorar.',linkedin:'LinkedIn',contactHint:'Elegí un canal para escribirme.'});
+ Object.assign(ui.en,{profileLabel:'About me',profileTitle:'Santiago Monzón.',profileRole:'UNSAdA student · Argentina · remote work',profileText:'I am learning software, building web projects and enjoying the process of creating clear, useful tools for real needs.',factInterestTitle:'What interests me',factInterestText:'Web development, data and automation',factBuildTitle:'What I am building',factBuildText:'Personal projects and useful tools',factWorkTitle:'How I work',factWorkText:'Curiously, carefully and practically',webGroup:'Web',appsGroup:'Apps',dataGroup:'Data',motionGroup:'Design and tools',contactLabel:'Let’s talk',contactTitle:'Shall we talk?',contactText:'Tell me about your idea, question or task you want to improve.',linkedin:'LinkedIn',contactHint:'Choose a channel to write to me.'});
+ Object.assign(ui.pt,{profileLabel:'Sobre mim',profileTitle:'Santiago Monzón.',profileRole:'Estudante da UNSAdA · Argentina · trabalho remoto',profileText:'Estou aprendendo software, construindo projetos web e gostando de criar ferramentas claras e úteis para necessidades reais.',factInterestTitle:'O que me interessa',factInterestText:'Desenvolvimento web, dados e automação',factBuildTitle:'O que estou construindo',factBuildText:'Projetos próprios e ferramentas úteis',factWorkTitle:'Como trabalho',factWorkText:'Com curiosidade, organização e prática',webGroup:'Web',appsGroup:'Apps',dataGroup:'Dados',motionGroup:'Design e ferramentas',contactLabel:'Vamos conversar',contactTitle:'Vamos conversar?',contactText:'Conte sua ideia, dúvida ou tarefa que você quer melhorar.',linkedin:'LinkedIn',contactHint:'Escolha um canal para escrever para mim.'});
+ ui.es.continueLinkedin='Abrir LinkedIn';ui.en.continueLinkedin='Open LinkedIn';ui.pt.continueLinkedin='Abrir LinkedIn';
+ document.getElementById('perfil').innerHTML=`
+  <div class="about-shell"><div class="about-photo"><img src="https://github.com/MonzonSantiago.png" alt="" width="260" height="260" decoding="async"><span class="photo-fallback">SM</span></div>
+   <div class="about-copy"><span class="label" data-i18n="profileLabel"></span><h2 data-i18n="profileTitle"></h2><p class="about-role" data-i18n="profileRole"></p><p class="about-text" data-i18n="profileText"></p>
+    <div class="about-facts"><article><span aria-hidden="true" class="brand-icon mark-code-xml"></span><strong data-i18n="factInterestTitle"></strong><small data-i18n="factInterestText"></small></article><article><span aria-hidden="true" class="brand-icon mark-blocks"></span><strong data-i18n="factBuildTitle"></strong><small data-i18n="factBuildText"></small></article><article><span aria-hidden="true" class="brand-icon mark-workflow"></span><strong data-i18n="factWorkTitle"></strong><small data-i18n="factWorkText"></small></article></div>
+   </div></div>`;
+ document.getElementById('tecnologias').innerHTML=`
+  <span class="label" data-i18n="techLabel"></span><h2 data-i18n="techTitle"></h2><p class="panel-lead" data-i18n="techText"></p><div class="tech-groups" role="list" aria-label="Tecnologías">
+   <section class="tech-group" role="listitem"><h3><span class="tech-dot tech-dot-web"></span><span data-i18n="webGroup"></span></h3><div class="stack-group-grid" data-stack-grid="web"></div></section>
+   <section class="tech-group" role="listitem"><h3><span class="tech-dot tech-dot-data"></span><span data-i18n="dataGroup"></span></h3><div class="stack-group-grid" data-stack-grid="data"></div></section>
+   <section class="tech-group" role="listitem"><h3><span class="tech-dot tech-dot-apps"></span><span data-i18n="appsGroup"></span></h3><div class="stack-group-grid" data-stack-grid="apps"></div></section>
+   <section class="tech-group" role="listitem"><h3><span class="tech-dot tech-dot-motion"></span><span data-i18n="motionGroup"></span></h3><div class="stack-group-grid" data-stack-grid="motion"></div></section></div>`;
+ document.getElementById('contacto').innerHTML=`
+  <div class="contact-center"><span class="label" data-i18n="contactLabel"></span><h2 data-i18n="contactTitle"></h2><p class="panel-lead" data-i18n="contactText"></p><div class="contact-icons contact-grid-icons" role="group" aria-label="Contacto">
+   <button type="button" class="contact-choice" data-channel="whatsapp" aria-label="WhatsApp"><span aria-hidden="true" class="brand-icon mark-whatsapp"></span></button><button type="button" class="contact-choice" data-channel="email" aria-label="Email"><span aria-hidden="true" class="brand-icon mark-mail"></span></button><button type="button" class="contact-choice" data-channel="linkedin" aria-label="LinkedIn"><span aria-hidden="true" class="brand-icon mark-linkedin"></span></button>
+   <button type="button" class="contact-choice" data-channel="github" aria-label="GitHub"><span aria-hidden="true" class="brand-icon mark-github"></span></button><button type="button" class="contact-choice" data-channel="email" aria-label="Mensaje"><span aria-hidden="true" class="brand-icon mark-message-square-text"></span></button><button type="button" class="contact-choice" data-channel="whatsapp" aria-label="Consulta"><span aria-hidden="true" class="brand-icon mark-message-circle-question-mark"></span></button>
+  </div></div>`;
+ document.querySelectorAll('[data-channel]').forEach(button=>button.addEventListener('click',()=>openDialog(button.dataset.channel,button)));
+}
 document.querySelectorAll('[data-language]').forEach(button=>button.addEventListener('click',()=>changeLanguage(button.dataset.language)));
-renderStack(); changeLanguage(language,false);
+applyApprovedDesign(); renderStack(); changeLanguage(language,false);
 })();
 </script>
+<!-- Lucide
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
 </body>
 </html>
+
 
