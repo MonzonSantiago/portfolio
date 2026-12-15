@@ -454,6 +454,48 @@ body{font-family:Manrope,Arial,sans-serif;overflow:hidden}
 @media(min-width:351px) and (max-width:500px) and (max-height:850px){
  #inicio .sheet{transform:scale(.9);transform-origin:top center;margin-bottom:-30px}
 }
+#contacto h2{max-width:none;margin:0 auto 14px;font-size:clamp(38px,6cqw,62px);font-weight:800}
+#contacto .contact-center{background:radial-gradient(ellipse at 50% 65%,#dceaff 0%,transparent 69%);padding:3vh 0}
+#contacto .contact-choice{position:relative}
+#contacto .contact-choice:after{content:"";position:absolute;bottom:-6px;width:64%;height:6px;background:#15449235;border-radius:50%;filter:blur(5px);transition:opacity .22s}
+#contacto .contact-choice:hover:after{opacity:.45}
+#tecnologias .tech-group{grid-template-columns:25% 1fr;padding:13px 0}
+#tecnologias .stack-group-grid{display:flex;flex-wrap:wrap;gap:16px 28px}
+#tecnologias .stack-item{display:flex;flex-direction:row;gap:8px}
+#tecnologias .stack-item span{font-size:15px;overflow:visible}
+#tecnologias .stack-item img{width:31px;height:31px}
+#tecnologias h2{max-width:none}
+@media(min-width:701px){
+ #inicio .hero{display:grid;grid-template-columns:56% 44%}
+ #inicio .visual{width:min(100%,57vh);justify-self:center;margin:0}
+ #inicio h2{font-size:clamp(32px,min(5.9cqw,8.5vh),74px)}
+ #inicio .sheet{margin-top:3vh}
+ @container(max-width:650px){#inicio .hero{grid-template-columns:65% 35%}#inicio .action{font-size:12px;padding:9px}}
+}
+@media(min-width:701px) and (max-height:720px){
+ #proyectos #project-card{padding-block:15px}
+ #inicio .visual{max-width:52vh}
+ #inicio .sheet-head{padding:8px 15px}
+ #inicio .sheet :is(td,th){padding:6px 15px}
+ #inicio .panel-lead{font-size:15px;line-height:1.4}
+ #inicio .panel-actions{margin-top:14px}
+ #inicio h2{margin-bottom:12px}
+ .layout .content{padding-block:2vh}
+}
+@media(min-width:701px) and (max-width:900px){.layout .content{padding-top:62px;padding-bottom:10px}}
+@container(max-width:810px){
+ #tecnologias .tech-group{grid-template-columns:1fr;gap:6px;padding:3px 0}
+ #tecnologias .stack-group-grid{gap:8px 16px}
+ #tecnologias .stack-item span{font-size:13px}
+ #tecnologias .stack-item img{width:24px;height:24px}
+}
+@media(max-width:700px){
+ #tecnologias h2{font-size:29px;margin-bottom:12px}
+ #tecnologias .tech-groups{gap:14px}
+ #tecnologias .tech-group h3{font-size:15px}
+ #tecnologias .stack-group-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}
+ #tecnologias .stack-item{padding:2px 0}
+}
 .brand-icon{display:inline-block;width:23px;height:23px;background-position:center;background-size:contain;background-repeat:no-repeat;flex:none}
 .contact-choice .brand-icon{width:clamp(42px,6vw,58px);height:clamp(42px,6vw,58px)}
 .about-facts .brand-icon{display:block;margin-bottom:7px}
@@ -637,7 +679,7 @@ Object.assign(ui.es,{"projectAbout":"De qué trata","projectTools":"Tecnologías
 Object.assign(ui.en,{"projectAbout":"About the project","projectTools":"Technologies used"});
 Object.assign(ui.pt,{"projectAbout":"Sobre o projeto","projectTools":"Tecnologias utilizadas"});
 const projects = [{"id":"apa","name":"APA-WEB","status":"projectLive","url":"https://www.psoargentina.com","icon":"web","stack":["Next.js","React","TypeScript","Supabase","PostgreSQL"],"descriptions":{"es":"Una plataforma para organizar la comunidad de Pro Soccer Online: ligas, equipos, torneos, partidos y rankings.","en":"A platform for the Pro Soccer Online community: leagues, teams, tournaments, matches and rankings.","pt":"Uma plataforma para a comunidade de Pro Soccer Online: ligas, equipes, torneios, partidas e rankings."},"types":{"es":"Plataforma web","en":"Web platform","pt":"Plataforma web"}},{"id":"futapa","name":"FutAPA · Web","status":"projectInProgress","icon":"app","stack":["Next.js","React","TypeScript"],"descriptions":{"es":"Prototipo con colección de cartas, apertura de sobres, recompensas diarias y progreso guardado localmente.","en":"A prototype with card collections, pack opening, daily rewards and locally saved progress.","pt":"Protótipo com coleção de cartas, abertura de pacotes, recompensas diárias e progresso salvo localmente."},"types":{"es":"Prototipo web","en":"Web prototype","pt":"Protótipo web"}},{"id":"sushi","name":"SushiSoul Web","status":"projectPending","icon":"web","stack":["Next.js","React","TypeScript","Motion"],"descriptions":{"es":"Landing gastronómica para presentar la marca, la carta y los locales, con acceso a la app de pedidos.","en":"A restaurant landing page presenting the brand, menu and locations, with access to the ordering app.","pt":"Landing page de gastronomia para apresentar a marca, o cardápio e os locais, com acesso ao aplicativo de pedidos."},"types":{"es":"Landing gastronómica","en":"Restaurant landing page","pt":"Landing de gastronomia"}},{"id":"bot","name":"ApaBotMix","status":"projectBot","icon":"bot","stack":["C#",".NET","DSharpPlus","SQLite"],"descriptions":{"es":"Bot de Discord para organizar partidas: colas por roles, selección de capitanes, draft y rankings.","en":"A Discord bot for organizing matches: role queues, captain selection, drafts and rankings.","pt":"Bot do Discord para organizar partidas: filas por função, seleção de capitães, draft e rankings."},"types":{"es":"Bot de Discord","en":"Discord bot","pt":"Bot do Discord"}},{"id":"flutter","name":"FutAPA · Flutter","status":"projectInProgress","icon":"app","stack":["Flutter","Dart"],"descriptions":{"es":"Versión móvil de FutAPA para explorar la experiencia como aplicación. Versión pública pendiente.","en":"A mobile version of FutAPA, exploring the experience as an app. Public release pending.","pt":"Versão móvel do FutAPA para explorar a experiência como aplicativo. Versão pública pendente."},"types":{"es":"Prototipo móvil","en":"Mobile prototype","pt":"Protótipo móvel"}}];
-const stacks = {"web":[["react","React"],["nextjs","Next.js"],["typescript","TypeScript"],["javascript","JavaScript"],["html5","HTML"],["css3","CSS"],["tailwind","Tailwind CSS"],["nodejs","Node.js"]],"apps":[["flutter","Flutter"],["dart","Dart"],["csharp","C#"],["dotnet",".NET"]],"data":[["supabase","Supabase"],["postgresql","PostgreSQL"],["sqlite","SQLite"],["vercel","Vercel"]],"motion":[["gsap","GSAP"],["motion","Motion"],["git","Git"],["github","GitHub"]]};
+const stacks = {web:[["html5","HTML"],["css3","CSS"],["javascript","JavaScript"],["gsap","GSAP"]],data:[["excel","Excel"],["postgresql","PostgreSQL"],["sqlite","SQLite"]],motion:[["git","Git"],["github","GitHub"]]};
 let language = 'es';
 try { const saved = localStorage.getItem('portfolio-language'); if (ui[saved]) language = saved; } catch {}
 let projectIndex = 0, stack = 'web', cardAnimation = null, selectedAction = null;
@@ -647,7 +689,8 @@ const form = document.getElementById('action-form');
 const message = document.getElementById('inquiry-message');
 const text = key => ui[language][key];
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const stackFiles = Object.fromEntries(Object.values(stacks).flat().map(([file,name])=>[name,file]));
+const projectStacks = {"web":[["react","React"],["nextjs","Next.js"],["typescript","TypeScript"],["javascript","JavaScript"],["html5","HTML"],["css3","CSS"],["tailwind","Tailwind CSS"],["nodejs","Node.js"]],"apps":[["flutter","Flutter"],["dart","Dart"],["csharp","C#"],["dotnet",".NET"]],"data":[["supabase","Supabase"],["postgresql","PostgreSQL"],["sqlite","SQLite"],["vercel","Vercel"]],"motion":[["gsap","GSAP"],["motion","Motion"],["git","Git"],["github","GitHub"]]};
+const stackFiles = Object.fromEntries(Object.values(projectStacks).flat().map(([file,name])=>[name,file]));
 
 function renderProject() {
  const poster=document.querySelector('#poster');
@@ -664,7 +707,7 @@ function renderProject() {
  const tags=document.getElementById('project-stack');tags.replaceChildren();
  project.stack.forEach(name=>{
   const span=document.createElement('span'),file=stackFiles[name];
-  if(file){const img=document.createElement('img');img.src='assets/logos/'+file+'.svg';img.alt='';span.append(img);}
+  if(file){const img=document.createElement('img');img.src=file==='excel'?'data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMTA3YzQxIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+TWljcm9zb2Z0IEV4Y2VsPC90aXRsZT48cGF0aCBkPSJNMjMgMS41cS40MSAwIC43LjMuMy4yOS4zLjd2MTlxMCAuNDEtLjMuNy0uMjkuMy0uNy4zSDdxLS40MSAwLS43LS4zLS4zLS4yOS0uMy0uN1YxOEgxcS0uNDEgMC0uNy0uMy0uMy0uMjktLjMtLjdWN3EwLS40MS4zLS43US41OCA2IDEgNmg1VjIuNXEwLS40MS4zLS43LjI5LS4zLjctLjN6TTYgMTMuMjhsMS40MiAyLjY2aDIuMTRsLTIuMzgtMy44NyAyLjM0LTMuOEg3LjQ2bC0xLjMgMi40LS4wNS4wOC0uMDQuMDktLjY0LTEuMjgtLjY2LTEuMjlIMi41OWwyLjI3IDMuODItMi40OCAzLjg1aDIuMTZ6TTE0LjI1IDIxdi0zSDcuNXYzem0wLTQuNXYtMy43NUgxMnYzLjc1em0wLTUuMjVWNy41SDEydjMuNzV6bTAtNS4yNVYzSDcuNXYzem04LjI1IDE1di0zaC02Ljc1djN6bTAtNC41di0zLjc1aC02Ljc1djMuNzV6bTAtNS4yNVY3LjVoLTYuNzV2My43NXptMC01LjI1VjNoLTYuNzV2M1oiLz48L3N2Zz4=':'assets/logos/'+file+'.svg';img.alt='';span.append(img);}
   span.append(document.createTextNode(name));tags.append(span);
  });
 }
@@ -693,7 +736,7 @@ function renderStack() {
   const group=grid.dataset.stackGrid;
   (stacks[group]||[]).forEach(([file,name],index)=>{
    const item=document.createElement('div');item.className='stack-item';item.style.setProperty('--i',index);
-   const img=document.createElement('img');img.src='assets/logos/'+file+'.svg';img.alt='';img.width=48;img.height=48;
+   const img=document.createElement('img');img.src=file==='excel'?'data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMTA3YzQxIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+TWljcm9zb2Z0IEV4Y2VsPC90aXRsZT48cGF0aCBkPSJNMjMgMS41cS40MSAwIC43LjMuMy4yOS4zLjd2MTlxMCAuNDEtLjMuNy0uMjkuMy0uNy4zSDdxLS40MSAwLS43LS4zLS4zLS4yOS0uMy0uN1YxOEgxcS0uNDEgMC0uNy0uMy0uMy0uMjktLjMtLjdWN3EwLS40MS4zLS43US41OCA2IDEgNmg1VjIuNXEwLS40MS4zLS43LjI5LS4zLjctLjN6TTYgMTMuMjhsMS40MiAyLjY2aDIuMTRsLTIuMzgtMy44NyAyLjM0LTMuOEg3LjQ2bC0xLjMgMi40LS4wNS4wOC0uMDQuMDktLjY0LTEuMjgtLjY2LTEuMjlIMi41OWwyLjI3IDMuODItMi40OCAzLjg1aDIuMTZ6TTE0LjI1IDIxdi0zSDcuNXYzem0wLTQuNXYtMy43NUgxMnYzLjc1em0wLTUuMjVWNy41SDEydjMuNzV6bTAtNS4yNVYzSDcuNXYzem04LjI1IDE1di0zaC02Ljc1djN6bTAtNC41di0zLjc1aC02Ljc1djMuNzV6bTAtNS4yNVY3LjVoLTYuNzV2My43NXptMC01LjI1VjNoLTYuNzV2M1oiLz48L3N2Zz4=':'assets/logos/'+file+'.svg';img.alt='';img.width=48;img.height=48;
    const label=document.createElement('span');label.textContent=name;item.append(img,label);grid.append(item);
   });
  });
@@ -835,6 +878,9 @@ function applyApprovedDesign(){
  Object.assign(ui.es,{profileLabel:'Sobre mí',profileTitle:'Santiago Monzón.',profileRole:'Estudiante en UNSAdA · Argentina · trabajo remoto',profileText:'Estoy aprendiendo software, construyo proyectos web y disfruto crear herramientas claras y útiles que resuelvan necesidades reales.',factInterestTitle:'Lo que me interesa',factInterestText:'Desarrollo web, datos y automatización',factBuildTitle:'Lo que estoy construyendo',factBuildText:'Proyectos propios y herramientas útiles',factWorkTitle:'Cómo trabajo',factWorkText:'De forma curiosa, ordenada y práctica',webGroup:'Web',appsGroup:'Apps',dataGroup:'Datos',motionGroup:'Diseño y herramientas',contactLabel:'Hablemos',contactTitle:'¿Hablamos?',contactText:'Contame tu idea, una consulta o la tarea que querés mejorar.',linkedin:'LinkedIn',contactHint:'Elegí un canal para escribirme.'});
  Object.assign(ui.en,{profileLabel:'About me',profileTitle:'Santiago Monzón.',profileRole:'UNSAdA student · Argentina · remote work',profileText:'I am learning software, building web projects and enjoying the process of creating clear, useful tools for real needs.',factInterestTitle:'What interests me',factInterestText:'Web development, data and automation',factBuildTitle:'What I am building',factBuildText:'Personal projects and useful tools',factWorkTitle:'How I work',factWorkText:'Curiously, carefully and practically',webGroup:'Web',appsGroup:'Apps',dataGroup:'Data',motionGroup:'Design and tools',contactLabel:'Let’s talk',contactTitle:'Shall we talk?',contactText:'Tell me about your idea, question or task you want to improve.',linkedin:'LinkedIn',contactHint:'Choose a channel to write to me.'});
  Object.assign(ui.pt,{profileLabel:'Sobre mim',profileTitle:'Santiago Monzón.',profileRole:'Estudante da UNSAdA · Argentina · trabalho remoto',profileText:'Estou aprendendo software, construindo projetos web e gostando de criar ferramentas claras e úteis para necessidades reais.',factInterestTitle:'O que me interessa',factInterestText:'Desenvolvimento web, dados e automação',factBuildTitle:'O que estou construindo',factBuildText:'Projetos próprios e ferramentas úteis',factWorkTitle:'Como trabalho',factWorkText:'Com curiosidade, organização e prática',webGroup:'Web',appsGroup:'Apps',dataGroup:'Dados',motionGroup:'Design e ferramentas',contactLabel:'Vamos conversar',contactTitle:'Vamos conversar?',contactText:'Conte sua ideia, dúvida ou tarefa que você quer melhorar.',linkedin:'LinkedIn',contactHint:'Escolha um canal para escrever para mim.'});
+ Object.assign(ui.es,{"contactLabel":"Contacto","contactTitle":"Hablemos","contactText":"¿Qué tarea te gustaría automatizar? ¿Tenés un proyecto web en mente?","techTitle":"Con qué trabajo","techText":"Uso Excel para comparar listas de precios y SQL para consultar datos.","dataGroup":"Datos","webGroup":"Esta web","motionGroup":"Control de versiones"});
+ Object.assign(ui.en,{"contactLabel":"Contact","contactTitle":"Let’s talk","contactText":"What would you like to automate? Have a website in mind?","techTitle":"Tools I use","techText":"I use Excel to compare price lists and SQL to query data.","dataGroup":"Data","webGroup":"This site","motionGroup":"Version control"});
+ Object.assign(ui.pt,{"contactLabel":"Contato","contactTitle":"Vamos conversar","contactText":"Qual tarefa você quer automatizar? Tem um site em mente?","techTitle":"Ferramentas que uso","techText":"Uso Excel para comparar listas de preços e SQL para consultar dados.","dataGroup":"Dados","webGroup":"Este site","motionGroup":"Controle de versão"});
  ui.es.continueLinkedin='Abrir LinkedIn';ui.en.continueLinkedin='Open LinkedIn';ui.pt.continueLinkedin='Abrir LinkedIn';
  document.getElementById('perfil').innerHTML=`
   <div class="about-shell"><div class="about-photo"><img src="https://github.com/MonzonSantiago.png" alt="" width="260" height="260" decoding="async"><span class="photo-fallback">SM</span></div>
@@ -845,7 +891,7 @@ function applyApprovedDesign(){
   <span class="label" data-i18n="techLabel"></span><h2 data-i18n="techTitle"></h2><p class="panel-lead" data-i18n="techText"></p><div class="tech-groups" role="list" aria-label="Tecnologías">
    <section class="tech-group" role="listitem"><h3><span class="tech-dot tech-dot-web"></span><span data-i18n="webGroup"></span></h3><div class="stack-group-grid" data-stack-grid="web"></div></section>
    <section class="tech-group" role="listitem"><h3><span class="tech-dot tech-dot-data"></span><span data-i18n="dataGroup"></span></h3><div class="stack-group-grid" data-stack-grid="data"></div></section>
-   <section class="tech-group" role="listitem"><h3><span class="tech-dot tech-dot-apps"></span><span data-i18n="appsGroup"></span></h3><div class="stack-group-grid" data-stack-grid="apps"></div></section>
+
    <section class="tech-group" role="listitem"><h3><span class="tech-dot tech-dot-motion"></span><span data-i18n="motionGroup"></span></h3><div class="stack-group-grid" data-stack-grid="motion"></div></section></div>`;
  document.getElementById('contacto').innerHTML=`
   <div class="contact-center"><span class="label" data-i18n="contactLabel"></span><h2 data-i18n="contactTitle"></h2><p class="panel-lead" data-i18n="contactText"></p><div class="contact-icons contact-grid-icons" role="group" aria-label="Contacto">
