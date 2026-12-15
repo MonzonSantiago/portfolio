@@ -370,99 +370,89 @@ body{font-family:Manrope,Arial,sans-serif;overflow:hidden}
 #proyectos{height:auto;min-height:0}
 #project-carousel{grid-template-rows:auto;flex:none}
 #project-card img,.stack-item img{object-fit:contain}
-.layout{--ease:720ms cubic-bezier(.65,0,.2,1)}
-.layout .rail-toggle{width:44px;height:44px;border:3px solid white;border-radius:50%;color:white;background:linear-gradient(145deg,#4288ff,#1643d4);box-shadow:0 5px 14px #0d43b641,0 1px 3px #00228230;transition:left var(--ease),transform var(--ease),box-shadow .25s}
-.layout .rail-toggle:hover{box-shadow:0 0 0 5px #2563eb15,0 6px 20px #0d43b655}
-.layout .rail-toggle:active svg{scale:.78}
-.rail-toggle svg{transition:transform .65s cubic-bezier(.4,0,.15,1),scale .18s}
-.closed .rail-toggle svg{transform:rotate(-180deg)}
-.closed .rail-toggle{left:7px}
-.layout .content{padding-block:2.5dvh;align-items:safe center}
-#demo-open{display:inline-flex;align-items:center;gap:9px;background:none;border:0;color:#174ec2;font:700 14px Manrope,Arial;cursor:pointer;padding:10px 0;margin-top:14px}
-#demo-open:before{content:'';border:6px solid transparent;border-left:9px solid currentColor;border-right:0}
-#demo-open:hover{text-decoration:underline}
-#prices-dialog{width:min(600px,94vw);border:none;border-radius:20px;padding:0;background:white;color:var(--ink)}
-#prices-dialog::backdrop{background:#112a5577;backdrop-filter:blur(6px)}
-#prices-dialog .sheet{margin:0;border:none}
-#prices-dialog form{text-align:right;padding:12px}
-#prices-dialog[open]{animation:panel-in .36s ease both}
-@media(prefers-reduced-motion:no-preference){
-.visual>svg{animation:floatSheet 5.4s ease-in-out infinite}
-.panel.enter .visual{animation:lift .68s cubic-bezier(.25,.7,.24,1)}
-@keyframes floatSheet{0%,100%{transform:translateY(5px) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}
-@keyframes lift{from{opacity:0;transform:translateY(18px) scale(.94)}}
-}
-@media(min-width:901px){.content{padding-inline:max(58px,4vw)}}
-@media(max-height:760px),(max-width:700px){
-.layout .menu{padding-block:14px}
-.layout .mark{margin-bottom:10px;width:38px;height:38px}
-.layout .menu-footer,.layout .menu-description{margin-block:9px}
-.layout .option{min-height:40px;padding:6px 0}
-.layout .name{margin:0}
-.panel .label{margin-bottom:9px}
-.panel:not(#inicio) h2{font-size:clamp(26px,4.5cqw,38px);margin-bottom:12px}
-#poster{height:clamp(72px,15dvh,128px)}
-#project-card{padding:14px;gap:12px}
-.project-tools{padding-top:10px}
-.project-section-label{margin-bottom:5px}
-.project-about p,.panel:not(#inicio) .panel-lead,.panel-about p{font-size:15px;line-height:1.45}
-.project-tools .project-stack{gap:6px 10px;font-size:13px}
-.project-tools .project-stack img{width:17px;height:17px}
-.project-heading{margin-bottom:12px}
-.profile-details{margin:14px 0;padding-top:12px;gap:10px}
-.stack-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-height:0}
-.stack-item{gap:6px}
-.stack-item img{width:32px;height:32px}
-.stack-item span{font-size:16px}
-.stack-categories{margin:12px 0;gap:0 14px}
-.tech-foot,.contact-foot{display:none}
-}
-@container (max-width:590px){
-.hero{align-items:center}
-.visual{width:min(68%,31dvh);margin:6px auto}
-#inicio .panel-actions{margin-top:16px}
-#inicio .label{margin-bottom:12px}
-#inicio h2{margin-bottom:14px}
-#demo-open{margin-top:5px}
+.panel-about,.panel-stack,.panel-contact{max-width:1080px}
+.about-shell{display:grid;grid-template-columns:minmax(210px,260px) 1fr;gap:clamp(30px,5vw,74px);align-items:center}
+.about-photo{position:relative;aspect-ratio:1;max-width:260px;border:1px solid #bdd3f2;border-radius:24px;background:linear-gradient(145deg,#eff6ff,#d7e8ff);overflow:hidden;box-shadow:0 18px 35px #24599c14}
+.about-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.about-photo:has(img[src]) .photo-fallback{display:none}
+.photo-fallback{position:absolute;inset:0;display:grid;place-items:center;color:#2156b5;font-size:72px;font-weight:800;letter-spacing:-.1em}
+.about-copy{min-width:0}
+.about-copy h2{font-size:clamp(38px,4.4vw,68px)}
+.about-role{color:#315d93;font-size:clamp(15px,1.4vw,20px);margin-top:12px}
+.about-text{max-width:640px;color:#536f93;font-size:clamp(14px,1.25vw,17px);line-height:1.6;margin-top:17px}
+.about-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:28px}
+.about-facts article{min-width:0;padding:13px 14px;border:1px solid #d6e4f7;border-radius:15px;background:#fff;box-shadow:0 10px 24px #2153980b}
+.about-emoji{display:block;font-size:24px;line-height:1;margin-bottom:10px}
+.about-facts strong{display:block;font-size:12px;color:#1e467d}
+.about-facts small{display:block;font-size:10px;color:#6c82a0;line-height:1.4;margin-top:4px}
+.tech-groups{display:grid;gap:12px;margin-top:27px}
+.tech-group{display:grid;grid-template-columns:minmax(150px,19%) 1fr;align-items:center;gap:18px;padding:7px 0}
+.tech-group h3{display:flex;align-items:center;gap:9px;margin:0;font-size:17px;letter-spacing:-.035em;color:#173b6d}
+.tech-dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.tech-dot-web{background:#2876ef}.tech-dot-data{background:#27bf77}.tech-dot-apps{background:#875bea}.tech-dot-motion{background:#ee7aa6}
+.stack-group-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px 12px;min-width:0}
+.stack-group-grid .stack-item{display:grid;grid-template-columns:30px 1fr;align-items:center;justify-content:start;gap:8px;text-align:left;padding:4px 0;min-width:0}
+.stack-group-grid .stack-item img{width:30px;height:30px}
+.stack-group-grid .stack-item span{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.panel-contact{display:flex;align-items:center;justify-content:center}
+.contact-center{width:min(780px,100%);text-align:center}
+.contact-center .label{justify-content:center}
+.contact-center .panel-lead{margin:14px auto 0;max-width:620px}
+.contact-grid-icons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:32px auto 0;max-width:720px}
+.contact-choice{appearance:none;border:1px solid #d5e3f6;background:#fff;border-radius:17px;min-height:116px;padding:18px 10px;color:#1d477e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;cursor:pointer;box-shadow:0 10px 24px #204c920b;transition:transform .3s,box-shadow .3s,border-color .3s}
+.contact-choice:hover{transform:translateY(-5px);border-color:#91baff;box-shadow:0 15px 27px #204c9218}
+.contact-emoji{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#e8f2ff;color:#1f63d4;font-size:23px;font-weight:800}
+.contact-choice strong{font-size:13px}
+.panel-contact .contact-foot,.panel-contact .contact-hint{display:none}
+@media(max-width:900px){
+.about-shell{grid-template-columns:150px 1fr;gap:20px}.about-photo{max-width:150px}.about-copy h2{font-size:clamp(30px,7vw,48px)}.about-facts{grid-column:1/-1;margin-top:18px}.about-facts article{padding:10px}.about-emoji{font-size:19px;margin-bottom:7px}.about-facts small{font-size:9px}
+.tech-group{grid-template-columns:118px 1fr;gap:10px}.stack-group-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 8px}.stack-group-grid .stack-item{grid-template-columns:22px 1fr;gap:5px}.stack-group-grid .stack-item img{width:22px;height:22px}.stack-group-grid .stack-item span{font-size:11px}
+.contact-grid-icons{gap:8px;margin-top:22px}.contact-choice{min-height:87px;padding:11px 5px}.contact-emoji{width:34px;height:34px;font-size:18px}.contact-choice strong{font-size:11px}
 }
 @media(max-width:700px){
-.content{padding-inline:5vw}
-.project-heading-meta{flex-wrap:wrap}
-#project-card{padding:10px}
-.project-carousel{grid-template-columns:22px minmax(0,1fr) 22px;gap:3px}
-#project-description{font-size:14px}
-.profile-details dd{line-height:1.4}
+.about-shell{grid-template-columns:1fr;text-align:center}.about-photo{width:120px;margin:0 auto}.about-copy .label{justify-content:center}.about-role{font-size:13px}.about-text{font-size:13px;line-height:1.45}.about-facts{grid-template-columns:repeat(3,1fr);text-align:left}.about-facts strong{font-size:10px}.about-facts small{display:none}.tech-groups{margin-top:15px;gap:4px}.tech-group{grid-template-columns:90px 1fr;padding:4px 0}.tech-group h3{font-size:12px}.tech-dot{width:7px;height:7px}.stack-group-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stack-group-grid .stack-item span{font-size:10px}.contact-center h2{font-size:42px}.contact-center .panel-lead{font-size:13px}.contact-grid-icons{grid-template-columns:repeat(3,1fr);max-width:390px}.contact-choice{min-height:82px}
 }
-@media(max-height:700px) and (max-width:700px){
-#inicio h2{font-size:clamp(30px,9cqw,39px)}
-.visual{width:min(52%,26dvh)}
-#inicio .panel-lead{font-size:14px;line-height:1.42}
-#inicio .action{padding:8px;font-size:12px;min-height:40px}
-#inicio .panel-actions{margin-top:10px}
-#poster{height:68px}
-#project-card{gap:7px}
-.project-heading{gap:5px}
-.project-tools .project-stack img{display:none}
-.profile-details>div:first-child,.contact-hint,.panel-stack .panel-lead{display:none}
+@media(max-width:700px) and (max-height:650px){
+ .layout .content{padding-top:68px;padding-bottom:10px}
+ #inicio .visual{width:min(45%,180px);margin:0 auto}
+ #inicio .panel-lead{font-size:12px;line-height:1.35}
+ #inicio .panel-actions{margin-top:9px}
+ #inicio .sheet{margin-top:10px;transform:scale(.86);transform-origin:top center;margin-bottom:-34px}
+ .panel-projects .project-card{height:175px}
+ .panel-projects .project-heading{margin-bottom:7px}
+ .panel-projects .project-heading h2{font-size:25px}
+ .panel-projects .project-about p{font-size:12px;line-height:1.3}
+ .panel-projects .project-tools{padding-top:6px}
+ .panel-projects .project-tools .project-stack{font-size:11px;gap:4px 8px}
+ .panel-stack .panel-lead{display:none}
+ .panel-stack .tech-groups{margin-top:7px}
+ .panel-stack .tech-group{padding:1px 0}
+ .panel-stack .stack-group-grid .stack-item img{width:18px;height:18px}
+ .panel-stack .stack-group-grid .stack-item{grid-template-columns:18px 1fr;gap:3px}
+ .panel-stack .stack-group-grid .stack-item span{font-size:9px}
+ .panel-contact .contact-center .panel-lead{margin-top:6px}
+ .panel-contact .contact-grid-icons{margin-top:12px}
+ .panel-contact .contact-choice{min-height:68px}
+ .panel-contact .contact-emoji{width:28px;height:28px;font-size:15px}
 }
-@media(max-height:540px){
-.layout .menu{display:grid;grid-template-columns:1fr;align-content:safe center;gap:0}
-.layout .menu .name,.layout .mark,.layout .menu-description,.menu-footer:before{display:none}
-.layout .menu-options,.layout .menu-footer{grid-column:1;grid-row:auto;margin:0}
-.layout .menu-footer{display:flex;flex-wrap:wrap}
-.layout .option{min-height:32px}
-.layout .content{top:0;padding:12px 6vw 12px 68px}
-.mobile-name{display:none}
-.hero{display:grid;grid-template-columns:65% 35%}
-.visual{width:92%}
-#inicio h2{font-size:32px;margin-bottom:8px}
-#inicio .label,.panel:not(#inicio) .label,.panel-stack .panel-lead,.profile-details,.contact-hint,#poster{display:none}
-#inicio .panel-lead{font-size:14px;line-height:1.35}
-#inicio .panel-actions{margin-top:10px}
-#demo-open{margin-top:0}
-.stack-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-.stack-item img{width:24px;height:24px}
-.stack-item span{font-size:14px}
+@media(max-width:350px) and (max-height:650px){
+ .layout .content{top:48px;padding-top:8px}
+ #inicio .sheet{display:none}
+ .panel-about .about-photo{width:90px}
+ .panel-about .about-copy h2{font-size:30px}
+ .panel-about .about-role{font-size:11px;margin-top:6px}
+ .panel-about .about-text{font-size:11px;margin-top:6px}
+ .panel-about .about-facts{margin-top:8px}
+ .panel-about .about-emoji{font-size:16px;margin-bottom:4px}
+ .panel-about .about-facts strong{font-size:8px}
+ .panel-projects .project-card{height:120px}
+ .panel-projects .project-tools{display:none}
+ .panel-projects .project-heading h2{font-size:22px}
+ .panel-projects .project-about p{font-size:10px}
+ .panel-stack .tech-group{grid-template-columns:78px 1fr}
+}
+@media(min-width:351px) and (max-width:500px) and (max-height:850px){
+ #inicio .sheet{transform:scale(.9);transform-origin:top center;margin-bottom:-30px}
 }
 </style>
 </head>
@@ -499,7 +489,7 @@ body{font-family:Manrope,Arial,sans-serif;overflow:hidden}
 <h2><span data-i18n="homeTitle"></span><br><span class="accent" data-i18n="accent"></span></h2>
 <p class="panel-lead" data-i18n="homeText"></p>
 <div class="panel-actions"><button class="action solid" data-go="contacto" data-i18n="homeCTA"></button><button class="action" data-go="proyectos" data-i18n="workCTA"></button></div>
-<button id="demo-open" aria-haspopup="dialog" data-i18n="tryIt"></button></div><div class="visual" aria-hidden="true">
+</div><div class="visual" aria-hidden="true">
 <svg viewBox="0 0 600 510" fill="none">
 <defs>
 <linearGradient id="glass" x2=".4" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#deeaff"/></linearGradient>
@@ -529,7 +519,11 @@ body{font-family:Manrope,Arial,sans-serif;overflow:hidden}
 <g class="badge" filter="url(#drop)"><g transform="translate(490 112) rotate(14)"><rect x="-66" y="-54" width="123" height="122" rx="35" fill="#159fa8"/><rect x="-60" y="-61" width="123" height="122" rx="35" fill="url(#mint)" stroke="#bcfff6" stroke-width="3"/><path d="M-28 0L-6 21 31 -22" stroke="#074380" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></g></g>
 <g class="pointer" filter="url(#drop)"><g transform="translate(64 310) rotate(-7)"><path d="M0 0L131 63 82 79 113 133 80 152 49 97 14 134Z" fill="#1535af" stroke="#1535af" stroke-linejoin="round" stroke-width="12"/><path d="M4 -9L135 54 86 70 117 124 84 143 53 88 18 125Z" fill="url(#sky)" stroke="white" stroke-linejoin="round" stroke-width="10"/></g></g>
 </svg></div>
-</div></article>
+</div><section class="sheet" aria-labelledby="demo-title">
+<div class="sheet-head"><div><strong id="demo-title" data-i18n="demo"></strong><small data-i18n="sample"></small></div><button id="compare"></button></div>
+<table><thead><tr><th data-i18n="product"></th><th data-i18n="before"></th><th data-i18n="after"></th><th data-i18n="delta"></th></tr></thead><tbody id="prices"></tbody></table>
+<div role="status" id="summary"></div></section>
+</article>
 <article class="panel panel-about" id="perfil" role="tabpanel" aria-labelledby="tab-perfil" hidden>
 <span class="label" data-i18n="profileLabel">Un poco sobre mí</span> <h2 data-i18n="profileTitle">De la idea a una experiencia que funciona.</h2>
 <p class="panel-lead" data-i18n="profileText">Soy Santiago, desarrollador web de San Antonio de Areco, Argentina. Me gusta construir interfaces que se entiendan rápido, tengan personalidad y den ganas de volver.</p><p class="profile-more" data-i18n="profileMore">Trabajo en proyectos web, aplicaciones y herramientas de comunidad. En cada uno busco resolver una necesidad concreta y cuidar cómo se usa.</p>
@@ -562,11 +556,7 @@ body{font-family:Manrope,Arial,sans-serif;overflow:hidden}
 <p class="contact-foot" data-i18n="contactFoot">Trabajo desde Argentina con negocios y profesionales de otros países.</p>
 </article>
 </section>
-</main><dialog id="prices-dialog" aria-labelledby="demo-title"><section class="sheet" aria-labelledby="demo-title">
-<div class="sheet-head"><div><strong id="demo-title" data-i18n="demo"></strong><small data-i18n="sample"></small></div><button id="compare"></button></div>
-<table><thead><tr><th data-i18n="product"></th><th data-i18n="before"></th><th data-i18n="after"></th><th data-i18n="delta"></th></tr></thead><tbody id="prices"></tbody></table>
-<div role="status" id="summary"></div></section>
-<form method="dialog"><button class="action" data-i18n="closeDialog"></button></form></dialog>
+</main>
 <dialog id="action-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
 <form id="action-form">
 <button type="button" class="dialog-close" id="dialog-close" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
@@ -684,13 +674,15 @@ document.getElementById('project-carousel').addEventListener('keydown',event=>{
  event.preventDefault(); const direction=event.key==='ArrowLeft'?-1:1; chooseProject(projectIndex+direction,direction);
 });
 function renderStack() {
- const grid = document.getElementById('stack-grid'); grid.replaceChildren();
- stacks[stack].forEach(([file,name],index) => {
-  const item = document.createElement('div'); item.className='stack-item'; item.style.setProperty('--i',index);
-  const img = document.createElement('img'); img.src='assets/logos/'+file+'.svg'; img.alt=''; img.width=48; img.height=48;
-  const label = document.createElement('span'); label.textContent=name; item.append(img,label); grid.append(item);
+ document.querySelectorAll('[data-stack-grid]').forEach(grid=>{
+  grid.replaceChildren();
+  const group=grid.dataset.stackGrid;
+  (stacks[group]||[]).forEach(([file,name],index)=>{
+   const item=document.createElement('div');item.className='stack-item';item.style.setProperty('--i',index);
+   const img=document.createElement('img');img.src='assets/logos/'+file+'.svg';img.alt='';img.width=48;img.height=48;
+   const label=document.createElement('span');label.textContent=name;item.append(img,label);grid.append(item);
+  });
  });
- document.querySelectorAll('[data-stack]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.stack === stack)));
 }
 document.querySelectorAll('[data-stack]').forEach(button=>button.addEventListener('click',()=>{stack=button.dataset.stack;renderStack();}));
 document.querySelectorAll('[data-go]').forEach(button=>button.addEventListener('click',()=>document.getElementById('tab-'+button.dataset.go).click()));
@@ -701,14 +693,15 @@ function updateDialog() {
  document.getElementById('dialog-description').textContent=contact?text('dialogContactText'):(selectedAction.name?selectedAction.name+'. ':'')+text('dialogExternalText');
  document.getElementById('message-field').hidden=!contact;
  message.required=contact; message.placeholder=text('messagePlaceholder'); message.setCustomValidity('');
- const key={email:'continueEmail',whatsapp:'continueWhatsApp',github:'continueGithub',demo:'continueProject',code:'continueGithub'}[selectedAction.kind];
+ const key={email:'continueEmail',whatsapp:'continueWhatsApp',github:'continueGithub',linkedin:'continueLinkedin',demo:'continueProject',code:'continueGithub'}[selectedAction.kind];
  document.getElementById('dialog-continue').textContent=text(key);
  document.getElementById('dialog-close').setAttribute('aria-label',text('closeDialog'));
 }
 function openDialog(kind,opener,url=null,name=null) {
  selectedAction={kind,opener,url,name};
  message.value='';
- document.getElementById('dialog-icon').replaceChildren(opener.querySelector('svg').cloneNode(true));
+ const icon=opener.querySelector('svg')||opener.querySelector('.contact-emoji');
+ document.getElementById('dialog-icon').replaceChildren(icon?icon.cloneNode(true):document.createTextNode('•'));
  updateDialog(); dialog.showModal();
  if(kind==='email' || kind==='whatsapp') message.focus();
  else document.getElementById('dialog-continue').focus();
@@ -736,15 +729,11 @@ form.addEventListener('submit',event=>{
  } else if(kind==='whatsapp') {
    destination='https://wa.me/'+['54','2325','458638'].join('')+'?text='+encodeURIComponent(inquiry);
  } else if(kind==='github') destination='https://github.com/'+'MonzonSantiago';
+ else if(kind==='linkedin') destination='https://www.linkedin.com/in/santiago-monzon-8977b4456/';
  if(!destination) return;
  window.open(destination,'_blank','noopener,noreferrer');
  dialog.close();
 });
-ui.es.tryIt='Probar el comparador de precios';
-ui.en.tryIt='Try the price comparison';
-ui.pt.tryIt='Testar o comparador de preços';
-const pricesDialog=document.querySelector('#prices-dialog');
-document.querySelector('#demo-open').onclick=()=>pricesDialog.showModal();
 const compare=document.querySelector('#compare');
 let compared=false;
 function drawPrices(){
@@ -786,7 +775,7 @@ layout.addEventListener('click',e=>{
  }
 });
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&!dialog.open&&!pricesDialog.open&&!nav.inert){setOpen(false);toggle.focus()}
+ if(e.key==='Escape'&&!dialog.open&&!nav.inert){setOpen(false);toggle.focus()}
 });
 window.addEventListener('load',()=>{
  if(!window.gsap)return;
@@ -805,7 +794,7 @@ function changeLanguage(next,animate = true) {
  document.querySelectorAll('[data-i18n]').forEach(node=>{node.textContent=text(node.dataset.i18n);});
  document.querySelectorAll('[data-language]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.language === language)));
  document.querySelectorAll('[data-icon-label]').forEach(button=>{
-   const key={github:'github',email:'emailCTA',whatsapp:'whatsappCTA',demo:'openDemo',code:'openCode'}[button.dataset.iconLabel];
+   const key={github:'github',linkedin:'linkedin',email:'emailCTA',whatsapp:'whatsappCTA',demo:'openDemo',code:'openCode'}[button.dataset.iconLabel];
    button.setAttribute('aria-label',text(key)); button.setAttribute('title',text(key));
  });
  document.querySelectorAll('.project-dot').forEach((dot,index)=>dot.setAttribute('aria-label',text('projectJump')+': '+projects[index].name));
@@ -820,7 +809,7 @@ function changeLanguage(next,animate = true) {
  document.getElementById('project-next').setAttribute('aria-label',text('projectNext'));
  document.getElementById('project-carousel').setAttribute('aria-label',text('projectsLabel'));
  document.getElementById('project-dots').setAttribute('aria-label',text('projectChoose'));
- document.querySelector('.stack-categories').setAttribute('aria-label',text('techLabel'));
+ const stackCategories=document.querySelector('.stack-categories'); if(stackCategories) stackCategories.setAttribute('aria-label',text('techLabel'));
  document.querySelector('.contact-icons').setAttribute('aria-label',text('contactLabel'));
  document.getElementById('dialog-close').setAttribute('aria-label',text('closeDialog'));
  renderProject(); updateDialog(); drawPrices();
@@ -828,8 +817,31 @@ function changeLanguage(next,animate = true) {
  if(animate && panel.animate && !reducedMotion()) panel.animate([{opacity:.5,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:240,easing:'ease-out'});
  try {localStorage.setItem('portfolio-language',language);} catch {}
 }
+function applyApprovedDesign(){
+ Object.assign(ui.es,{profileLabel:'Sobre mí',profileTitle:'Santiago Monzón.',profileRole:'Estudiante en UNSAdA · Argentina · trabajo remoto',profileText:'Estoy aprendiendo software, construyo proyectos web y disfruto crear herramientas claras y útiles que resuelvan necesidades reales.',factInterestTitle:'Lo que me interesa',factInterestText:'Desarrollo web, datos y automatización',factBuildTitle:'Lo que estoy construyendo',factBuildText:'Proyectos propios y herramientas útiles',factWorkTitle:'Cómo trabajo',factWorkText:'De forma curiosa, ordenada y práctica',webGroup:'Web',appsGroup:'Apps',dataGroup:'Datos',motionGroup:'Diseño y herramientas',contactLabel:'Hablemos',contactTitle:'¿Hablamos?',contactText:'Contame tu idea, una consulta o la tarea que querés mejorar.',linkedin:'LinkedIn',contactHint:'Elegí un canal para escribirme.'});
+ Object.assign(ui.en,{profileLabel:'About me',profileTitle:'Santiago Monzón.',profileRole:'UNSAdA student · Argentina · remote work',profileText:'I am learning software, building web projects and enjoying the process of creating clear, useful tools for real needs.',factInterestTitle:'What interests me',factInterestText:'Web development, data and automation',factBuildTitle:'What I am building',factBuildText:'Personal projects and useful tools',factWorkTitle:'How I work',factWorkText:'Curiously, carefully and practically',webGroup:'Web',appsGroup:'Apps',dataGroup:'Data',motionGroup:'Design and tools',contactLabel:'Let’s talk',contactTitle:'Shall we talk?',contactText:'Tell me about your idea, question or task you want to improve.',linkedin:'LinkedIn',contactHint:'Choose a channel to write to me.'});
+ Object.assign(ui.pt,{profileLabel:'Sobre mim',profileTitle:'Santiago Monzón.',profileRole:'Estudante da UNSAdA · Argentina · trabalho remoto',profileText:'Estou aprendendo software, construindo projetos web e gostando de criar ferramentas claras e úteis para necessidades reais.',factInterestTitle:'O que me interessa',factInterestText:'Desenvolvimento web, dados e automação',factBuildTitle:'O que estou construindo',factBuildText:'Projetos próprios e ferramentas úteis',factWorkTitle:'Como trabalho',factWorkText:'Com curiosidade, organização e prática',webGroup:'Web',appsGroup:'Apps',dataGroup:'Dados',motionGroup:'Design e ferramentas',contactLabel:'Vamos conversar',contactTitle:'Vamos conversar?',contactText:'Conte sua ideia, dúvida ou tarefa que você quer melhorar.',linkedin:'LinkedIn',contactHint:'Escolha um canal para escrever para mim.'});
+ ui.es.continueLinkedin='Abrir LinkedIn';ui.en.continueLinkedin='Open LinkedIn';ui.pt.continueLinkedin='Abrir LinkedIn';
+ document.getElementById('perfil').innerHTML=`
+  <div class="about-shell"><div class="about-photo"><img src="https://github.com/MonzonSantiago.png" alt="" width="260" height="260" decoding="async"><span class="photo-fallback">SM</span></div>
+   <div class="about-copy"><span class="label" data-i18n="profileLabel"></span><h2 data-i18n="profileTitle"></h2><p class="about-role" data-i18n="profileRole"></p><p class="about-text" data-i18n="profileText"></p>
+    <div class="about-facts"><article><span class="about-emoji" aria-hidden="true">💻</span><strong data-i18n="factInterestTitle"></strong><small data-i18n="factInterestText"></small></article><article><span class="about-emoji" aria-hidden="true">🧩</span><strong data-i18n="factBuildTitle"></strong><small data-i18n="factBuildText"></small></article><article><span class="about-emoji" aria-hidden="true">🛠️</span><strong data-i18n="factWorkTitle"></strong><small data-i18n="factWorkText"></small></article></div>
+   </div></div>`;
+ document.getElementById('tecnologias').innerHTML=`
+  <span class="label" data-i18n="techLabel"></span><h2 data-i18n="techTitle"></h2><p class="panel-lead" data-i18n="techText"></p><div class="tech-groups" role="list" aria-label="Tecnologías">
+   <section class="tech-group" role="listitem"><h3><span class="tech-dot tech-dot-web"></span><span data-i18n="webGroup"></span></h3><div class="stack-group-grid" data-stack-grid="web"></div></section>
+   <section class="tech-group" role="listitem"><h3><span class="tech-dot tech-dot-data"></span><span data-i18n="dataGroup"></span></h3><div class="stack-group-grid" data-stack-grid="data"></div></section>
+   <section class="tech-group" role="listitem"><h3><span class="tech-dot tech-dot-apps"></span><span data-i18n="appsGroup"></span></h3><div class="stack-group-grid" data-stack-grid="apps"></div></section>
+   <section class="tech-group" role="listitem"><h3><span class="tech-dot tech-dot-motion"></span><span data-i18n="motionGroup"></span></h3><div class="stack-group-grid" data-stack-grid="motion"></div></section></div>`;
+ document.getElementById('contacto').innerHTML=`
+  <div class="contact-center"><span class="label" data-i18n="contactLabel"></span><h2 data-i18n="contactTitle"></h2><p class="panel-lead" data-i18n="contactText"></p><div class="contact-icons contact-grid-icons" role="group" aria-label="Contacto">
+   <button type="button" class="contact-choice" data-channel="whatsapp" data-icon-label="whatsapp" aria-label="WhatsApp"><span class="contact-emoji">💬</span><strong>WhatsApp</strong></button><button type="button" class="contact-choice" data-channel="email" data-icon-label="email" aria-label="Email"><span class="contact-emoji">✉️</span><strong>Email</strong></button><button type="button" class="contact-choice" data-channel="linkedin" data-icon-label="linkedin" aria-label="LinkedIn"><span class="contact-emoji">in</span><strong>LinkedIn</strong></button>
+   <button type="button" class="contact-choice" data-channel="github" data-icon-label="github" aria-label="GitHub"><span class="contact-emoji">◖</span><strong>GitHub</strong></button><button type="button" class="contact-choice" data-channel="email" data-icon-label="email" aria-label="Mensaje"><span class="contact-emoji">📝</span><strong>Mensaje</strong></button><button type="button" class="contact-choice" data-channel="whatsapp" data-icon-label="whatsapp" aria-label="Consulta"><span class="contact-emoji">🤝</span><strong>Consulta</strong></button>
+  </div></div>`;
+ document.querySelectorAll('[data-channel]').forEach(button=>button.addEventListener('click',()=>openDialog(button.dataset.channel,button)));
+}
 document.querySelectorAll('[data-language]').forEach(button=>button.addEventListener('click',()=>changeLanguage(button.dataset.language)));
-renderStack(); changeLanguage(language,false);
+applyApprovedDesign(); renderStack(); changeLanguage(language,false);
 })();
 </script>
 </body>
