@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://github.com; font-src 'self' https://cdn.jsdelivr.net; connect-src 'self'; frame-src 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'sha256-S9QoA2rr8btBfFhmEFgZZPFNqcH3BVRWm7E5koERz4w=' 'sha256-QcdGPqjQ4Tj156BbBLCOskg9FkZpkxxU1W71CYUOGfU='; script-src-attr 'none'; style-src 'self' 'sha256-COjfFngu5KKZoIPE3QYe9XhUu85rS6zXeAIyG3C7lWg='; style-src-attr 'none'; img-src 'self' data: https://github.com https://avatars.githubusercontent.com; font-src 'self'; connect-src 'self'; frame-src 'none'; child-src 'none'; worker-src 'none'; media-src 'none'; manifest-src 'none'; form-action 'self'; upgrade-insecure-requests;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
 
 <title>Santiago Monzón · Portfolio</title>
 <meta name="description" content="Santiago Monzón · Automatización en Excel, limpieza de datos y desarrollo web desde Argentina.">
@@ -292,8 +294,8 @@ p { color:#566985; font-size:clamp(16px,1.6vw,20px); line-height:1.65; margin:0;
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 @media(max-width:700px){.panel,.stack-item{min-width:0;overflow-wrap:anywhere}.stack-item span{max-width:100%}.content{overflow-x:clip}}
-@font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/manrope@5.3.2/files/manrope-latin-wght-normal.woff2) format('woff2')}
-body{font-family:Manrope,Arial,sans-serif;overflow:hidden}
+
+body{font-family:Arial,Helvetica,sans-serif;overflow:hidden}
 .layout{--rail:clamp(246px,22vw,324px);--ease:480ms cubic-bezier(.22,.8,.24,1);height:100dvh;min-height:0;display:block;position:relative;overflow:hidden}
 .layout .menu{position:absolute;inset:0 auto 0 0;width:var(--rail);display:flex;flex-direction:column;align-items:flex-start;padding:32px clamp(25px,2.6vw,42px);gap:0;border:0;border-right:1px solid #d4e1f7;transition:transform var(--ease);z-index:3;overflow:auto}
 .layout .name{display:block;max-width:100%;margin:0 0 14px;font-weight:800;letter-spacing:-.065em}
@@ -620,7 +622,7 @@ body{background:#f2f6fc;color:var(--ink)}
 <button class="option" id="tab-contacto" data-i18n="contactTab" role="tab" aria-selected="false" aria-controls="contacto" data-panel="contacto" tabindex="-1">CONTACTO</button>
 </div>
 <footer class="menu-footer">
-<div class="social-links" aria-label="Redes y contacto"><a class="social-link linkedin" href="https://www.linkedin.com/in/santiago-monzon-8977b4456/" target="_blank" rel="noopener" aria-label="LinkedIn"><span aria-hidden="true" class="brand-icon mark-linkedin"></span></a>
+<div class="social-links" aria-label="Redes y contacto"><a class="social-link linkedin" href="https://www.linkedin.com/in/santiago-monzon-8977b4456/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><span aria-hidden="true" class="brand-icon mark-linkedin"></span></a>
 <button type="button" class="social-link" data-channel="github"  data-icon-label="github" aria-label="GitHub"><span aria-hidden="true" class="brand-icon mark-github"></span></button>
 <button type="button" class="social-link" data-channel="email"  data-icon-label="email" aria-label="Email"><span aria-hidden="true" class="brand-icon mark-mail"></span></button>
 <button type="button" class="social-link" data-channel="whatsapp"  data-icon-label="whatsapp" aria-label="WhatsApp"><span aria-hidden="true" class="brand-icon mark-whatsapp"></span></button>
@@ -849,7 +851,7 @@ function renderStack() {
   grid.replaceChildren();
   const group=grid.dataset.stackGrid;
   (stacks[group]||[]).forEach(([file,name],index)=>{
-   const item=document.createElement('div');item.className='stack-item';item.style.setProperty('--i',index);
+   const item=document.createElement('div');item.className='stack-item';
    const img=document.createElement('img');img.src=file==='excel'?'data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMTA3YzQxIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+TWljcm9zb2Z0IEV4Y2VsPC90aXRsZT48cGF0aCBkPSJNMjMgMS41cS40MSAwIC43LjMuMy4yOS4zLjd2MTlxMCAuNDEtLjMuNy0uMjkuMy0uNy4zSDdxLS40MSAwLS43LS4zLS4zLS4yOS0uMy0uN1YxOEgxcS0uNDEgMC0uNy0uMy0uMy0uMjktLjMtLjdWN3EwLS40MS4zLS43US41OCA2IDEgNmg1VjIuNXEwLS40MS4zLS43LjI5LS4zLjctLjN6TTYgMTMuMjhsMS40MiAyLjY2aDIuMTRsLTIuMzgtMy44NyAyLjM0LTMuOEg3LjQ2bC0xLjMgMi40LS4wNS4wOC0uMDQuMDktLjY0LTEuMjgtLjY2LTEuMjlIMi41OWwyLjI3IDMuODItMi40OCAzLjg1aDIuMTZ6TTE0LjI1IDIxdi0zSDcuNXYzem0wLTQuNXYtMy43NUgxMnYzLjc1em0wLTUuMjVWNy41SDEydjMuNzV6bTAtNS4yNVYzSDcuNXYzem04LjI1IDE1di0zaC02Ljc1djN6bTAtNC41di0zLjc1aC02Ljc1djMuNzV6bTAtNS4yNVY3LjVoLTYuNzV2My43NXptMC01LjI1VjNoLTYuNzV2M1oiLz48L3N2Zz4=':'assets/logos/'+file+'.svg';img.alt='';img.width=48;img.height=48;
    const label=document.createElement('span');label.textContent=name;item.append(img,label);grid.append(item);
   });
