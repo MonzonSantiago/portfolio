@@ -1,0 +1,223 @@
+<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Estudio Dental Ríos · Santiago Monzón</title><style>:root {
+  --cream: #f7f1e7;
+  --cream-light: #fffdf9;
+  --green-deep: #1e5144;
+  --green-deeper: #153b34;
+  --sand: #ebddcd;
+  --header-height: 64px;
+  --coral: #a94f3f;
+  --coral-soft: #f5c4ab;
+  --ink: #18221f;
+  --muted: #5c6962;
+  --muted-on-dark: #c6d6cc;
+  --focus: #23624f;
+  --warm-photo: #e6d8c8;
+  --font-display: Arial, "Helvetica Neue", sans-serif;
+  --font-body: Arial, "Helvetica Neue", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-height); }
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button, a { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 5px; }
+.section-deep :focus-visible { outline-color: var(--coral-soft); }
+
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 16px;
+  left: 16px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--green-deep);
+  color: var(--cream-light);
+  transform: translateY(-180%);
+  transition: transform 180ms ease;
+}
+.skip-link:focus { transform: translateY(0); }
+
+.container { width: min(1100px, calc(100% - 80px)); margin-inline: auto; }
+.site-header { position: sticky; z-index: 10; top: 0; background: var(--cream); box-shadow: 0 3px 14px #153b3409; }
+.header-inner { min-height: var(--header-height); display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+.brand-wrap { display: flex; align-items: center; gap: 12px; }
+.brand { flex: 0 0 auto; color: var(--green-deep); font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; letter-spacing: -0.045em; }
+.studio-label { color: var(--muted); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.site-nav { display: flex; align-items: center; justify-content: flex-end; gap: clamp(16px, 2.4vw, 32px); color: var(--green-deep); font-size: 0.82rem; font-weight: 700; }
+.site-nav a { transition: color 160ms ease, transform 160ms ease; }
+.site-nav a:hover { color: var(--coral); transform: translateY(-1px); }
+.site-nav a[aria-current="page"] { color: var(--green-deep); font-weight: 700; }
+.menu-toggle { display: none; border: 0; background: transparent; padding: 10px; cursor: pointer; }
+.menu-toggle span { display: block; width: 24px; height: 2px; margin: 5px 0; background: var(--green-deep); }
+
+h1, h2, h3 { margin: 0; font-family: var(--font-display); letter-spacing: -0.042em; line-height: 1.06; }
+h1 { max-width: 700px; font-size: clamp(2.75rem, 4.5vw, 3.9rem); font-weight: 700; }
+h2 { max-width: 760px; font-size: clamp(2rem, 3.1vw, 2.75rem); font-weight: 700; }
+h3 { font-size: clamp(1.15rem, 1.6vw, 1.4rem); line-height: 1.05; }
+p { line-height: 1.55; }
+
+.eyebrow { margin: 0 0 12px; color: var(--coral); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+.section-deep .eyebrow { color: var(--coral-soft); }
+.section-cream { background: var(--cream); }
+.section-soft { background: var(--sand); }
+.section-deep { background: var(--green-deep); color: var(--cream-light); }
+
+.button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 0 24px; border: 0; border-radius: 999px; background: var(--coral); color: var(--cream-light); font-size: 1rem; font-weight: 700; cursor: pointer; transition: transform 180ms ease, background 180ms ease, color 180ms ease; }
+.button:hover { background: var(--green-deep); transform: translateY(-2px); }
+.button-dark { background: var(--green-deep); }
+.button-dark:hover { background: var(--coral); }
+.button-outline { border: 2px solid var(--green-deep); background: transparent; color: var(--green-deep); }
+.button-outline:hover { background: var(--green-deep); color: var(--cream-light); }
+
+.hero { display: grid; align-items: center; padding-top: 10px; overflow: hidden; background: var(--cream); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(360px, 0.78fr); align-items: center; gap: clamp(32px, 5vw, 72px); }
+.hero-copy { padding-block: 26px 40px; max-width: 700px; }
+.studio-kicker { margin: 0 0 20px; color: var(--green-deep); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; }
+.hero-lead { max-width: 520px; margin: 16px 0 0; color: var(--green-deep); font-size: clamp(1rem, 1.5vw, 1.15rem); line-height: 1.35; }
+.hero-button { margin-top: 22px; }
+.hero-media { display: grid; place-items: end center; align-self: end; }
+.hero-portrait { width: min(100%, 500px); height: auto; max-height: clamp(375px, 69svh, 480px); object-position: center bottom; }
+
+.media-image { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cutout-image { width: 100%; height: auto; object-fit: contain; border-radius: 0; background: transparent; }
+.photo-placeholder { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding: 34px; background: var(--sand); color: var(--green-deep); text-align: center; }
+.photo-placeholder span { font-size: 1.15rem; font-weight: 700; }
+.photo-placeholder small { font-size: 0.82rem; }
+
+.transition-band { padding: 0; }
+.transition-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.55fr); align-items: center; gap: clamp(50px, 8vw, 110px); }
+.transition-grid > div { padding-block: 36px; }
+.transition-grid h2 { font-size: clamp(1.65rem, 2.55vw, 2.25rem); text-wrap: balance; max-width: 800px; color: var(--cream-light); }
+.transition-proof { max-width: 530px; margin: 16px 0 0; color: var(--muted-on-dark); font-size: 1.1rem; }
+.transition-photo { width: min(100%, 430px); max-height: 205px; align-self: end; object-position: bottom; justify-self: end; }
+
+.orientation { padding: clamp(36px, 4vw, 60px) 0; }
+.orientation-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(360px, 1fr); gap: clamp(52px, 8vw, 120px); align-items: start; }
+.orientation-copy h2 { max-width: 540px; }
+.orientation-copy > p:not(.eyebrow) { max-width: 500px; margin: 16px 0 0; color: var(--muted); font-size: 1.03rem; }
+.orientation-options { display: grid; gap: 24px; padding-top: 6px; }
+.text-option { display: grid; gap: 5px; max-width: 520px; transition: transform 180ms ease; }
+.text-option:hover { transform: translateX(8px); }
+.text-option-title { color: var(--green-deep); font-size: clamp(1.2rem, 1.7vw, 1.45rem); font-weight: 700; letter-spacing: -0.045em; }
+.text-option-copy { color: var(--muted); font-size: 1rem; }
+
+.treatments { padding: clamp(36px, 4vw, 60px) 0; }
+.section-heading p:not(.eyebrow) { max-width: 620px; margin: 16px 0 0; color: var(--muted); font-size: 1.03rem; }
+.treatments-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 0.76fr); align-items: center; gap: clamp(52px, 8vw, 120px); }
+.treatment-list { display: grid; margin-top: 24px; gap: 18px; }
+.treatment-item { max-width: 540px; scroll-margin-top: 20px; }
+.treatment-item p { max-width: 480px; margin: 5px 0 0; color: var(--muted); }
+.treatment-photo { width: min(100%, 460px); max-height: 370px; justify-self: end; }
+
+.first-consult { padding: clamp(36px, 4vw, 60px) 0; }
+.first-consult-grid { display: grid; grid-template-columns: minmax(280px, 0.72fr) minmax(0, 0.9fr); align-items: center; gap: clamp(54px, 9vw, 130px); }
+.first-consult-photo { width: min(100%, 440px); max-height: 290px; justify-self: center; }
+.first-consult-copy { max-width: 650px; }
+.first-consult-copy p:not(.eyebrow) { max-width: 550px; margin: 16px 0 0; color: var(--muted); font-size: 1.03rem; }
+
+.professional { padding: clamp(36px, 4vw, 60px) 0; }
+.professional-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(340px, 0.85fr); gap: clamp(54px, 8vw, 120px); align-items: center; }
+.professional-copy { max-width: 650px; }
+.professional-copy > p:not(.eyebrow) { max-width: 530px; margin: 16px 0 0; color: var(--muted); font-size: 1.03rem; }
+.professional-details { display: grid; gap: 8px; margin-top: 30px; }
+.professional-details p { margin: 0; color: var(--green-deep); font-weight: 700; }
+.professional-media { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: 16px; }
+.professional-photo { width: min(100%, 260px); height: auto; margin-left: auto; object-position: center bottom; }
+.credential-block { display: grid; justify-items: center; text-align: center; gap: 8px; width: min(100%, 500px); margin-left: auto; }
+.credential-photo { width: min(100%, 235px); max-height: 160px; }
+.credential-note { display: grid; gap: 5px; width: 100%; margin: 0; padding: 0; color: var(--green-deep); }
+.credential-note strong { font-size: 0.92rem; }
+.credential-note span { color: var(--muted); font-size: 0.78rem; line-height: 1.4; }
+
+.faq { padding: clamp(36px, 4vw, 60px) 0; }
+.faq-grid { display: grid; grid-template-columns: minmax(0, 0.65fr) minmax(360px, 1fr); gap: clamp(54px, 8vw, 120px); align-items: start; }
+.faq-intro { position: sticky; top: calc(var(--header-height) + 24px); }
+.faq-intro h2 { color: var(--cream-light); }
+.faq-intro > p:not(.eyebrow) { max-width: 430px; margin: 16px 0 0; color: var(--muted-on-dark); font-size: 1.03rem; }
+.faq-list { display: grid; gap: 19px; }
+.faq-item { max-width: 590px; }
+.faq-item h3 { color: var(--cream-light); font-size: clamp(1.125rem, 1.55vw, 1.35rem); }
+.faq-item p { margin: 6px 0 0; color: var(--muted-on-dark); }
+
+.location { padding: clamp(36px, 4vw, 60px) 0; }
+.location-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr); gap: clamp(42px, 6vw, 86px); align-items: stretch; }
+.map-frame { min-height: 292px; overflow: hidden; border-radius: 24px; background: var(--sand); }
+.map-frame iframe { display: block; width: 100%; height: 100%; min-height: 292px; border: 0; }
+.location-actions { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 14px; }
+.location-address { margin: 0; color: var(--green-deep); font-size: 1.08rem; font-weight: 700; }
+.location-hours { margin: 0 0 12px; color: var(--muted); font-size: 0.96rem; }
+
+.site-footer { background: var(--green-deeper); color: var(--muted-on-dark); }
+.footer-inner { padding-block: 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px; font-size: .9rem; }
+.footer-brand { display: grid; gap: 6px; }
+.footer-brand a { color: var(--cream); font-size: 1.2rem; font-weight: 700; letter-spacing: -.035em; }
+.footer-brand small { font-size: .8rem; }
+.footer-inner nav { display: flex; flex-wrap: wrap; gap: 0 26px; }
+.footer-inner nav a { display: flex; align-items: center; min-height: 44px; }
+.footer-inner a:hover { color: var(--cream); text-decoration: underline; text-underline-offset: 4px; }
+.footer-inner a:focus-visible { outline-color: var(--coral-soft); }
+
+@media (max-width: 900px) {
+  .container { width: min(100% - 40px, 680px); }
+  .site-nav { position: absolute; left: 20px; right: 20px; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 10px; border-radius: 16px; background: var(--cream-light); box-shadow: 0 18px 45px rgba(24, 34, 31, 0.12); }
+  .site-nav.is-open { display: flex; }
+  .site-nav a { padding: 15px 14px; }
+  .menu-toggle { display: block; }
+  :root { --header-height: 58px; }
+  .site-nav { top: var(--header-height); max-height: calc(100dvh - var(--header-height)); overflow-y: auto; }
+  .hero { padding-top: 4px; }
+  .hero-grid, .transition-grid, .orientation-grid, .treatments-layout, .first-consult-grid, .professional-grid, .faq-grid, .location-grid { gap: 26px; }
+  .hero-grid, .transition-grid, .treatments-layout { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+  .hero-media { align-self: end; }
+  .professional-grid, .orientation-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .professional-media { gap: 8px; }
+  .faq-grid { grid-template-columns: 1fr; }
+  .faq-intro { position: static; }
+  .location-actions { align-items: stretch; }
+  .location-actions .button { width: 100%; }
+}
+
+@media (max-width: 700px) {
+  .container { width: min(100% - 40px, 500px); }
+  .studio-label { display: none; }
+  .header-inner { gap: 12px; }
+  .hero-media, .professional-media, .credential-block { min-width: 0; }
+  .button { padding-inline: 18px; text-align: center; }
+  .hero-grid, .transition-grid, .orientation-grid, .treatments-layout, .first-consult-grid, .professional-grid, .location-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid, .transition-grid { gap: 0; }
+  .hero-copy { padding: 12px 0 0; }
+  h1 { font-size: clamp(2rem, 9vw, 2.75rem); }
+  h2 { font-size: clamp(1.75rem, 7vw, 2.15rem); }
+  .studio-kicker { line-height: 1.45; margin-bottom: 12px; }
+  .hero-portrait { max-height: 255px; margin-top: 14px; }
+  .transition-grid > div { padding-bottom: 14px; }
+  .transition-photo { max-height: 140px; justify-self: center; }
+  .treatment-photo, .first-consult-photo { max-height: 195px; justify-self: center; }
+  .first-consult-copy, .location-actions { grid-row: 1; }
+  .professional-photo { max-height: 230px; }
+  .map-frame, .map-frame iframe { min-height: 230px; }
+  .footer-inner { align-items: flex-start; flex-direction: column; gap: 12px; padding-block: 22px; }
+  .footer-inner nav { gap: 0 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+
+.professional-media{display:flex;justify-content:center}.professional-photo{margin:0;max-height:290px}.footer-brand small a{font:inherit;letter-spacing:normal;text-decoration:underline}.location-actions .button{padding-inline:16px;text-align:center}
+</style></head><body><a class="skip-link" href="#contenido">Ir al contenido</a><header class="site-header"><div class="container header-inner"><div class="brand-wrap"><a class="brand" href="#inicio" aria-label="Volver al inicio">Estudio Dental Ríos</a><span class="studio-label"></span></div><nav id="site-navigation" class="site-nav " aria-label="Navegación principal"><a href="#tratamientos">Tratamientos</a><a href="#primera-consulta">Primera consulta</a><a href="#preguntas">Preguntas</a><a href="#ubicacion">Ubicación</a></nav><button class="menu-toggle" type="button" aria-label="Abrir menú" aria-controls="site-navigation" aria-expanded="false"><span></span><span></span></button></div></header><main id="contenido"><section class="hero" id="inicio" aria-labelledby="hero-title"><div class="container hero-grid"><div class="hero-copy"><p class="studio-kicker">Dra. Emilia Ríos · Nueva Córdoba</p><h1 id="hero-title">Odontología general y ortodoncia en Córdoba</h1><p class="hero-lead">¿Venís por un control o estás pensando en usar brackets? En la primera consulta revisamos tu caso y vemos qué opciones tenés.</p><a class="button hero-button" href="#primera-consulta">Cómo es la primera consulta</a></div><div class="hero-media"><img class="media-image hero-portrait cutout-image" src="./dentist.webp" alt="Emilia Ríos" width="800" height="900" loading="eager" decoding="async"/></div></div></section><section class="transition-band section-deep" aria-labelledby="transition-title"><div class="container transition-grid"><div><h2 id="transition-title">¿Brackets o alineadores?</h2><p class="transition-proof">Antes de elegir, hablamos de los controles, los cuidados y cómo se adapta cada opción a tu rutina.</p></div><img class="media-image transition-photo cutout-image" src="./transition.webp" alt="Consulta de ortodoncia" width="800" height="900" loading="lazy" decoding="async"/></div></section><section class="orientation section-cream" id="orientacion" aria-labelledby="orientation-title"><div class="container orientation-grid"><div class="orientation-copy"><p class="eyebrow">Motivos de consulta</p><h2 id="orientation-title">¿Qué te trae por acá?</h2><p>Elegí el motivo que más se parezca al tuyo para conocer el tratamiento.</p></div><div class="orientation-options" aria-label="Opciones de atención"><a class="text-option" href="#odontologia-general"><span class="text-option-title">Hace tiempo que no voy al dentista</span><span class="text-option-copy">Quiero hacerme un control.</span></a><a class="text-option" href="#ortodoncia"><span class="text-option-title">Me preocupa mi mordida</span><span class="text-option-copy">Quiero saber si necesito ortodoncia.</span></a><a class="text-option" href="#alineadores"><span class="text-option-title">Busco una opción discreta</span><span class="text-option-copy">Me interesan los alineadores transparentes.</span></a></div></div></section><section class="treatments section-soft" id="tratamientos" aria-labelledby="treatments-title"><div class="container treatments-layout"><div><div class="section-heading section-heading-wide"><p class="eyebrow">Tratamientos</p><h2 id="treatments-title">Qué hacemos en el consultorio</h2></div><div class="treatment-list"><article class="treatment-item" id="odontologia-general"><h3>Odontología general</h3><p>Revisamos dientes y encías, hacemos limpiezas y tratamos caries.</p></article><article class="treatment-item" id="ortodoncia"><h3>Ortodoncia</h3><p>Evaluamos la mordida y la posición de los dientes para planificar el tratamiento con brackets.</p></article><article class="treatment-item" id="alineadores"><h3>Alineadores transparentes</h3><p>Son placas removibles hechas a medida. En consulta vemos si son una opción para vos.</p></article></div></div><img class="media-image treatment-photo cutout-image" src="./treatment.webp" alt="Alineador transparente" width="800" height="900" loading="lazy" decoding="async"/></div></section><section class="first-consult section-cream" id="primera-consulta" aria-labelledby="first-consult-title"><div class="container first-consult-grid"><img class="media-image first-consult-photo cutout-image" src="./patient.webp" alt="Paciente en consulta" width="800" height="900" loading="lazy" decoding="async"/><div class="first-consult-copy"><p class="eyebrow">Primera consulta</p><h2 id="first-consult-title">¿Cómo es la primera visita?</h2><p>Primero te escuchamos. Después revisamos los dientes, las encías y la mordida. Si traés estudios, los vemos juntos.</p><p>Antes de irte, conversamos sobre qué conviene atender primero y qué puede esperar.</p></div></div></section><section class="professional section-soft" id="profesional" aria-labelledby="professional-title"><div class="container professional-grid"><div class="professional-copy"><p class="eyebrow">Quién te acompaña</p><h2 id="professional-title">Dra. Emilia Ríos</h2><p>Si te pone nervioso venir al dentista, contámelo. Antes de empezar te explico qué vamos a hacer y acordamos una señal para frenar cuando lo necesites.</p></div><div class="professional-media"><img class="media-image professional-photo cutout-image" src="./dentist.webp" alt="Emilia Ríos" width="800" height="900" loading="lazy" decoding="async"/></div></div></section><section class="faq section-deep" id="preguntas" aria-labelledby="faq-title"><div class="container faq-grid"><div class="faq-intro"><p class="eyebrow">Antes de venir</p><h2 id="faq-title">Preguntas frecuentes</h2></div><div class="faq-list"><article class="faq-item"><h3>¿Tengo que saber qué tratamiento necesito?</h3><p>No. En la primera consulta evaluamos tu situación y te orientamos sobre las alternativas posibles.</p></article><article class="faq-item"><h3>¿Puedo ir con mi hijo?</h3><p>Sí, podés acompañarlo durante la consulta.</p></article><article class="faq-item"><h3>¿Tengo que empezar el tratamiento ese día?</h3><p>No. Podés llevarte el presupuesto y decidir con tiempo.</p></article><article class="faq-item"><h3>¿Qué tengo que llevar?</h3><p>Si tenés estudios o información de tratamientos anteriores, podés llevarlos. Si no, no necesitás preparar nada especial.</p></article><article class="faq-item"><h3>¿Puedo pedir un presupuesto antes de decidir?</h3><p>Sí. Después de la evaluación, podés pedir el detalle de cada etapa y su costo.</p></article></div></div></section><section class="location section-cream" id="ubicacion" aria-labelledby="location-title"><div class="container location-grid"><div class="map-frame"><iframe title="Plaza España, Nueva Córdoba" src="https://www.google.com/maps?q=Plaza+Espa%C3%B1a%2C+C%C3%B3rdoba%2C+Argentina&amp;output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade"></iframe></div><div class="location-actions"><h2 id="location-title">Nueva Córdoba</h2><p class="location-address">Plaza España, Córdoba</p><p class="location-hours">Punto de referencia del barrio</p><a class="button button-dark" href="https://www.google.com/maps/search/?api=1&amp;query=Plaza+Espa%C3%B1a+C%C3%B3rdoba+Argentina" target="_blank" rel="noreferrer">Ver la plaza en Google Maps</a><a class="button button-outline" href="#preguntas">Antes de venir</a></div></div></section></main><footer class="site-footer"><div class="container footer-inner"><div class="footer-brand"><a href="#inicio">Estudio Dental Ríos</a><small>Proyecto personal de <a href="../">Santiago Monzón</a></small></div><nav aria-label="Enlaces del pie de página"><a href="#profesional">La profesional</a><a href="#preguntas">Preguntas frecuentes</a><a href="#inicio">Volver al inicio</a></nav></div></footer><script>const menu=document.querySelector('.menu-toggle'),nav=document.querySelector('.site-nav');
+function toggle(open){nav.classList.toggle('is-open',open);menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú')}
+menu.before(nav); nav.before(menu);
+menu.onclick=()=>toggle(!nav.classList.contains('is-open'));
+document.addEventListener('click',e=>{if(!menu.contains(e.target)) toggle(false)});
+document.addEventListener('focusin',e=>{if(!e.target.closest('header'))toggle(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('is-open')){toggle(false);menu.focus()}});</script></body></html>

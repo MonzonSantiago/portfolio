@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'sha256-S9QoA2rr8btBfFhmEFgZZPFNqcH3BVRWm7E5koERz4w=' 'sha256-QcdGPqjQ4Tj156BbBLCOskg9FkZpkxxU1W71CYUOGfU='; script-src-attr 'none'; style-src 'self' 'sha256-COjfFngu5KKZoIPE3QYe9XhUu85rS6zXeAIyG3C7lWg='; style-src-attr 'none'; img-src 'self' data: https://github.com https://avatars.githubusercontent.com; font-src 'self'; connect-src 'self'; frame-src 'none'; child-src 'none'; worker-src 'none'; media-src 'none'; manifest-src 'none'; form-action 'self'; upgrade-insecure-requests;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'sha256-S9QoA2rr8btBfFhmEFgZZPFNqcH3BVRWm7E5koERz4w=' 'sha256-lif9hecsKzahWnhdyxSndt5UayTG0p1vDlAjj5Djbt8='; script-src-attr 'none'; style-src 'self' 'sha256-lhhfbh7tYZRE8irptKZ91QCmElhRZxnhfeC2Q2q1jSc='; style-src-attr 'none'; img-src 'self' data: https://github.com https://avatars.githubusercontent.com; font-src 'self'; connect-src 'self'; frame-src 'none'; child-src 'none'; worker-src 'none'; media-src 'none'; manifest-src 'none'; form-action 'self'; upgrade-insecure-requests;">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
 
@@ -605,6 +605,10 @@ body{background:#f2f6fc;color:var(--ink)}
  #proyectos .project-inline-action{margin-top:8px;min-height:30px;padding:6px 10px;font-size:10px}
  #proyectos .project-dots{margin:6px 0 0}
 }
+
+.project-preview.preview-dental{background:#f7f1e7;box-shadow:none;container-type:inline-size}
+.preview-dental a{display:flex;align-items:center;position:absolute;inset:0;padding:0 47% 0 7%;background:url("dental/dentist.webp") 94% bottom / min(46%,230px) auto no-repeat;background-size:auto min(94%,58cqw);color:#1e5144;text-decoration:none;font:700 clamp(20px,7.2cqw,46px)/1.04 Arial,sans-serif;letter-spacing:-.045em;text-align:left;text-wrap:balance}
+.preview-dental a:focus-visible{outline:3px solid #2563eb;outline-offset:-4px}
 </style>
 </head>
 <body>
@@ -781,7 +785,7 @@ Object.assign(ui.pt,{"projectAbout":"Sobre o projeto","projectTools":"Tecnologia
 Object.assign(ui.es,{projectPrototype:"Prototipo propio",projectConcept:"Concepto visual"});
 Object.assign(ui.en,{projectPrototype:"Own prototype",projectConcept:"Visual concept"});
 Object.assign(ui.pt,{projectPrototype:"Protótipo próprio",projectConcept:"Conceito visual"});
-const projects = [{"id":"apa","name":"APA-WEB","status":"projectPrototype","icon":"web","stack":["Next.js","React","TypeScript","Supabase","PostgreSQL"],"descriptions":{"es":"Una plataforma conceptual para organizar la comunidad de Pro Soccer Online: ligas, equipos, torneos, partidos y rankings.","en":"A conceptual platform for the Pro Soccer Online community: leagues, teams, tournaments, matches and rankings.","pt":"Uma plataforma conceitual para a comunidade de Pro Soccer Online: ligas, equipes, torneios, partidas e rankings."},"types":{"es":"Plataforma web","en":"Web platform","pt":"Plataforma web"}},{"id":"futapa","name":"FutAPA · Web","status":"projectInProgress","icon":"app","stack":["Next.js","React","TypeScript"],"descriptions":{"es":"Prototipo con colección de cartas, apertura de sobres, recompensas diarias y progreso guardado localmente.","en":"A prototype with card collections, pack opening, daily rewards and locally saved progress.","pt":"Protótipo com coleção de cartas, abertura de pacotes, recompensas diárias e progresso salvo localmente."},"types":{"es":"Prototipo web","en":"Web prototype","pt":"Protótipo web"}},{"id":"sushi","name":"SushiSoul Web","status":"projectConcept","icon":"web","stack":["Next.js","React","TypeScript","Motion"],"descriptions":{"es":"Concepto de landing gastronómica para presentar una marca, su carta y sus locales.","en":"A restaurant landing concept for presenting a brand, its menu and its locations.","pt":"Conceito de landing gastronômica para apresentar uma marca, seu cardápio e seus locais."},"types":{"es":"Landing gastronómica","en":"Restaurant landing page","pt":"Landing de gastronomia"}},{"id":"bot","name":"ApaBotMix","status":"projectPrototype","icon":"bot","stack":["C#",".NET","SQLite"],"descriptions":{"es":"Prototipo de bot de Discord para organizar partidas: colas por roles, selección de capitanes, draft y rankings.","en":"A Discord bot prototype for organizing matches: role queues, captain selection, drafts and rankings.","pt":"Protótipo de bot do Discord para organizar partidas: filas por função, seleção de capitães, draft e rankings."},"types":{"es":"Bot de Discord","en":"Discord bot","pt":"Bot do Discord"}},{"id":"flutter","name":"FutAPA · Flutter","status":"projectInProgress","icon":"app","stack":["Flutter","Dart"],"descriptions":{"es":"Versión móvil de FutAPA en desarrollo para explorar la experiencia como aplicación.","en":"A mobile version of FutAPA in development, exploring the experience as an app.","pt":"Versão móvel do FutAPA em desenvolvimento para explorar a experiência como aplicativo."},"types":{"es":"Prototipo móvil","en":"Mobile prototype","pt":"Protótipo móvel"}}];
+const projects = [{"id":"dental","name":"Estudio Dental Ríos","status":"projectLive","url":"./dental/","icon":"web","stack":["React","TypeScript","CSS"],"descriptions":{"es":"Diseñé el recorrido de una primera consulta. El paciente puede comparar tratamientos, preparar su visita y ubicar la zona en el mapa.","en":"I designed the first visit experience so patients can compare treatments, prepare for their appointment and explore the area on a map.","pt":"Criei o percurso da primeira consulta para que o paciente possa comparar tratamentos, preparar a visita e localizar a região no mapa."},"types":{"es":"Proyecto personal","en":"Personal project","pt":"Projeto pessoal"}},{"id":"apa","name":"APA-WEB","status":"projectPrototype","icon":"web","stack":["Next.js","React","TypeScript","Supabase","PostgreSQL"],"descriptions":{"es":"Una plataforma conceptual para organizar la comunidad de Pro Soccer Online: ligas, equipos, torneos, partidos y rankings.","en":"A conceptual platform for the Pro Soccer Online community: leagues, teams, tournaments, matches and rankings.","pt":"Uma plataforma conceitual para a comunidade de Pro Soccer Online: ligas, equipes, torneios, partidas e rankings."},"types":{"es":"Plataforma web","en":"Web platform","pt":"Plataforma web"}},{"id":"futapa","name":"FutAPA · Web","status":"projectInProgress","icon":"app","stack":["Next.js","React","TypeScript"],"descriptions":{"es":"Prototipo con colección de cartas, apertura de sobres, recompensas diarias y progreso guardado localmente.","en":"A prototype with card collections, pack opening, daily rewards and locally saved progress.","pt":"Protótipo com coleção de cartas, abertura de pacotes, recompensas diárias e progresso salvo localmente."},"types":{"es":"Prototipo web","en":"Web prototype","pt":"Protótipo web"}},{"id":"sushi","name":"SushiSoul Web","status":"projectConcept","icon":"web","stack":["Next.js","React","TypeScript","Motion"],"descriptions":{"es":"Concepto de landing gastronómica para presentar una marca, su carta y sus locales.","en":"A restaurant landing concept for presenting a brand, its menu and its locations.","pt":"Conceito de landing gastronômica para apresentar uma marca, seu cardápio e seus locais."},"types":{"es":"Landing gastronómica","en":"Restaurant landing page","pt":"Landing de gastronomia"}},{"id":"bot","name":"ApaBotMix","status":"projectPrototype","icon":"bot","stack":["C#",".NET","SQLite"],"descriptions":{"es":"Prototipo de bot de Discord para organizar partidas: colas por roles, selección de capitanes, draft y rankings.","en":"A Discord bot prototype for organizing matches: role queues, captain selection, drafts and rankings.","pt":"Protótipo de bot do Discord para organizar partidas: filas por função, seleção de capitães, draft e rankings."},"types":{"es":"Bot de Discord","en":"Discord bot","pt":"Bot do Discord"}},{"id":"flutter","name":"FutAPA · Flutter","status":"projectInProgress","icon":"app","stack":["Flutter","Dart"],"descriptions":{"es":"Versión móvil de FutAPA en desarrollo para explorar la experiencia como aplicación.","en":"A mobile version of FutAPA in development, exploring the experience as an app.","pt":"Versão móvel do FutAPA em desenvolvimento para explorar a experiência como aplicativo."},"types":{"es":"Prototipo móvil","en":"Mobile prototype","pt":"Protótipo móvel"}}];
 const stacks = {web:[["html5","HTML"],["css3","CSS"],["javascript","JavaScript"],["gsap","GSAP"]],data:[["excel","Excel"],["postgresql","PostgreSQL"],["sqlite","SQLite"]],motion:[["git","Git"],["github","GitHub"]]};
 let language = 'es';
 try { const saved = localStorage.getItem('portfolio-language'); if (ui[saved]) language = saved; } catch {}
@@ -797,6 +801,16 @@ const stackFiles = Object.fromEntries(Object.values(projectStacks).flat().map(([
 
 function renderProjectPreview(project){
  const preview=document.getElementById('project-preview');
+ if(project.id==='dental'){
+   preview.className='project-preview preview-dental';
+   preview.removeAttribute('aria-hidden');
+   const link=document.createElement('a');
+   link.href=project.url;link.target='_blank';link.rel='noopener';
+   link.textContent=project.name;
+   link.setAttribute('aria-label',text('openDemo')+' · '+project.name);
+   preview.replaceChildren(link);return;
+ }
+ preview.setAttribute('aria-hidden','true');
  const layouts={
   apa:['preview-apa','APA-WEB','Ligas y torneos',['24','8','16']],
   futapa:['preview-fut','FutAPA','Colección de cartas',['12','5','9']],
@@ -813,7 +827,7 @@ function renderProject() {
  const project=projects[projectIndex];
  renderProjectPreview(project);
  document.getElementById('project-name').textContent=project.name;
- document.getElementById('project-status').textContent=text(project.status);
+ document.getElementById('project-status').textContent=project.id==='dental'?project.types[language]:text(project.status);
  document.getElementById('project-description').textContent=project.descriptions[language];
  document.getElementById('project-open').hidden=!project.url;
  document.getElementById('project-card-action').hidden=!project.url;
@@ -881,10 +895,10 @@ function openDialog(kind,opener,url=null,name=null) {
 }
 document.querySelectorAll('[data-channel]').forEach(button=>button.addEventListener('click',()=>openDialog(button.dataset.channel,button)));
 document.getElementById('project-open').addEventListener('click',event=>{
- const project=projects[projectIndex]; if(project.url) openDialog('demo',event.currentTarget,project.url,project.name);
+ const project=projects[projectIndex]; if(project.id==='dental'){window.open(project.url,'_blank','noopener');return;} if(project.url) openDialog('demo',event.currentTarget,project.url,project.name);
 });
 document.getElementById('project-card-action').addEventListener('click',event=>{
- const project=projects[projectIndex]; if(project.url) openDialog('demo',event.currentTarget,project.url,project.name);
+ const project=projects[projectIndex]; if(project.id==='dental'){window.open(project.url,'_blank','noopener');return;} if(project.url) openDialog('demo',event.currentTarget,project.url,project.name);
 });
 document.getElementById('project-code').addEventListener('click',event=>{
  const project=projects[projectIndex]; if(project.code) openDialog('code',event.currentTarget,project.code,project.name);
